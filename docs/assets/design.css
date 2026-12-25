@@ -98,14 +98,6 @@ body.board.board > header :is(.brand, button, a) { color: #fdf8ec; }
 .board .doc-body > .bottom a:not(.cta) { color: var(--green); }
 .board .cta { border-radius: 2px; background: var(--terra); color: #fff6e6; box-shadow: inset 0 0 0 3px var(--terra), inset 0 0 0 4.5px rgba(255, 246, 230, 0.7); }
 
-/* 작성기: 단계 길 */
-.board .board-body .steps { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); width: 100%; max-width: none; margin: 0; padding: 0; border: 0; }
-.board .board-body .steps::before { content: ""; position: absolute; left: 10%; right: 10%; top: 17px; border-top: 2px dashed rgba(255, 162, 122, 0.7); }
-.board .board-body .steps button { position: relative; display: grid; justify-items: center; gap: 7px; padding: 0 4px; border: 0; background: none; text-align: center; color: var(--cream-soft); }
-.board .board-body .steps .num { display: grid; place-items: center; width: 48px; height: 34px; border: 0; border-radius: 0; background: #1d190f; font: 800 17px/1 Pretendard, sans-serif; color: var(--ember); }
-.board .board-body .steps .active .num { background: var(--terra); color: #fff6e6; }
-.board .board-body .steps strong { display: block; font-size: 17px; font-weight: 800; color: var(--cream); }
-.board .board-body .steps span { display: block; margin-top: 2px; font-size: 14px; font-weight: 500; color: var(--cream-soft); }
 
 /* 작성기: 나무 판에 붙인 직무기술서와 옮겨 적는 원문 */
 .board .jd-editor { grid-template-columns: minmax(0, 1fr); margin-top: 34px; }
@@ -256,22 +248,12 @@ dialog.board-modal .jd-board { margin: 16px 0 22px; }
   .board-scene::after { background: none; }
   .board-title { width: auto; margin-top: -6px; }
   .board-title h1 { font-size: 38px; }
-  .board .board-body .steps::before { top: 15px; }
-  .board .board-body .steps .num { width: 36px; height: 30px; font-size: 15px; }
-  .board .board-body .steps strong { font-size: 15px; }
-  .board .board-body .steps span { display: none; }
   .board .jd-editor, .board-body .jd-board { margin-inline: -8px; }
   .jb-paper { border-width: 7px; }
   .board .jd-editor .sheet { border-width: 7px; }
   .board .jd-editor .sheet { padding: 20px 14px 24px; }
 }
 
-/* 채용, 수습, 평가, 개선: 나무 판에 붙인 기록지와 옆에 거는 사원증 */
-.board .stage-folder { display: grid; grid-template-columns: minmax(0, 1fr) 262px; gap: 34px; align-items: start; margin-top: 36px; padding: 0; border: 0; background: none; box-shadow: none; }
-.board .stage-folder .sheet { padding: 26px clamp(18px, 3vw, 44px) 32px; border: 9px solid; border-color: var(--wood); border-radius: 3px; background: var(--grid), var(--paper); box-shadow: 0 34px 50px -26px rgba(6, 4, 1, 0.85), inset 0 2px 8px rgba(60, 40, 20, 0.28); }
-.board .stage-folder .file { position: sticky; top: 24px; padding: 0; border: 0; background: none; color: var(--ink); }
-.board .stage-folder .file::before, .board .stage-folder .pin { display: none; }
-.board .stage-folder .badge { width: 100%; margin: 0; border: 0; border-radius: 4px; background: var(--paper); color: var(--ink); box-shadow: 0 24px 34px -20px rgba(6, 4, 1, 0.9); }
 .board .sheet :is(select) { border: 1.5px solid #8d8371; border-radius: 2px; background-color: #fffdf6; color: var(--ink); font-size: 16px; }
 .board .sheet .days button { min-height: 44px; border: 1.5px solid #8d8371; border-radius: 2px; background: transparent; color: var(--ink); font-size: 15px; }
 .board .sheet .days .current { border-color: var(--terra); background: var(--terra); color: #fff6e6; }
@@ -297,12 +279,8 @@ dialog.board-modal .jd-board { margin: 16px 0 22px; }
 /* 가상 결과물을 보여 주는 쪽지 */
 
 @media (max-width: 1100px) {
-  .board .stage-folder { grid-template-columns: minmax(0, 1fr); }
-  .board .stage-folder .file { position: static; width: 262px; margin: 0 auto; }
 }
 @media (max-width: 760px) {
-  .board .stage-folder { margin-inline: -8px; }
-  .board .stage-folder .sheet { border-width: 7px; padding: 20px 14px 24px; }
   .hero-trial .board-scene img, .hero-plan .board-scene img { object-position: 28% 50%; }
   .todo li { flex-wrap: wrap; }
   .todo li span { flex: 1 1 200px; }
@@ -447,9 +425,6 @@ dialog.board-modal .jd-board { margin: 16px 0 22px; }
 .board #day-note:not(:empty) { color: var(--ink); }
 @media (min-width: 761px) and (max-width: 1400px) { .board-title p { max-width: 25em; } }
 
-/* 단계 이름 위의 점. 끝난 단계는 확인 표시로 바뀐다 */
-.board .steps .num:empty::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--ember); }
-.board .steps .active .num:empty::before { background: #fff6e6; }
 
 /* 준비 단계 세 페이지 */
 .hero-axmap .board-scene img { object-position: 100% 100%; }
@@ -1358,12 +1333,8 @@ body[data-route="prep"].board main details.answer > summary small::before { bord
 .board > main .answer,
 .board .doc-pager a { border: 1px solid var(--rule); box-shadow: none; }
 .board .doc-toc { margin-bottom: 40px; }
-.board :is(.stage-folder .sheet, .jd-editor .sheet, .start-box, .jb-paper, .film-figure) { box-shadow: 0 18px 30px -24px rgba(60, 40, 20, 0.6), inset 0 2px 8px rgba(60, 40, 20, 0.2); }
-.board .stage-folder .badge { box-shadow: 0 0 0 1px var(--rule), 0 18px 26px -20px rgba(60, 40, 20, 0.6); }
+.board :is(.jd-editor .sheet, .start-box, .jb-paper, .film-figure) { box-shadow: 0 18px 30px -24px rgba(60, 40, 20, 0.6), inset 0 2px 8px rgba(60, 40, 20, 0.2); }
 .board :is(.doc-body, .board-body) :focus-visible { outline-color: var(--terra); }
-.board .board-body .steps :focus-visible { outline-color: #ffd98a; }
-/* 단계 길은 첫 화면의 메뉴처럼 화면 끝까지 어둡다 */
-.board .board-body > nav { padding-bottom: 26px; background: var(--soil); box-shadow: 0 0 0 100vmax var(--soil); clip-path: inset(0 -100vmax); }
 /* 슬라이드 단추가 머리 장면 위에 얹히는 페이지 */
 @media (min-width: 1000px) {
   body:is([data-route="p/l00"], [data-route="p/loops"], [data-route="prep"]) main .deck-open { border-color: rgba(253, 248, 236, 0.6); color: var(--cream); }
@@ -1376,8 +1347,8 @@ body[data-route="prep"].board main details.answer > summary small::before { bord
   .hero-review .board-scene::after { background: linear-gradient(90deg, rgba(20, 17, 8, 0.96), rgba(20, 17, 8, 0.94) 48%, transparent 70%); }
 }
 
-/* 직무기술서 쓰기: 상세 페이지와 같은 번호 붙은 종이 판에 올린다. 나무틀은 직무기술서 양식에만 남긴다 */
-body[data-route="design"] main :is(.start-box, .doc-sec .sheet) { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+/* 다섯 작업 화면: 상세 페이지와 같은 번호 붙은 종이 판에 올린다. 나무틀은 직무기술서 양식에만 남긴다 */
+.board > main :is(.start-box, .doc-sec .sheet.sheet) { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
 body[data-route="design"] main .doc-sec .jd-editor { margin: 0; padding: 0; }
 body[data-route="design"] main .jd-editor .sheet > :not(.jd-bar) { margin-inline: 0; }
 body[data-route="design"] main .jd-bar { padding: 0 0 12px; }
@@ -1387,3 +1358,15 @@ body[data-route="design"] main .jd-board { margin-inline: 0; }
 body[data-route="design"] main .film-ticket { color: var(--ink); }
 body[data-route="design"] main .film-ticket .film-name small { color: var(--ink-soft); }
 body[data-route="design"] main .film-ticket .film-name strong { color: var(--green); }
+.board .days { scroll-margin-top: 92px; }
+.board .doc-sec .todo { margin-bottom: 0; border-bottom: 0; }
+.board .sheet.stage-form > :first-child, .board .stage-form .log-group { margin-top: 0; padding-top: 0; border-top: 0; }
+.save-row { display: grid; grid-template-columns: minmax(0, 1fr) 262px; gap: 34px; align-items: start; margin-bottom: 26px; }
+.board .save-row #status { display: block; margin: 0 0 12px; font: 500 15px/1.4 Pretendard, sans-serif; letter-spacing: 0; color: var(--ink-soft); }
+.board .save-row .badge { border: 0; border-radius: 4px; background: var(--paper); color: var(--ink); box-shadow: 0 0 0 1px var(--rule), 0 18px 26px -20px rgba(60, 40, 20, 0.6); }
+.board .own-end { margin-bottom: 28px; }
+@media (max-width: 760px) {
+  .save-row { grid-template-columns: minmax(0, 1fr); }
+  .save-row .badge { width: 262px; max-width: 100%; margin: 0 auto; }
+}
+@media (max-width: 620px) { .board .sheet .days { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; } }

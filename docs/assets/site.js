@@ -419,12 +419,6 @@ const pickStage = {
   description: "후보를 찾고, 사업 기여도와 위임 가능성을 채점해 에이전트에게 맡길 업무 하나를 고릅니다.",
   condition: "후보 업무를 채점해 맡길 업무 하나를 정합니다.",
 };
-function steps(mobile = false) {
-  const prepStep = mobile
-    ? ""
-    : button("topicprep", `<small class="num"></small><div><strong>${prepStage.name}</strong><span>${prepStage.output}</span></div>`);
-  return `<div class="steps ${mobile ? "mobile" : "with-prep"}">${prepStep}${stages.map((s, i) => button((mobile ? "go" : "topic") + i, `<small class="num" data-num="${i}"></small><div><strong>${s[1]}</strong><span>${s[2]}</span></div>`, i === index ? "active" : "")).join("")}</div>`;
-}
 // 강의 번호와 시간은 과정 계획서의 1·2일차 시간표 기준입니다.
 const resources = [
   [
@@ -449,7 +443,7 @@ const resources = [
     [
       "작성기",
       "직무기술서 쓰기",
-      "맡길 일의 목표, 역할, 평가 기준, 작업 순서를 여덟 칸에 옮겨 한 장으로 정리합니다.",
+      "맡길 일의 목표, 역할, 평가 기준, 작업 순서를 한 장으로 정리합니다.",
       "go0",
     ],
   ],
@@ -1122,7 +1116,7 @@ function home() {
  <div class="hero-title"><h1><span>AI 에이전트를</span> <span>경영하라</span></h1><p>에이전트 경영: 업무 위임 실전 워크숍</p>
  <div class="hero-actions">${heroActions(task)}</div></div></div>
  ${trail()}${contentSections()}${extrasSection()}
- <section class="closing" aria-labelledby="closing-title"><div class="closing-title">${task && requirements().every(Boolean) ? `<h2 id="closing-title">다음 90일 이어 가기</h2><p>운영 계획서를 열어 30일 안에 할 일부터 확인합니다.</p>` : `<h2 id="closing-title">직무기술서부터 쓰기</h2><p>업무 하나를 골라 여덟 칸을 채웁니다.</p>`}</div><div class="hero-actions">${heroActions(task)}</div>
+ <section class="closing" aria-labelledby="closing-title"><div class="closing-title">${task && requirements().every(Boolean) ? `<h2 id="closing-title">다음 90일 이어 가기</h2><p>운영 계획서를 열어 30일 안에 할 일부터 확인합니다.</p>` : `<h2 id="closing-title">직무기술서부터 쓰기</h2><p>맡길 업무 하나만 고르면 시작할 수 있습니다.</p>`}</div><div class="hero-actions">${heroActions(task)}</div>
  <footer><span>© 강정구 · Jayden Kang</span>${button("prep", "실습 준비와 선행 과정 복습")}</footer></section>`;
 }
 const privacy =
@@ -1253,19 +1247,19 @@ function jdForm() {
   ${privacy}</div></div>`;
 }
 function hire() {
-  return (
-    field(
+  return [
+    ["1차 실행", "첫 결과에서 무엇이 틀렸습니까?", field(
       "first",
       "1차 실행 결과와 보완점",
       ex("요약의 숫자가 원문과 달라 대조 절차를 추가했습니다.", "원문에 없는 기한을 적어, 기한이 없으면 비워 두라는 문장을 추가했습니다.", "숫자 하나가 원자료와 달라, 숫자마다 원자료와 대조하는 문장을 추가했습니다."),
-    ) +
-    field(
+    )],
+    ["2차 실행", "고친 뒤에는 어땠습니까?", field(
       "second",
       "2차 실행 결과",
       ex("수치와 원문이 모두 일치하고 중복 기사가 없었습니다.", "담당자와 기한이 모두 원문과 일치했습니다.", "숫자가 모두 원자료와 일치했고 빠진 항목이 없었습니다."),
     ) +
-    field("verdict", "2차 평가", "", verdicts)
-  );
+    field("verdict", "2차 평가", "", verdicts)],
+  ];
 }
 function tally() {
   const t = { count: 0, ran: 0, pass: 0, time: 0 };
@@ -1301,8 +1295,8 @@ function advice() {
 }
 function trial() {
   const p = prefix(day);
-  return (
-    privacy +
+  return [
+    ["기록 붙여 넣기", "에이전트가 남긴 기록을 붙여 넣으세요", privacy +
     `<div class="days">${Array.from({ length: 7 }, (_, i) => button("day" + i, `${i + 1}일`, i === day ? "current" : "")).join("")}</div>
  <div class="group"><p data-total></p></div>` +
     (day && expectedDate(day)
@@ -1310,14 +1304,15 @@ function trial() {
         button("setDate", expectedDate(day) + " 날짜 적용") +
         "</div>"
       : "") +
-    `<div class="group log-group"><h3>에이전트가 남긴 기록</h3><p>에이전트는 실행할 때마다 기록을 남깁니다. 직접 실행한 기록은 답변 끝에, 예약한 작업의 기록은 폴더의 수습일지.md에 있습니다. 그날의 기록을 붙여 넣으면 날짜, 작동 여부, 결과물이 채워집니다. 예약하지 않은 날은 작동 여부에서 ‘${noRun}’을, 예약했는데 실행되지 않은 날은 ‘미작동’을 고릅니다.</p>` +
+    `<div class="group log-group"><p>에이전트는 실행할 때마다 기록을 남깁니다. 직접 실행한 기록은 답변 끝에, 예약한 작업의 기록은 폴더의 수습일지.md에 있습니다. 그날의 기록을 붙여 넣으면 날짜, 작동 여부, 결과물이 채워집니다. 예약하지 않은 날은 작동 여부에서 ‘${noRun}’을, 예약했는데 실행되지 않은 날은 ‘미작동’을 고릅니다.</p>` +
     field(p + "log", "실행 기록 붙여 넣기", runLogTemplate.replace("YYYY-MM-DD", expectedDate(day) || "YYYY-MM-DD").replace("완료 또는 중단", "완료").replace("평가 기준마다 지킴, 어김, 확인 못 함", ex("원문 링크 지킴, 중복 0건 지킴", "담당자 지킴, 기한 지킴", "숫자 일치 지킴, 빠진 항목 0건 지킴"))) +
     '<p id="log-note" class="field-note" role="status"></p>' +
     field(p + "date", `${day + 1}일차 날짜`, "", "date") +
     '<p id="day-note" role="status"></p>' +
     field(p + "run", "작동 여부", "", ["작동", "미작동", noRun]) +
     field(p + "result", "결과물", ex("핵심 뉴스 세 건과 원문 링크를 받았습니다.", "결정 사항 네 건을 담당자와 기한까지 정리했습니다.", "오늘 자료를 모두 확인하고 다른 곳 두 군데를 표시했습니다.")) +
-    `</div><div class="group"><h3>사람이 적는 칸</h3><p>판정, 들인 시간, 고친 부분은 에이전트가 대신 적을 수 없습니다. 자체 점검은 참고만 하고 판정은 평가 기준으로 직접 내립니다.</p>` +
+    "</div>"],
+    ["직접 판정하기", "결과물을 열어 보고 직접 판정하세요", `<p>판정, 들인 시간, 고친 부분은 에이전트가 대신 적을 수 없습니다. 자체 점검은 참고만 하고 판정은 평가 기준으로 직접 내립니다.</p>` +
     field(p + "rating", "결과물 평가", "", verdicts) +
     field(p + "time", "사람이 쓴 시간(분)", "10", "number") +
     '<p id="time-note" class="field-note" role="status"></p>' +
@@ -1326,22 +1321,21 @@ function trial() {
       "사람이 고친 부분",
       "고친 부분이 없으면 ‘없음’이라고 적습니다.",
     ) +
-    "</div>" +
     '<div class="tools">' +
     button("summary", "일주일 기록 모아 보기") +
     (day < 6 ? button("day" + (day + 1), "다음 날 →") : "") +
-    "</div>"
-  );
+    "</div>"],
+  ];
 }
 function review() {
-  return (
-    `<div class="group"><h3>수습 기록</h3><p data-total></p><div class="tools">${button("summary", "일지 펼쳐 보기")}${button("go1", "스킬 보완")}</div></div>` +
+  return [
+    ["기준 정하기", "무엇이 틀리면 불합격입니까?", `<div class="group"><h3>수습 기록</h3><p data-total></p><div class="tools">${button("summary", "일지 펼쳐 보기")}${button("go1", "스킬 보완")}</div></div>` +
     field(
       "rules",
       "검수 기준",
       ex("원문 수치와 요약의 수치가 다르면 불합격으로 처리합니다.", "원문에 없는 기한이나 담당자가 있으면 불합격으로 처리합니다.", "원자료와 다른 숫자가 하나라도 있으면 불합격으로 처리합니다."),
-    ) +
-    field(
+    )],
+    ["시험하기", "일부러 넣은 오류를 잡아냈습니까?", field(
       "bad",
       "시험에 쓸 불합격 사례",
       ex("원문의 매출 증가율 3%를 8%로 바꾼 요약", "기한이 없는 항목에 날짜를 지어 넣은 결과물", "숫자 하나를 원자료와 다르게 바꾼 결과물"),
@@ -1358,8 +1352,8 @@ function review() {
     '<div class="group" hidden id="rework"><h3>놓친 것을 지금 알아서 다행입니다</h3><p>검수 기준을 한 줄 고쳐 다시 시험합니다. 무엇을 확인할지와 어떻게 확인할지를 한 문장에 함께 적으면 놓치는 일이 줄어듭니다. 운영 계획서를 먼저 쓰고 돌아와도 됩니다.</p><div class="tools">' +
     button("fixRules", "검수 기준 고치러 가기 ↑") +
     button("go4", "운영 계획서 먼저 쓰기") +
-    "</div></div>"
-  );
+    "</div></div>"],
+  ];
 }
 const returns = [
   "선정 · 새 업무 고르기",
@@ -1369,8 +1363,8 @@ const returns = [
   "검증 · 검수 기준 수정",
 ];
 function plan() {
-  return (
-    `<div class="group"><h3>위임 근거</h3><p data-total></p><p>검수 시험　${escapeText(d.detected || "기록 전")}</p></div>` +
+  return [
+    ["계속 맡길지 정하기", "이 일을 계속 맡기시겠습니까?", `<div class="group"><h3>위임 근거</h3><p data-total></p><p>검수 시험　${escapeText(d.detected || "기록 전")}</p></div>` +
     `<dl class="rule-card"><div><dt>확대</dt><dd>실행한 날 모두 합격했고, 사람이 쓴 시간이 위임 전의 절반 이하로 줄었고, 금지선을 어기지 않았고, 검수 시험도 통과했습니다.</dd></div><div><dt>중단</dt><dd>합격한 날이 절반 이하이거나, 사람이 쓴 시간이 줄지 않았거나, 에이전트가 금지선을 어겼습니다. 하나라도 해당하면 중단을 검토합니다.</dd></div><div><dt>유지</dt><dd>확대에도 중단에도 해당하지 않습니다.</dd></div></dl>${'<p class="advice" data-advice></p>'}` +
     field("violation", "일주일 동안 에이전트가 금지선을 어긴 적이 있습니까?", "", ["없음", "있음"]) +
     field("decision", "위임 범위", "", "유지 확대 중단".split(" ")) +
@@ -1385,9 +1379,8 @@ function plan() {
       "다음에 맡길 업무 또는 중단 후 조치",
       "경쟁사 공시 변동 요약",
       "text",
-    ) +
-    "<h3>90일 운영 계획</h3>" +
-    [30, 60, 90]
+    )],
+    ["90일 계획 쓰기", "앞으로 90일 동안 무엇을 하시겠습니까?", [30, 60, 90]
       .map((n, i) =>
         field(
           "p" + n,
@@ -1400,9 +1393,8 @@ function plan() {
         ),
       )
       .join("") +
-    `<div class="group move"><h3>회사 자료로 옮기기 전에</h3><p>아래 네 가지에 모두 답할 수 있으면 연습 자료를 실제 자료로 바꿉니다. 하나라도 답할 수 없으면 연습 자료로 더 연습합니다.</p><ul><li>회사가 승인한 업무용 계정으로 실행합니까?</li><li>회사가 이 자료를 AI에 넣어도 된다고 정했습니까? 개인정보, 계약 금액, 미공개 정보는 따로 확인합니다.</li><li>결과가 틀렸을 때 멈추고 고칠 책임자가 있습니까?</li><li>결과물을 밖으로 내보내기 전에 사람이 확인합니까?</li></ul><div class="tools">${button("prep", "실습 준비에서 자세히")}</div></div>` +
-    `<div class="tools">${button("present", "발표문 보기")}${button("archive", "이번 계획 보관")}${button("history", "이전 계획과 비교")} </div>`
-  );
+    `<div class="group move"><h3>회사 자료로 옮기기 전에</h3><p>아래 네 가지에 모두 답할 수 있으면 연습 자료를 실제 자료로 바꿉니다. 하나라도 답할 수 없으면 연습 자료로 더 연습합니다.</p><ul><li>회사가 승인한 업무용 계정으로 실행합니까?</li><li>회사가 이 자료를 AI에 넣어도 된다고 정했습니까? 개인정보, 계약 금액, 미공개 정보는 따로 확인합니다.</li><li>결과가 틀렸을 때 멈추고 고칠 책임자가 있습니까?</li><li>결과물을 밖으로 내보내기 전에 사람이 확인합니까?</li></ul><div class="tools">${button("prep", "실습 준비에서 자세히")}</div></div>`],
+  ];
 }
 
 const conditions = [
@@ -1419,27 +1411,33 @@ function startBox() {
   <label>맡길 일<input data-key="task" type="text" maxlength="32" placeholder="예시 · 거래처 미팅 회의록 정리" value="${escapeText(d.task)}"></label>
   <label class="start-min">지금 한 번에 걸리는 시간(분)<input data-key="minutes" type="number" min="1" max="1440" step="1" placeholder="예시 · 30" value="${escapeText(d.minutes)}"></label></div>
   <div class="start-fit"><h3>첫 업무로 알맞은지 확인합니다</h3><a class="fit-link" href="#p/criteria">채점표로 점수 매기기 →</a>${criteria.map((c, i) => check(fitKey(i), c)).join("")}<div id="practice" hidden>${check("practice", "연습으로 계속하기")}</div><p id="fit-note" role="status"></p><div id="fit-next" hidden>${button("firstCell", "첫 칸 쓰러 가기 ↓")}</div></div>
-  <div class="start-like"><p>비슷한 일을 고르면 여덟 칸이 예시로 채워집니다. 예시를 우리 일에 맞게 고쳐 쓰면 됩니다.</p><div>${jobs.map((j, i) => button("job" + i, j[0])).join("")}</div></div></div>`;
+  <div class="start-like"><p>비슷한 일을 고르면 예시가 채워집니다. 우리 일에 맞게 고쳐 쓰면 됩니다.</p><div>${jobs.map((j, i) => button("job" + i, j[0])).join("")}</div></div></div>`;
 }
-// 직무기술서 쓰기는 앞뒤의 상세 페이지(노하우 증류하기, 에이전틱 루프의 요건)와 같은 틀을 쓴다. 목차 띠, 번호 붙은 종이 판, 이전·다음 순서다.
+// 다섯 작업 화면은 상세 페이지와 같은 틀(stagePage)을 쓴다. 목차 띠, 번호 붙은 종이 판, 이전·다음 순서다.
 function designPage(bottom) {
   const parts = [
-    ["맡길 일", "어떤 일을 맡기시겠습니까?", startBox()],
-    ["여덟 칸 양식", "직무기술서는 여덟 칸으로 이루어집니다", `<div class="jd-lead"><p>판의 원이나 사각형을 누르면 아래 문서에서 해당하는 칸으로 이동합니다. 지금 정하기 어려운 칸은 「아직 못 정함」을 표시하고 넘어갑니다.</p><div class="tools">${button("sample", "견본 보기")}${button("jumpJD", "문서에 쓰기 ↓")}</div></div>
+    ["맡길 일 정하기", "어떤 일을 맡기시겠습니까?", startBox()],
+    ["직무기술서 살펴보기", "직무기술서에는 이런 내용이 들어갑니다", `<div class="jd-lead"><p>판의 원이나 사각형을 누르면 아래 문서에서 해당하는 칸으로 이동합니다. 지금 정하기 어려운 칸은 「아직 못 정함」을 표시하고 넘어갑니다.</p><div class="tools">${button("sample", "견본 보기")}${button("jumpJD", "문서에 쓰기 ↓")}</div></div>
  ${jdBoard({ value: cellValue, edit: true })}${filmTicket(2)}`],
-    ["문서 쓰기", "여덟 칸에 답해 문서를 완성합니다", jdForm()],
-    ["저장과 다음 단계", "문서를 저장하고 채용 단계로 갑니다", `<div class="sheet"><div class="tools">${button("markdown", "파일로 받기")}${button("print", "인쇄 · PDF 저장")}${button("skill", "스킬 파일 받기")}</div>${bottom}</div>`],
+    ["직접 쓰기", "내 업무로 직접 써 보세요", jdForm()],
+    ["저장하기", "다 쓰셨으면 저장하세요", `<div class="sheet"><div class="tools">${button("markdown", "파일로 받기")}${button("print", "인쇄 · PDF 저장")}${button("skill", "스킬 파일 받기")}</div>${bottom}</div>`],
   ];
-  const pager = [["distill", "← 이전", ""], ["l01", "다음 →", "next"]].map(([id, label, cls]) => `<a href="#p/${id}" class="${cls}"><small>${label}</small>${window.AX_PAGES[id].title}</a>`).join("");
-  const hero = boardHero("write", `<div class="file-links"><a href="#materials-0">← ${stages[0][1]} 단계로 돌아가기</a>${button("files", "업무 전환")}</div>
-  <small>${stages[0][1]}　 /　 사전 과제</small><h1 tabindex="-1">${stages[0][2]}</h1><p>맡길 일 하나를 정하고 여덟 칸에 답합니다. 다 쓰면 에이전트의 첫 직무가 생깁니다.</p>
-  <ul class="doc-chips"><li>워크숍 사전 과제</li><li>${cardMinutes["직무기술서 쓰기"]}분</li></ul>`);
+  return stagePage({ scene: "write", tag: "사전 과제", lead: "에이전트에게 맡길 일을 정하고 목표, 평가 기준, 하면 안 되는 일을 적습니다. 다 쓰면 에이전트의 첫 직무가 생깁니다.", chips: ["워크숍 사전 과제", cardMinutes["직무기술서 쓰기"] + "분"], parts });
+}
+// 작업 화면마다 앞뒤로 이어지는 상세 페이지
+const stagePager = [["distill", "l01"], ["convert", "l05"], ["rubric", "troubleshoot"], ["reviewer", "l09"], ["l10", "reassess"]];
+function stagePage({ scene, tag, lead, chips, parts, end = "" }) {
+  const [, name, output] = stages[index];
+  const pager = stagePager[index].map((id, i) => `<a href="#p/${id}" class="${i ? "next" : ""}"><small>${i ? "다음 →" : "← 이전"}</small>${window.AX_PAGES[id].title}</a>`).join("");
+  const hero = boardHero(scene, `<div class="file-links"><a href="#materials-${index}">← ${name} 단계로 돌아가기</a>${button("files", "업무 전환")}</div>
+  <small>${name}　 /　 ${tag}</small><h1 tabindex="-1">${output}</h1><p>${lead}</p>
+  <ul class="doc-chips">${chips.map((c) => `<li>${c}</li>`).join("")}</ul>`);
   return `${hero}
   <div class="doc-layout">
     <nav class="doc-toc" aria-label="이 페이지의 목차"><small>목차</small>${parts.map(([toc], i) => `<button type="button" data-jump="doc-sec-${i}"><i>${serial(i)}</i><span>${toc}</span></button>`).join("")}</nav>
     <div class="doc-body" style="--slides: '${serial(parts.length - 1)}'">
       ${parts.map(([, h, html], i) => `<section class="doc-sec" id="doc-sec-${i}" tabindex="-1"><h2>${h}</h2>${html}</section>`).join("")}
-      <div class="doc-pager">${pager}</div>
+      ${end}<div class="doc-pager">${pager}</div>
     </div>
   </div>`;
 }
@@ -1473,6 +1471,8 @@ function loopGuide() {
   );
 }
 const claudeLink = '<a href="https://claude.ai" target="_blank" rel="noopener">Claude 열기 ↗</a>';
+const todoTitles = ["", "Claude에서 이렇게 실행합니다", "하루에 한 번 이렇게 합니다", "검수 에이전트를 이렇게 시험합니다", "기록을 보고 이렇게 정합니다"];
+// 단계마다 [목차 이름, 제목, 내용]의 묶음을 돌려준다.
 const stageForms = [null, hire, trial, review, plan];
 // 내 업무로 할 때 단계마다 실제로 하는 일. [할 일, 단추 동작, 단추 이름]
 // 웹에서 공개 자료를 찾는 일은 폴더에 새 자료가 없어도 날마다 할 일이 있다.
@@ -1541,19 +1541,17 @@ function workspace() {
   const s = stages[index];
   const bottom = `<div class="bottom"><div id="condition"></div>${button("continue", index === 4 ? "선택한 단계로 돌아가기 ↩" : stages[index + 1][1] + " 단계로 →", "cta")}</div>`;
   if (index === 0) return designPage(bottom);
-  const links = `<div class="file-links"><a href="#home">← 첫 화면</a>${button("files", "업무 전환")}</div>`;
-  const small = `<small>${s[1]}　 /　 내 업무</small>`;
-  const hero = boardHero(s[0], `${links}${small}<h1 tabindex="-1">${s[2]}</h1><p>${s[4]}</p>`);
-  const nav = `<nav aria-label="에이전트 인사 파일의 단계">${steps(true)}</nav>`;
-  return `${hero}
- <div class="board-body">${nav}
- <div class="folder stage-folder"><section class="sheet"><small id="status"></small>${todoBox()}
- <div class="stage-form">${stageForms[index]()}</div>
- <div class="tools out-tools">${button("preview", "미리보기")}${button("print", "인쇄 · PDF 저장")}${button("markdown", "파일로 받기")}</div>
- ${bottom}</section><aside class="file">${badge()}<i class="pin"></i></aside></div>${index === 4 ? '<div class="own-end"></div>' : ""}</div>`;
+  const paper = (html, cls = "") => `<div class="sheet ${cls}">${html}</div>`;
+  const minutes = { 2: cardMinutes["수습 일지 쓰기"], 4: cardMinutes["운영 계획서 쓰기"] }[index];
+  const parts = [
+    ["따라 하기", todoTitles[index], paper(todoBox())],
+    ...stageForms[index]().map(([toc, h, html]) => [toc, h, paper(html, "stage-form")]),
+    ["저장하기", "다 적으셨으면 저장하세요", paper(`<div class="save-row"><div><small id="status"></small><div class="tools out-tools">${button("preview", "미리보기")}${button("print", "인쇄 · PDF 저장")}${button("markdown", "파일로 받기")}</div>${index === 4 ? `<div class="tools">${button("present", "발표문 보기")}${button("archive", "이번 계획 보관")}${button("history", "이전 계획과 비교")}</div>` : ""}</div>${badge()}</div>${bottom}`)],
+  ];
+  return stagePage({ scene: s[0], tag: "내 업무", lead: s[4], chips: ["워크숍 " + s[3], minutes ? minutes + "분" : ""].filter(Boolean), parts, end: index === 4 ? '<div class="own-end"></div>' : "" });
 }
 const finishWords = [
-  "여덟 칸이 모두 찼습니다. 말랑이에게 첫 직무가 생겼습니다.",
+  "직무기술서를 다 쓰셨습니다. 말랑이에게 첫 직무가 생겼습니다.",
   "두 번째 시험에 합격했습니다. 사원증이 나왔습니다.",
   "일주일 기록을 마쳤습니다. 이제 숫자로 이야기할 수 있습니다.",
   "검수 에이전트가 넣어 둔 오류를 잡아냈습니다. 다른 오류도 같은 방법으로 시험합니다.",
@@ -1569,7 +1567,7 @@ function finishText() {
   if (left.length)
     return `<b>다음 할 일</b><span>${index === 2 ? left[0][2] + 1 + "일차, " : ""}${escapeText(left[0][1])}</span>${button("fixFirst", "쓰러 가기 →")}`;
   const later = index ? 0 : cells.filter(([k]) => d[k + "Later"]).length;
-  if (later) return `<b class="done">여덟 칸 가운데 ${8 - later}칸을 정했습니다.</b><span>아직 못 정한 ${later}칸은 문서에 「수업에서 확인」으로 적힙니다. 채용 단계에서 실행하기 전에 마저 정합니다.</span>${button("copyJD", "문서 복사")}`;
+  if (later) return `<b class="done">거의 다 쓰셨습니다.</b><span>아직 못 정한 ${later}칸은 문서에 「수업에서 확인」으로 적힙니다. 채용 단계에서 실행하기 전에 마저 정합니다.</span>${button("copyJD", "문서 복사")}`;
   return `<b class="done">${finishWords[index]}</b>${index ? "" : `<span>복사해 두면 어디서든 다시 쓸 수 있습니다. 워크숍에 참가하시면 이 문서를 사전 과제로 제출합니다.</span>${button("copyJD", "문서 복사")}`}`;
 }
 function fixFirst(i = index) {
@@ -1875,7 +1873,7 @@ function pop(title, html) {
 function choose() {
   pop(
     "맡길 업무 고르기",
-    `<p>${criteria.join(" ")}</p><p class="notice">예시를 선택하면 여덟 칸이 채워집니다. 내 업무에 맞게 고치고, 선정 기준은 직접 확인합니다. 기존 기록은 ‘업무 전환’에서 다시 열 수 있습니다.</p>${jobs.map((j, i) => button("job" + i, `<div>${j[0]}<span>${j[4]}</span></div> ↗`, "option")).join("")}`,
+    `<p>${criteria.join(" ")}</p><p class="notice">예시를 선택하면 직무기술서가 채워집니다. 내 업무에 맞게 고치고, 선정 기준은 직접 확인합니다. 기존 기록은 ‘업무 전환’에서 다시 열 수 있습니다.</p>${jobs.map((j, i) => button("job" + i, `<div>${j[0]}<span>${j[4]}</span></div> ↗`, "option")).join("")}`,
   );
 }
 function guide() {
@@ -2110,7 +2108,7 @@ function applyJobExample(i) {
 function showBoard(note = "") {
   modal.close();
   if (index !== 0) return go(0);
-  toast("여덟 칸을 예시로 채웠습니다. 칸을 눌러 우리 일에 맞게 고치세요. " + note);
+  toast("직무기술서를 예시로 채웠습니다. 칸을 눌러 우리 일에 맞게 고치세요. " + note);
   $("#doc-sec-1").scrollIntoView({ behavior: calm.matches ? "auto" : "smooth" });
 }
 function switchFile(next, files, stage) {
@@ -2415,7 +2413,7 @@ document.addEventListener("click", (e) => {
     const y = $(".days").getBoundingClientRect().top;
     render();
     $(".days .current").focus({ preventScroll: true });
-    if (y < 0) $(".days").scrollIntoView({ block: "start" });
+    if (y < 80) $(".days").scrollIntoView({ block: "start" });
     else window.scrollBy(0, $(".days").getBoundingClientRect().top - y);
   } else actions[action]?.();
 });
