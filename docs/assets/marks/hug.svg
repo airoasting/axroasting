@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<title>AX Roasting · 포옹</title>
+<defs><linearGradient id="peach" x2=".35" y2="1"><stop stop-color="#ffb848"/><stop offset="1" stop-color="#ff622a"/></linearGradient></defs>
+<g transform="rotate(5 64 64)"><path stroke="#7f3617" stroke-width="12" stroke-linecap="round" d="M10 61v12m108-12v12"/><rect x="12" y="15" width="104" height="101" rx="46" fill="#ff752f"/>
+<path fill="#ffba43" d="M66 15H58Q12 15 12 63v7q0 46 46 46h8L55 82l14-28Z"/>
+<rect x="18" y="34" width="92" height="52" rx="26" fill="#442419"/>
+<path d="M73 16v6l-6 5" stroke="#703413" stroke-width="3" fill="none"/><circle cx="67" cy="27" r="3.5" fill="#703413"/>
+<g transform="translate(6 7) scale(.91)"><path d="M29 66l9-17q2-4 4 0l9 17M78 48l18 18M96 48 78 66" fill="none" stroke="#fff2ce" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path d="M54 94q10 10 20 0" stroke="#442419" stroke-width="5" stroke-linecap="round" fill="none"/></g>
+</svg>

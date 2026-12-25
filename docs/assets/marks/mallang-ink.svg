@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 252 206">
+<title>두 손을 내민 말랑이</title>
+<defs>
+ <pattern id="etch" width="4" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(33)"><path d="M1 0v5" stroke="#1f1d1a" stroke-width=".7"/></pattern>
+ <pattern id="rust" width="3.5" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M1 0v6" stroke="#b5532c" stroke-width="1.2"/></pattern>
+ <g id="hand">
+ <path fill="#fbf8f1" d="M-24 4C-24-9-15-16-2-16 14-17 23-10 23 4Q23 17 10 17L-10 17Q-24 17-24 4Z"/>
+ <path fill="url(#etch)" stroke="none" d="M-23-3Q-21 12-8 13L19 11Q16 18-10 17Q-26 17-23-3"/>
+ <path d="M-7 16q-1-5 .4-11M6 16Q5 10 6 5M-17-4q2-5 9-6" fill="none"/>
+ </g>
+</defs>
+<g fill="none" stroke="#1f1d1a" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M2 177Q1 89 3 3Q123 1 249 3L250 176Q120 178 2 177Z" stroke-width="1.15"/>
+ <path d="M7 39V8L59 7M246 114l-1 58-27 1" stroke-width=".7"/>
+ <path fill="url(#etch)" stroke="none" d="M3 151Q33 157 70 139L208 147Q231 159 249 150V176H3Z"/>
+ <g stroke="#b5532c" stroke-width="1.9">
+ <path d="M36 57l13 9M54 43l6 12M32 75l9 2M203 32q2 12 11 13-10 2-11 13-2-11-10-13 9-2 10-13ZM222 63v10m-5-5h10"/>
+ </g>
+ <g transform="rotate(-7 126 110)">
+ <path d="M124 54Q117 33 142 23M128 51Q123 35 143 25"/>
+ <circle cx="148" cy="21" r="9.7" fill="#b5532c" stroke="#b5532c"/>
+ <path d="M142 20q1-4 5-5" stroke="#fbf8f1" stroke-width="2"/>
+ <path d="M51 103Q35 101 35 114v15q1 13 17 11M201 103q16-2 16 11v15q-1 13-17 11" fill="url(#rust)"/>
+ <path d="M40 113v16m172-16v16"/>
+ <path fill="#fbf8f1" stroke-width="2.1" d="M44 132C43 82 73 45 126 45C180 44 208 80 208 130Q208 166 177 171L70 171Q45 166 44 132Z"/>
+ <path fill="url(#rust)" stroke="none" d="M47 112Q62 45 128 45Q176 43 199 91Q170 50 128 52Q66 53 47 112"/>
+ <path fill="url(#etch)" stroke="none" d="M49 136Q53 164 130 161Q201 160 205 112Q220 176 164 171H76Q51 166 49 136"/>
+ <path d="M57 96Q65 74 86 63M91 60l7-3M198 97q5 13 5 28" stroke-width=".95"/>
+ <path fill="#fbf8f1" stroke-width="1.85" d="M61 124C61 88 90 68 126 68S191 88 191 124Q191 159 126 159T61 124Z"/>
+ <path d="M64 123Q66 83 110 73M116 72l8-.5M139 155q37-1 46-20" stroke-width=".85"/>
+ <path stroke-width="8.5" d="M80 120l13-23q2-3 4 0l13 23M143 96l25 24m0-24-25 24"/>
+ <g stroke="#b5532c" stroke-width="2.7"><path d="M76 136l5-7m1 9 6-9m0 10 6-8m64 5 5-7m1 9 6-9m0 10 6-8"/></g>
+ </g>
+ <path d="M58 161Q93 180 153 164L179 173 90 176Z" fill="url(#etch)" stroke="none"/>
+ <path d="M99 174Q126 178 151 174" />
+ <use href="#hand" transform="translate(80 175) rotate(4)"/>
+ <use href="#hand" transform="translate(172 175) rotate(-4)"/>
+</g></svg>

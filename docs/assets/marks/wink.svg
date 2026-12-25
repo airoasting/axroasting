@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><title>AX Roasting · AX 표정</title><defs>
+<linearGradient id="roast" x1="0" y1="1" x2=".85" y2="0"><stop stop-color="#982807"/><stop offset=".5" stop-color="#e75b10"/><stop offset="1" stop-color="#ffab28"/></linearGradient>
+</defs><path stroke="#6a2c0e" stroke-width="10" stroke-linecap="round" d="M9 58v15m110-15v15"/>
+<rect x="14" y="17" width="100" height="94" rx="42" fill="url(#roast)"/>
+<path fill="#ffb33f" d="M64 17H56Q14 17 14 59v10q0 42 42 42h8V77l21-28H64Z"/>
+<path d="M64 17v33h19L64 77v34" stroke="#fff4d8" stroke-width="4" stroke-linejoin="round" fill="none"/>
+<path stroke="#713013" stroke-linecap="round" stroke-width="3" fill="none" d="M76 20v12L70 38m20 48v-7l14-13"/>
+<circle cx="70" cy="38" r="3.5" fill="#713013"/><circle cx="90" cy="86" r="3.5" fill="#713013"/>
+<g fill="none" stroke="#32180e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M29 66l9-17q2-4 4 0l9 17M78 48l18 18M96 48 78 66"/><path d="M51 81q12 12 24 0" stroke-width="5"/></g></svg>

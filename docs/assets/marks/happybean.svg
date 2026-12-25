@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<title>AX Roasting · 방긋 빈</title>
+<defs><linearGradient id="peach" x2=".35" y2="1"><stop stop-color="#ffb848"/><stop offset="1" stop-color="#ff622a"/></linearGradient></defs>
+<g transform="rotate(-9 64 64)"><path stroke="#7f3617" stroke-width="12" stroke-linecap="round" d="M10 61v12m108-12v12"/><path d="M12 73C12 34 44 13 78 13c27 0 39 21 39 46 0 36-28 57-65 57-25 0-40-17-40-43Z" fill="url(#peach)"/>
+<path d="M19 44C32 20 55 12 80 13 65 37 40 27 19 44Z" fill="#ffcc64"/>
+<path d="M19 44C40 27 65 37 80 13" stroke="#fff1cb" stroke-width="5" fill="none" stroke-linecap="round"/>
+<g transform="translate(2 5)"><path d="M29 66l9-17q2-4 4 0l9 17M78 48l18 18M96 48 78 66" fill="none" stroke="#381b10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path fill="#411e0f" d="M49 78c-1-6 7-2 15-2s16-4 15 2c-1 9-8 15-15 15s-14-6-15-15Z"/><path fill="#ff997b" d="M55 89q9-10 18 0-9 9-18 0Z"/></g></g>
+</svg>

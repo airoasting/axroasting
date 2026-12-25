@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><title>AX Roasting · 로봇 빈</title><defs>
+<linearGradient id="roast" x1="0" y1="1" x2=".85" y2="0"><stop stop-color="#982807"/><stop offset=".5" stop-color="#e75b10"/><stop offset="1" stop-color="#ffab28"/></linearGradient>
+</defs><path fill="#622606" d="M14 57q-11-1-11 11v5q0 11 12 10m98-40q12-3 12 10v5q0 9-12 11"/>
+<path fill="url(#roast)" d="M11 75C11 34 43 8 80 8c26 0 38 19 38 44 0 40-30 68-68 68C24 120 11 102 11 75Z"/>
+<path fill="#ffad32" d="M11 75C11 37 39 12 76 8c-2 16-19 22-16 44 4 31 1 48-19 67-21-4-30-21-30-44Z"/>
+<path fill="none" stroke="#fff2cc" stroke-width="5" d="M80 8C76 29 54 33 63 62S66 102 44 120"/>
+<path d="M87 33v-8m0 8-13 13m15 30L78 88v8m28-31-12 15v6" fill="none" stroke="#ffc166" stroke-width="3.4" stroke-linecap="round"/>
+<g fill="#ffe0a0"><circle cx="87" cy="24" r="4"/><circle cx="78" cy="96" r="4"/><circle cx="94" cy="86" r="3.5"/></g>
+<g transform="rotate(-7 64 58)"><rect x="23" y="39" width="82" height="38" rx="19" fill="#381b10"/><g transform="translate(64 58) scale(1.16)" fill="none" stroke="#fff9e9" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-22 8l7-15q2-4 4 0l7 15M-19 3h12M5-8 20 8M20-8 5 8"/></g><path d="M50 86q8 8 16 0" fill="none" stroke="#48200e" stroke-width="4.5" stroke-linecap="round"/></g></svg>

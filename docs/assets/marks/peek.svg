@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><title>AX Roasting · 빼꼼</title>
+<g transform="rotate(-6 64 66)">
+
+<path d="M63 32Q58 18 74 11" stroke="#542817" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="76" cy="11" r="7" fill="#ff6626"/>
+<path stroke="#7f3617" stroke-width="12" stroke-linecap="round" d="M10 61v12m108-12v12"/><path d="M12 76C12 44 32 23 64 23s52 21 52 53c0 28-22 36-52 36s-52-8-52-36Z" fill="#ff802e"/>
+<path d="M23 72c0-23 18-35 41-35s41 12 41 35c0 18-16 25-41 25s-41-7-41-25Z" fill="#fff0ca"/>
+<g transform="translate(12 12) scale(0.82)"><path d="M29 66l9-17q2-4 4 0l9 17M78 48l18 18M96 48 78 66" fill="none" stroke="#381b10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><g fill="#ff906e"><ellipse cx="32" cy="79" rx="11" ry="6"/><ellipse cx="96" cy="79" rx="11" ry="6"/></g></g><g fill="#ff9e47" stroke="#ce551a" stroke-width="2.5"><rect x="21" y="93" width="29" height="23" rx="11" transform="rotate(13 35 105)"/><rect x="78" y="93" width="29" height="23" rx="11" transform="rotate(-13 93 105)"/></g><path d="M31 106l-1 8m9-7-1 8m51-8 1 8m7-9 1 8" stroke="#ce551a" stroke-width="2.6" stroke-linecap="round"/>
+</g></svg>

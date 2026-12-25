@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="25 1 202 202">
+<title>AX Roasting · 말랑이 · 단계별 손동작 선화</title>
+<defs>
+ <pattern id="etch" width="4" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(33)"><path d="M1 0v5" stroke="#1f1d1a" stroke-width=".7"/></pattern>
+ <pattern id="rust" width="3.5" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M1 0v6" stroke="#b5532c" stroke-width="1.2"/></pattern>
+</defs>
+<style>
+  .pose {display:none}
+  .pose:target {display:inline}
+  .pose:target ~ .rest {display:none}
+</style>
+<g fill="none" stroke="#1f1d1a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+ <g stroke="#b5532c" stroke-width="2.1"><path d="M36 57l13 9M54 43l6 12M32 75l9 2M203 30q2 12 11 13-10 2-11 13-2-11-10-13 9-2 10-13Z"/></g>
+ <g transform="rotate(-7 126 110)">
+ <path d="M124 54Q117 33 142 23M128 51Q123 35 143 25"/>
+ <circle cx="148" cy="21" r="9.7" fill="#b5532c" stroke="#b5532c"/>
+ <path d="M142 20q1-4 5-5" stroke="#fbf8f1" stroke-width="2"/>
+ <path d="M51 103Q35 101 35 114v15q1 13 17 11M201 103q16-2 16 11v15q-1 13-17 11" fill="url(#rust)"/>
+ <path d="M40 113v16m172-16v16"/>
+ <path fill="#fbf8f1" stroke-width="2.1" d="M44 132C43 82 73 45 126 45C180 44 208 80 208 130Q208 166 177 171L70 171Q45 166 44 132Z"/>
+ <path fill="url(#rust)" stroke="none" d="M47 112Q62 45 128 45Q176 43 199 91Q170 50 128 52Q66 53 47 112"/>
+ <path fill="url(#etch)" stroke="none" d="M49 136Q53 164 130 161Q201 160 205 112Q220 176 164 171H76Q51 166 49 136"/>
+ <path d="M57 96Q65 74 86 63M91 60l7-3M198 97q5 13 5 28" stroke-width=".95"/>
+ <path fill="#fbf8f1" stroke-width="1.85" d="M61 124C61 88 90 68 126 68S191 88 191 124Q191 159 126 159T61 124Z"/>
+ <path d="M64 123Q66 83 110 73M116 72l8-.5M139 155q37-1 46-20" stroke-width=".85"/>
+ <path stroke-width="8.5" d="M80 120l13-23q2-3 4 0l13 23M143 96l25 24m0-24-25 24"/>
+ <g stroke="#b5532c" stroke-width="2.7"><path d="M76 136l5-7m1 9 6-9m0 10 6-8m64 5 5-7m1 9 6-9m0 10 6-8"/></g>
+ </g>
+</g>
+<g transform="translate(25 1) scale(1.577)" fill="#fbf8f1" stroke="#1f1d1a" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <g id="paw">
+      <path d="M21 105C21 97 27 94 36 94 46 94 51 98 51 105Q51 115 43 115L30 115Q21 115 21 105Z"/>
+      <path fill="url(#etch)" stroke="none" d="M22 104Q24 112 32 112L49 110Q47 115 42 115L30 115Q21 114 22 104"/>
+      <path d="M32 107v7m8-7v7"/>
+    </g>
+    <g id="wave">
+      <path d="M14 99Q8 96 6 86L3 76C2 70 9 69 11 74L13 79L12 68C12 62 20 62 20 68L21 78L24 70C26 65 33 68 31 74L28 84L33 81C39 78 41 85 36 90L28 98Q23 102 14 99Z"/>
+      <path d="M3 61l-1 -5m7 2 1-6" fill="none"/>
+    </g>
+  </defs>
+  <g class="pose" id="design">
+    <use href="#paw"/>
+    <path d="M87 111Q80 110 80 102V91Q80 86 86 86H97V71C97 64 107 64 107 71V91Q114 92 113 99Q112 112 101 112Z"/>
+    <path d="M81 95h8m-7 7h7M99 58l-2-5m12 8 4-5"/>
+  </g>
+  <g class="pose" id="hire">
+    <use href="#wave"/><use href="#paw" transform="translate(56 0)"/>
+  </g>
+  <g class="pose" id="trial">
+    <use href="#paw" transform="rotate(25 36 104) translate(11 -14)"/>
+    <use href="#paw" transform="translate(128 0) scale(-1 1) rotate(25 36 104) translate(11 -14)"/>
+  </g>
+  <g class="pose" id="review">
+    <use href="#paw"/>
+    <path d="M84 108V91Q94 85 95 74C96 66 106 70 105 79L104 85H115Q122 85 120 93L116 105Q114 111 107 111H94Z"/>
+    <path d="M118 94h-7m5 8h-6M111 74l4-6m1 12 7-2"/>
+  </g>
+  <g class="pose" id="plan">
+    <use href="#wave"/><use href="#wave" transform="translate(128 0) scale(-1 1)"/>
+  </g>
+  <g class="rest">
+    <use href="#paw" transform="rotate(7 36 104)"/>
+    <use href="#paw" transform="translate(128 0) scale(-1 1) rotate(7 36 104)"/>
+  </g>
+</g>
+</svg>

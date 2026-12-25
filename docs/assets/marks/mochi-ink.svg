@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<title>AX Roasting · 말랑이</title>
+<g transform="rotate(-7 64 66)" stroke="#1f1d1a" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" fill="none">
+<path d="M63 32Q58 18 74 11"/><circle cx="76" cy="11" r="7" fill="#b5532c" stroke="none"/>
+<path stroke="#b5532c" stroke-width="12" d="M10 61v12m108-12v12"/>
+<path d="M12 76C12 44 32 23 64 23s52 21 52 53c0 28-22 36-52 36s-52-8-52-36Z" fill="#fbf8f1"/>
+<path d="M23 72c0-23 18-35 41-35s41 12 41 35c0 18-16 25-41 25s-41-7-41-25Z" stroke-width="2.5"/>
+<g transform="translate(10 12) scale(.85)"><path d="M29 66l9-17q2-4 4 0l9 17M78 48l18 18M96 48 78 66" stroke-width="9"/>
+<path stroke="#b5532c" d="M26 80l4-6m3 6 4-6m54 6 4-6m3 6 4-6"/></g></g></svg>

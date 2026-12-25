@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="AX Roasting">
+<defs>
+<linearGradient id="orange" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#ff9c37"/><stop offset="1" stop-color="#ff5525"/></linearGradient>
+<clipPath id="face"><path d="M9 76C9 39 32 19 67 19c33 0 52 21 52 53 0 33-23 48-59 48C28 120 9 107 9 76Z"/></clipPath>
+</defs>
+<g transform="rotate(-7 64 64)">
+<g clip-path="url(#face)"><path fill="url(#orange)" d="M0 0h128v128H0z"/><path fill="#ffb344" d="M71 15C38 41 98 84 55 123H-2V10Z"/></g>
+<path d="M63 33C54 21 52 5 63 6c13 2 2 26 23 14l9-6" stroke="#242018" stroke-width="5.8" fill="none" stroke-linecap="round"/><circle cx="96" cy="13" r="6.3" fill="#242018"/>
+<g fill="#251c14"><ellipse cx="43" cy="68" rx="7.4" ry="13.2"/><ellipse cx="82" cy="68" rx="7.4" ry="13.2"/></g>
+<path d="M54 88q8 9 17 0" stroke="#251c14" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+<g fill="#fff8e3"><circle cx="45" cy="62" r="2.6"/><circle cx="84" cy="62" r="2.6"/></g></g></svg>

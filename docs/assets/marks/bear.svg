@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><title>AX Roasting · 곰돌이</title>
+<g transform="rotate(6 64 66)">
+<g fill="#a94718"><circle cx="28" cy="39" r="20"/><circle cx="100" cy="39" r="20"/></g><g fill="#ffbc5c"><circle cx="28" cy="39" r="11"/><circle cx="100" cy="39" r="11"/></g>
+<path d="M63 32Q58 18 74 11" stroke="#542817" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="76" cy="11" r="7" fill="#ff6626"/>
+<path d="M12 76C12 44 32 23 64 23s52 21 52 53c0 28-22 36-52 36s-52-8-52-36Z" fill="#fb8e36"/>
+<path d="M23 72c0-23 18-35 41-35s41 12 41 35c0 18-16 25-41 25s-41-7-41-25Z" fill="#fff0ca"/>
+<g transform="translate(12 16) scale(0.82)"><path d="M29 66l9-17q2-4 4 0l9 17M78 48l18 18M96 48 78 66" fill="none" stroke="#381b10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><g fill="#ff906e"><ellipse cx="32" cy="79" rx="11" ry="6"/><ellipse cx="96" cy="79" rx="11" ry="6"/></g></g>
+</g></svg>

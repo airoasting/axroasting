@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<title>AX Roasting · 로스팅 빈</title>
+<g transform="rotate(-11 64 64)">
+<path fill="#ff6027" d="M9 73C9 34 37 9 77 9c25 0 43 17 43 42 0 42-29 69-68 69C26 120 9 102 9 73Z"/>
+<path fill="#fff2d6" d="M91 7C85 26 68 35 47 35c-16 0-25 5-32 14C25 28 49 7 91 7Z"/>
+<path fill="#ff6027" d="M21 35C30 15 56 3 81 9 71 22 55 26 42 26c-10 0-17 4-21 9Z"/>
+<g fill="#341909"><ellipse cx="50" cy="66" rx="6.8" ry="12"/><ellipse cx="85" cy="66" rx="6.8" ry="12"/></g>
+<path d="M60 84q7 8 15 0" stroke="#341909" stroke-width="5" stroke-linecap="round" fill="none"/>
+</g></svg>

@@ -1,0 +1,15 @@
+@font-face {
+  font-family: "Nunito";
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url("fonts/nunito-latin-wght-normal.woff2") format("woff2");
+}
+.brand, .badge .spread:first-child b {
+  font-family: "Nunito", sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+.badge .spread:first-child b {
+  letter-spacing: -0.025em;
+}

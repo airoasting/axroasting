@@ -1,0 +1,6 @@
+# 공개 저장소에는 실행에 필요한 docs만 올린다. 영상 원본, 강의 계획서, 작업 지침, 이전 시안은 올리지 않는다.
+/*
+!/.gitignore
+!/docs/
+/docs/assets_test/
+.DS_Store
