@@ -950,11 +950,17 @@ main .score-fig.frame-fig td.on button::before { content: ""; position: absolute
   main .score-fig.frame-fig td.on button::before { content: none; }
 }
 @media (max-width: 620px) {
-  main .sc-live { padding: 10px 14px; gap: 10px; }
-  main .score-fig .sc-live p { font-size: 15px; gap: 2px 12px; }
-  main .sc-live strong { flex: 1 0 100%; font-size: 18px; }
-  main .frame-fig .sc-live button { padding: 0 10px; }
+  /* 휴대폰의 판정 줄. 첫 줄 양 끝에 작은 매트릭스와 지우기를 고정하고 가운데에 판정, 둘째 줄에 합계를 둬 점수표를 덜 가린다. */
+  main .score-fig.frame-fig .sc-live { display: block; margin: 8px 0 0; padding: 8px 10px; border-radius: 18px; }
+  main .score-fig.frame-fig .sc-live[hidden] { display: none; }
+  main .sc-live .sc-map { position: absolute; top: 9px; left: 12px; width: 50px; height: 42px; gap: 2px; }
+  main .sc-live .sc-map span { border-radius: 5px; }
+  main .sc-live .sc-pin { width: 14px; height: 14px; margin: -7px 0 0 -7px; }
+  main .score-fig .sc-live p { justify-content: center; font-size: 14px; gap: 2px 12px; }
+  main .sc-live strong { display: grid; flex: 1 0 100%; place-items: center; box-sizing: border-box; min-height: 44px; padding: 0 58px; font-size: 17px; line-height: 1.3; white-space: nowrap; }
+  main .frame-fig .sc-live button { position: absolute; top: 8px; right: 10px; padding: 0 7px; font-size: 14px; }
 }
+@media (max-width: 340px) { main .sc-live strong { font-size: 15px; } }
 /* 팔레트 아래쪽. 왼쪽에 조직 재설계, 오른쪽에 전환 재설계를 두고 이름과 핵심 과제 밑에 질문을 물감 네 칸으로 놓는다 */
 /* 두 프레임워크 페이지의 영문 이름. 제목 오른쪽에 작게 붙이고 좁은 화면에서는 제목 아래로 내린다 */
 .board-title h1 .title-en { margin-left: 10px; font-size: 21px; font-weight: 700; letter-spacing: -0.01em; color: #ffd58f; white-space: nowrap; text-shadow: 0 0 3px rgba(12, 8, 3, 0.9), 0 0 12px rgba(12, 8, 3, 0.95), 0 0 26px rgba(12, 8, 3, 0.9); }
