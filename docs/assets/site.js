@@ -599,7 +599,7 @@ const preparation = [
   {
     type: "사람",
     toc: "누가 하나",
-    title: "이거 제가 직접 해야 돼요? 직원 시키면 안 돼요?",
+    title: "제가 직접 해 보는 게 좋을까요, 직원에게 맡겨도 될까요?",
     summary:
       "첫 업무만큼은 대표가 직접 해 보세요. 그 업무를 잘 아는 실무자 한 명에게 도움을 받으면 됩니다. 두 번째 업무부터는 직원에게 맡겨도 괜찮습니다.",
     body: [
@@ -612,7 +612,7 @@ const preparation = [
   {
     type: "도구",
     toc: "계정과 모델",
-    title: "그래서 뭘 결제하면 돼요? 모델은 뭘 써요?",
+    title: "어떤 요금제와 모델로 시작하면 좋을까요?",
     summary:
       "혼자 연습할 때는 Claude Pro 하나면 충분합니다. 모델은 처음에 선택된 것을 그대로 쓰면 됩니다.",
     body: [
@@ -631,7 +631,7 @@ const preparation = [
   {
     type: "자료",
     toc: "회사 자료",
-    title: "우리 회사 자료, 여기 넣어도 되는 거예요?",
+    title: "우리 회사 자료를 넣어도 괜찮을까요?",
     summary:
       "첫 실습에는 회사 자료를 넣지 마세요. 공개 자료나 가상 자료로 일주일 동안 연습한 뒤, 그 결과에 따라 회사 자료를 쓸지 정합니다.",
     body: [
@@ -694,7 +694,7 @@ const preparation = [
   },
   {
     type: "권한과 책임",
-    title: "AI가 마음대로 메일이라도 보내면 누가 책임져요?",
+    title: "AI가 실수로 메일을 보내면 책임은 누구에게 있을까요?",
     summary:
       "일을 맡긴 대표와 회사가 책임집니다. 그래서 첫 업무에서는 에이전트에게 자료 읽기와 초안 작성까지만 허용하고, 밖으로 내보내는 일은 사람이 합니다.",
     body: [
@@ -707,7 +707,7 @@ const preparation = [
   {
     type: "비용",
     toc: "비용과 시간",
-    title: "한번 해 보는 데 얼마 들어요? 시간은 많이 뺏겨요?",
+    title: "한번 해 보는 데 비용과 시간은 얼마나 들까요?",
     summary:
       "계정 하나로 시작하면 한 달에 22달러가 듭니다. 준비에는 한 시간쯤 걸립니다. 실행하는 일주일 동안에는 매일 기록에 10분을 쓰고, 결과물을 검토하는 시간이 따로 필요합니다.",
     body: [
@@ -725,9 +725,9 @@ const preparation = [
     type: "판단",
     toc: "효과와 중단",
     tones: ["t3", "t2", "t4"],
-    title: "효과가 있는지 어떻게 알아요? 별로면 접어도 돼요?",
+    title: "효과는 어떻게 확인할까요? 기대에 못 미치면 멈춰도 될까요?",
     summary:
-      "별로면 접어도 됩니다. 쉬는 날을 빼고 일주일 동안 실행하세요. 그런 다음 합격한 날이 며칠인지, 사람이 쓴 시간이 줄었는지, 에이전트가 하면 안 되는 일(금지선)을 하지 않았는지 확인하고 정합니다.",
+      "기대에 못 미치면 멈춰도 됩니다. 쉬는 날을 빼고 일주일 동안 실행하세요. 그런 다음 합격한 날이 며칠인지, 사람이 쓴 시간이 줄었는지, 에이전트가 하면 안 되는 일(금지선)을 하지 않았는지 확인하고 정합니다.",
     body: [
       ["더 맡길 때", "실행한 날마다 합격했고, 사람이 쓴 시간이 절반 이하로 줄었고, 금지선을 한 번도 어기지 않았다면 더 맡깁니다. 그 전에 결과를 대신 검사하는 에이전트(검수 에이전트)도 시험해야 합니다. 검수 에이전트는 검증 단계에서 만드니 지금은 몰라도 됩니다."],
       ["고쳐서 다시 할 때", "더 맡기기에는 부족하지만 멈출 정도는 아니라면 원인을 고치고 일주일 더 실행합니다. 다섯 번 가운데 네 번만 합격했거나, 모두 합격했지만 시간이 절반까지 줄지 않은 경우가 그렇습니다."],
@@ -807,7 +807,7 @@ const serial = (n) => String(n + 1).padStart(2, "0");
 window.AX_FRAMEWORK = { roles, questions, courseScope };
 function prepPage() {
   return `${boardHero("ready", `<a class="back-design" href="#materials-prep">← 오리엔테이션 단계로 돌아가기</a>
-  <small>오리엔테이션　 /　 03강</small><h1 tabindex="-1">실습 준비</h1>
+  <small>오리엔테이션　 /　 실습 점검</small><h1 tabindex="-1">실습 준비</h1>
   <p class="doc-subtitle">시작하기 전에 CEO가 묻는 여섯 가지 질문</p>`)}
   <div class="doc-layout prep-layout">
     <nav class="doc-toc" aria-label="이 페이지의 목차"><small>목차</small>${preparation
@@ -817,7 +817,7 @@ function prepPage() {
       <div class="deck-open-bar"><button type="button" class="deck-open" data-deck-open>${typeof deckIcon === "string" ? deckIcon : ""}슬라이드로 보기</button></div>
       ${preparation.map((_, i) => question(i)).join("")}
       <section class="doc-sec guide-review" id="doc-sec-${preparation.length}" tabindex="-1">
-        <h2>앞에서 배운 거, 실제 업무에는 어떻게 써요?</h2>
+        <h2>앞에서 배운 내용을 실제 업무에는 어떻게 쓸까요?</h2>
         <p>매일 아침 산업 뉴스 브리핑을 에이전트에게 맡긴다면, 선행 과정에서 배운 세 가지는 이렇게 씁니다.</p>
         ${prepPalette([
           ["어디까지 허용할까 <small>하네스</small>", "공개 기사와 공시만 읽게 합니다. 메일 도구는 연결하지 않고, 발송은 사람이 합니다."],
@@ -1128,8 +1128,11 @@ function home() {
 const privacy =
   '<p class="notice">공개 자료나, 이름과 숫자를 바꾼 가상 자료로 연습합니다. 회사 자료는 그대로 넣지 않습니다.</p>';
 const verdicts = ["합격", "불합격", "확인 불가"];
-// 오리엔테이션과 증류 단계의 페이지는 영상 1편과 2편의 숲속 무대를 쓴다. 값은 머리 장면의 이름이다. 모양은 design.css
+// 모든 페이지는 영상 1편과 2편의 숲속 무대를 쓴다. 값은 머리 장면의 이름이다. 모양은 design.css
 const boardPages = { curriculum: "plan", l00: "axmap", loops: "hire", l01: "loop", find: "dusk", criteria: "criteria", distill: "ready", sample: "sample" };
+// 따로 정하지 않은 페이지는 단계의 장면을 쓴다. 참고 페이지(용어, 근거)는 해 질 녘 책상이다.
+const stageScenes = ["ready", "hire", "trial", "review", "plan"];
+const boardOf = (id) => boardPages[id] || stageScenes[window.AX_PAGES[id].stage] || "dusk";
 const boardSides = { trial: "right", plan: "right" };
 const boardAlts = {
   axmap: "아침 숲길 오른쪽에서 말랑이가 ‘직무 미정’ 명찰을 달고 서 있다.",
@@ -1229,7 +1232,7 @@ function goCell(k) {
   input.closest(".jd-item").scrollIntoView({ block: "center", behavior: calm.matches ? "auto" : "smooth" });
 }
 // 직무기술서 문서. 요소마다 아래에 입력 상자가 있어 문서에 바로 적는다. 순서와 묶음은 내려받는 문서(jdSections)와 같다.
-function jdForm(bottom) {
+function jdForm() {
   const sections = jdSections();
   const control = ({ key: k, title }) => {
     const n = cells.findIndex((c) => c[0] === k);
@@ -1244,12 +1247,10 @@ function jdForm(bottom) {
     const alone = x.group && sections.filter((y) => y.group === x.group).length === 1;
     return `${group}<div class="jd-item${alone ? " wide" : ""}">${control(x)}</div>`;
   }).join("");
-  return `<div class="folder jd-editor"><section class="sheet" aria-labelledby="jd-title">
-  <div class="jd-bar"><h2 id="jd-title">완성되는 문서</h2><small id="status"></small>${button("copyJD", "문서 복사")}</div>
+  return `<div class="folder jd-editor"><div class="sheet">
+  <div class="jd-bar"><small id="status"></small>${button("copyJD", "문서 복사")}</div>
   <div class="jd-form">${body}</div>
-  ${privacy}
-  <div class="tools">${button("markdown", "파일로 받기")}${button("print", "인쇄 · PDF 저장")}${button("skill", "스킬 파일 받기")}</div>
-  ${bottom}</section></div>`;
+  ${privacy}</div></div>`;
 }
 function hire() {
   return (
@@ -1413,13 +1414,34 @@ const conditions = [
 ];
 // 내 업무의 첫 상자. 무엇을 맡길지, 첫 업무로 알맞은지, 지금 얼마나 걸리는지를 먼저 묻는다.
 function startBox() {
-  return `<section class="start-box"><img src="assets/forest/mallang-face.webp" width="160" height="160" alt="말랑이"><div class="start-ask">
-  <h2>어떤 일을 맡기시겠습니까?</h2>
+  return `<div class="start-box"><img src="assets/forest/mallang-face.webp" width="160" height="160" alt="말랑이"><div class="start-ask">
   <p>지난 일주일 동안 되풀이하신 일을 떠올려 보세요. 업무 이름만 적어도 시작할 수 있습니다. 처음 일주일은 이름과 숫자를 바꾼 자료로 연습하고, 실제 자료는 회사의 승인을 받은 뒤에 씁니다.</p>
   <label>맡길 일<input data-key="task" type="text" maxlength="32" placeholder="예시 · 거래처 미팅 회의록 정리" value="${escapeText(d.task)}"></label>
   <label class="start-min">지금 한 번에 걸리는 시간(분)<input data-key="minutes" type="number" min="1" max="1440" step="1" placeholder="예시 · 30" value="${escapeText(d.minutes)}"></label></div>
   <div class="start-fit"><h3>첫 업무로 알맞은지 확인합니다</h3><a class="fit-link" href="#p/criteria">채점표로 점수 매기기 →</a>${criteria.map((c, i) => check(fitKey(i), c)).join("")}<div id="practice" hidden>${check("practice", "연습으로 계속하기")}</div><p id="fit-note" role="status"></p><div id="fit-next" hidden>${button("firstCell", "첫 칸 쓰러 가기 ↓")}</div></div>
-  <div class="start-like"><p>비슷한 일을 고르면 여덟 칸이 예시로 채워집니다. 예시를 우리 일에 맞게 고쳐 쓰면 됩니다.</p><div>${jobs.map((j, i) => button("job" + i, j[0])).join("")}</div></div></section>`;
+  <div class="start-like"><p>비슷한 일을 고르면 여덟 칸이 예시로 채워집니다. 예시를 우리 일에 맞게 고쳐 쓰면 됩니다.</p><div>${jobs.map((j, i) => button("job" + i, j[0])).join("")}</div></div></div>`;
+}
+// 직무기술서 쓰기는 앞뒤의 상세 페이지(노하우 증류하기, 에이전틱 루프의 요건)와 같은 틀을 쓴다. 목차 띠, 번호 붙은 종이 판, 이전·다음 순서다.
+function designPage(bottom) {
+  const parts = [
+    ["맡길 일", "어떤 일을 맡기시겠습니까?", startBox()],
+    ["여덟 칸 양식", "직무기술서는 여덟 칸으로 이루어집니다", `<div class="jd-lead"><p>판의 원이나 사각형을 누르면 아래 문서에서 해당하는 칸으로 이동합니다. 지금 정하기 어려운 칸은 「아직 못 정함」을 표시하고 넘어갑니다.</p><div class="tools">${button("sample", "견본 보기")}${button("jumpJD", "문서에 쓰기 ↓")}</div></div>
+ ${jdBoard({ value: cellValue, edit: true })}${filmTicket(2)}`],
+    ["문서 쓰기", "여덟 칸에 답해 문서를 완성합니다", jdForm()],
+    ["저장과 다음 단계", "문서를 저장하고 채용 단계로 갑니다", `<div class="sheet"><div class="tools">${button("markdown", "파일로 받기")}${button("print", "인쇄 · PDF 저장")}${button("skill", "스킬 파일 받기")}</div>${bottom}</div>`],
+  ];
+  const pager = [["distill", "← 이전", ""], ["l01", "다음 →", "next"]].map(([id, label, cls]) => `<a href="#p/${id}" class="${cls}"><small>${label}</small>${window.AX_PAGES[id].title}</a>`).join("");
+  const hero = boardHero("write", `<div class="file-links"><a href="#materials-0">← ${stages[0][1]} 단계로 돌아가기</a>${button("files", "업무 전환")}</div>
+  <small>${stages[0][1]}　 /　 사전 과제</small><h1 tabindex="-1">${stages[0][2]}</h1><p>맡길 일 하나를 정하고 여덟 칸에 답합니다. 다 쓰면 에이전트의 첫 직무가 생깁니다.</p>
+  <ul class="doc-chips"><li>워크숍 사전 과제</li><li>${cardMinutes["직무기술서 쓰기"]}분</li></ul>`);
+  return `${hero}
+  <div class="doc-layout">
+    <nav class="doc-toc" aria-label="이 페이지의 목차"><small>목차</small>${parts.map(([toc], i) => `<button type="button" data-jump="doc-sec-${i}"><i>${serial(i)}</i><span>${toc}</span></button>`).join("")}</nav>
+    <div class="doc-body" style="--slides: '${serial(parts.length - 1)}'">
+      ${parts.map(([, h, html], i) => `<section class="doc-sec" id="doc-sec-${i}" tabindex="-1"><h2>${h}</h2>${html}</section>`).join("")}
+      <div class="doc-pager">${pager}</div>
+    </div>
+  </div>`;
 }
 const sampleMinutes2 = `# 거래처 미팅 회의록 2 (실습용 가상 문서)
 
@@ -1517,19 +1539,12 @@ function ownEnd() {
 }
 function workspace() {
   const s = stages[index];
+  const bottom = `<div class="bottom"><div id="condition"></div>${button("continue", index === 4 ? "선택한 단계로 돌아가기 ↩" : stages[index + 1][1] + " 단계로 →", "cta")}</div>`;
+  if (index === 0) return designPage(bottom);
   const links = `<div class="file-links"><a href="#home">← 첫 화면</a>${button("files", "업무 전환")}</div>`;
   const small = `<small>${s[1]}　 /　 내 업무</small>`;
-  const lead = index ? s[4] : "맡길 일 하나를 정하고 여덟 칸에 답합니다. 다 쓰면 에이전트의 첫 직무가 생깁니다.";
-  const hero = boardHero(index ? s[0] : "write", `${links}${small}<h1 tabindex="-1">${s[2]}</h1><p>${lead}</p>${index ? "" : filmTicket(2)}`);
+  const hero = boardHero(s[0], `${links}${small}<h1 tabindex="-1">${s[2]}</h1><p>${s[4]}</p>`);
   const nav = `<nav aria-label="에이전트 인사 파일의 단계">${steps(true)}</nav>`;
-  const bottom = `<div class="bottom"><div id="condition"></div>${button("continue", index === 4 ? "선택한 단계로 돌아가기 ↩" : stages[index + 1][1] + " 단계로 →", "cta")}</div>`;
-  if (index === 0)
-    return `${hero}
- <div class="board-body">${nav}
- ${startBox()}
- <div class="jd-lead"><p>판의 원이나 사각형을 누르면 아래 문서에서 해당하는 칸으로 이동합니다. 지금 정하기 어려운 칸은 「아직 못 정함」을 표시하고 넘어갑니다.</p><div class="tools">${button("sample", "견본 보기")}${button("jumpJD", "문서에 쓰기 ↓")}</div></div>
- ${jdBoard({ value: cellValue, edit: true })}
- ${jdForm(bottom)}</div>`;
   return `${hero}
  <div class="board-body">${nav}
  <div class="folder stage-folder"><section class="sheet"><small id="status"></small>${todoBox()}
@@ -1782,7 +1797,7 @@ function render() {
   const pageMatch = hash.match(/^#p\/([\w-]+)$/);
   if (pageMatch && window.AX_PAGES?.[pageMatch[1]]) {
     index = -2;
-    document.body.className = "prep-page doc-page" + (boardPages[pageMatch[1]] ? " board" : "");
+    document.body.className = "prep-page doc-page board";
     document.title = window.AX_PAGES[pageMatch[1]].title + " · AX Roasting";
     main.innerHTML = docPage(pageMatch[1]);
     paintScore();
@@ -2096,7 +2111,7 @@ function showBoard(note = "") {
   modal.close();
   if (index !== 0) return go(0);
   toast("여덟 칸을 예시로 채웠습니다. 칸을 눌러 우리 일에 맞게 고치세요. " + note);
-  main.querySelector(".jd-lead").scrollIntoView({ behavior: calm.matches ? "auto" : "smooth" });
+  $("#doc-sec-1").scrollIntoView({ behavior: calm.matches ? "auto" : "smooth" });
 }
 function switchFile(next, files, stage) {
   const previous = d;
@@ -2275,7 +2290,7 @@ const actions = {
   showEnd: () => $(".own-end").scrollIntoView({ block: "center", behavior: calm.matches ? "auto" : "smooth" }),
   jumpJD: () => {
     $('[data-action="copyJD"]').focus({ preventScroll: true });
-    $(".jd-editor").scrollIntoView({ block: "start" });
+    $("#doc-sec-2").scrollIntoView({ block: "start" });
   },
   fixFirst: () => fixFirst(),
   skip: () => go(index + 1),

@@ -692,12 +692,13 @@ document.addEventListener("click", (e) => {
   } catch {}
   paintScore();
 });
-// 업무 지도. 부서 아홉과 네 유형을 엇갈린 표다. 칸을 누르면 O*NET 원문과 출처가 나오고, 단추로 아래 후보 칸에 적는다.
-const lenses = [["반복", "매주 되풀이하는 일"], ["판단", "자료를 읽고 결론 내는 일"], ["쏠림", "한 사람이 없으면 멈추는 일"], ["미룸", "사람이 모자라 못 한 일"]];
+// 업무 후보의 네 칸. 세로는 빈도, 가로는 판단 기준이라 어떤 업무든 한 칸에만 들어간다. 순서는 왼쪽 위부터 읽는 순서다.
+const findCells = [["먼저 맡길 일", "자주 하고, 기준이 명확하다"], ["기준부터 적을 일", "자주 하고, 기준이 머릿속에 있다"], ["나중에 맡길 일", "가끔 하고, 기준이 명확하다"], ["사람이 계속할 일", "가끔 하고, 기준이 머릿속에 있다"]];
+// 업무 지도. 부서 아홉의 업무 예시다. 칸을 누르면 O*NET 원문과 출처가 나오고, 우리 회사에서 해당하는 칸을 골라 후보로 적는다.
 function workmapFigure({ rows }) {
-  return `<figure class="wm-fig" data-dept="0"><div class="wm-depts" role="group" aria-label="부서 고르기">${rows.map(([d], r) => `<button type="button" data-wm-dept="${r}" aria-pressed="${!r}">${pageText(d)}</button>`).join("")}</div><table><thead><tr><th scope="col">부서</th>${lenses.map(([n, q], i) => `<th scope="col" class="paint">${fmDaub(i)}<span>${n}<small>${q}</small></span></th>`).join("")}</tr></thead><tbody>${rows
-    .map(([d, cells], r) => `<tr class="${r ? "" : "cur"}"><th scope="row">${pageText(d)}</th>${cells.map(([ko], c) => `<td data-lens="${lenses[c].join(" · ")}"><button type="button" data-wm="${r}-${c}" aria-pressed="false">${pageText(ko)}</button></td>`).join("")}</tr>`)
-    .join("")}</tbody></table><div class="wm-live" role="status" hidden></div><figcaption>업무 내용은 미국 노동부의 직업 정보(CC BY 4.0) <a href="https://www.onetcenter.org/database.html" target="_blank" rel="noopener">O*NET 31.1 데이터베이스</a>에서 골라 한국어로 옮기고 줄였습니다. 부서와 네 가지 유형은 AX Roasting이 예시로 나눈 것입니다. 업무를 얼마나 자주 하는지, 한 사람에게 몰려 있는지, 미뤄 두고 있는지는 회사마다 다르므로 직접 확인합니다. <small lang="en">This page includes information from the O*NET 31.1 Database by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> license. O*NET® is a trademark of USDOL/ETA. AX Roasting has modified all or some of this information. USDOL/ETA has not approved, endorsed, or tested these modifications.</small></figcaption></figure>`;
+  return `<figure class="wm-fig" data-dept="0"><div class="wm-depts" role="group" aria-label="부서 고르기">${rows.map(([d], r) => `<button type="button" data-wm-dept="${r}" aria-pressed="${!r}">${pageText(d)}</button>`).join("")}</div><table><thead><tr><th scope="col">부서</th><th scope="col" class="paint" colspan="4">${fmDaub(0)}<span>업무 예시</span></th></tr></thead><tbody>${rows
+    .map(([d, cells], r) => `<tr class="${r ? "" : "cur"}"><th scope="row">${pageText(d)}</th>${cells.map(([ko], c) => `<td><button type="button" data-wm="${r}-${c}" aria-pressed="false">${pageText(ko)}</button></td>`).join("")}</tr>`)
+    .join("")}</tbody></table><div class="wm-live" role="status" hidden></div><figcaption><small lang="en">This page includes information from the <a href="https://www.onetcenter.org/database.html" target="_blank" rel="noopener">O*NET 31.1 Database</a> by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> license. O*NET® is a trademark of USDOL/ETA. AX Roasting has modified all or some of this information. USDOL/ETA has not approved, endorsed, or tested these modifications.</small></figcaption></figure>`;
 }
 document.addEventListener("click", (e) => {
   const b = e.target.closest?.("main .wm-fig :is([data-wm], [data-wm-dept], [data-wm-add])");
@@ -711,26 +712,33 @@ document.addEventListener("click", (e) => {
     live.hidden = true;
     return;
   }
-  const [r, c] = (b.dataset.wm || b.dataset.wmAdd).split("-").map(Number), [ko, code, en] = rows[r][1][c], lens = lenses[c][0];
+  const [r, c, q] = (b.dataset.wm || b.dataset.wmAdd).split("-").map(Number), [ko, code, en] = rows[r][1][c];
   if (b.dataset.wmAdd) {
-    const old = findName(c);
-    if (old && old !== ko && !confirm(`「${lens}」 칸에 이미 「${old}」 업무가 있습니다. 「${ko}」 업무로 바꿀까요?`)) return;
-    const input = document.querySelector(`main [data-find="${c}"]`);
-    input.value = ko;
-    input.dispatchEvent(new Event("input", { bubbles: true }));
+    const old = findName(q), from = findCells.findIndex((_, i) => findName(i) === ko);
+    if (old && old !== ko && !confirm(`「${findCells[q][0]}」 칸에 이미 「${old}」 업무가 있습니다. 「${ko}」 업무로 바꿀까요?`)) return;
+    // 한 업무는 한 칸에만 둔다. 다른 칸에 적혀 있으면 그 칸을 비운다
+    [[from, ""], [q, ko]].filter(([i]) => i >= 0).forEach(([i, v]) => {
+      const input = document.querySelector(`main [data-find="${i}"]`);
+      input.value = v;
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
   } else {
     fig.querySelectorAll("[data-wm]").forEach((x) => x.setAttribute("aria-pressed", x === b));
   }
-  const added = findName(c) === ko;
+  const at = findCells.findIndex((_, i) => findName(i) === ko), added = at >= 0;
   live.hidden = false;
-  live.innerHTML = `<div><strong>${pageText(ko)}</strong><p>출처: 미국 노동부 O*NET, <a href="https://www.onetonline.org/link/details/${code}.00" target="_blank" rel="noopener">${pageText(occ[code])}(${code})</a></p>${added ? `<p class="wm-added">「${lens}」 후보로 적었습니다. 다른 업무를 더 눌러도 됩니다.</p>` : ""}<details><summary>영어 원문 보기</summary><q lang="en">${pageText(en)}</q></details></div>${added ? `<button type="button" class="cta" data-jump="${fig.closest("section").nextElementSibling.id}">후보 다듬기로 ↓</button>` : `<button type="button" class="cta" data-wm-add="${r}-${c}">내 「${lens}」 후보로 적기</button>`}`;
-  if (b.dataset.wmAdd) live.querySelector("button").focus({ preventScroll: true });
+  live.innerHTML = `<div><strong>${pageText(ko)}</strong><p>출처: 미국 노동부 O*NET, <a href="https://www.onetonline.org/link/details/${code}.00" target="_blank" rel="noopener">${pageText(occ[code])}(${code})</a></p><details><summary>영어 원문 보기</summary><q lang="en">${pageText(en)}</q></details></div><p class="wm-ask">${added ? `「${findCells[at][0]}」 칸에 적었습니다. 다른 업무를 더 눌러도 됩니다.` : "우리 회사에서는 어느 칸에 들어갑니까?"}</p><div class="wm-quad" role="group" aria-label="후보를 적을 칸">${findCells.map(([n, d], i) => `<button type="button" data-wm-add="${r}-${c}-${i}" aria-pressed="${i === at}">${n}<small>${d}</small></button>`).join("")}</div>${added ? `<button type="button" class="cta" data-jump="${fig.closest("section").nextElementSibling.id}">후보 다듬기로 ↓</button>` : ""}`;
+  if (b.dataset.wmAdd) live.querySelector('[data-wm-add][aria-pressed="true"]').focus({ preventScroll: true });
 });
 // 업무 후보 판. 네 칸에 적은 후보 가운데 하나를 고르면 채점표의 업무 이름(scorename)으로 넘어간다.
-function findFigure(list) {
-  return `<div class="find-fig"><div class="ff-grid">${list.map(([t, ask, eg], i) => `<section class="ff-cell f${i}">${fmDaub(i)}<h3>${pageText(t)}</h3><p>${pageText(ask)}</p><small>예: ${pageText(eg)}</small><div><input type="text" maxlength="40" autocomplete="off" data-find="${i}" aria-label="${pageText(t)} 후보 업무" placeholder="내 업무 적기"><button type="button" data-find-pick="${i}" aria-pressed="false">고르기</button></div></section>`).join("")}</div><p class="ff-live" role="status" hidden></p></div>`;
+// 마지막 칸은 사람이 계속할 일이라 고르기 단추를 두지 않는다. 좁은 화면에서는 축을 숨기고 칸마다 조건을 적는다.
+function findFigure({ cols, rows, cells }) {
+  const axis = ([t, d], cls) => `<div class="ff-axis ${cls}"><strong>${pageText(t)}</strong><span>${pageText(d)}</span></div>`;
+  const cell = ([next, eg], i) => `<section class="ff-cell f${i}">${fmDaub(i)}<h3>${findCells[i][0]}</h3><b class="ff-when">${findCells[i][1]}</b><p>${pageText(next)}</p><small>예: ${pageText(eg)}</small><div><input type="text" maxlength="40" autocomplete="off" data-find="${i}" aria-label="${findCells[i][0]}, 내 업무" placeholder="내 업무 적기">${i < 3 ? `<button type="button" data-find-pick="${i}" aria-pressed="false">고르기</button>` : ""}</div></section>`;
+  return `<div class="find-fig"><div class="ff-grid"><i aria-hidden="true"></i>${cols.map((c) => axis(c, "ff-col")).join("")}${rows.map((w, y) => axis(w, "ff-row") + cell(cells[y * 2], y * 2) + cell(cells[y * 2 + 1], y * 2 + 1)).join("")}</div><p class="ff-live" role="status" hidden></p></div>`;
 }
-const findName = (i) => (docChecks["find-" + i] || "").trim();
+// 옛 네 유형(반복, 판단, 쏠림, 미룸)에 적은 값이 엉뚱한 칸에 나오지 않게 저장 키를 find-에서 find2-로 바꿨다
+const findName = (i) => (docChecks["find2-" + i] || "").trim();
 function saveChecks() {
   try {
     localStorage.setItem(docCheckKey, JSON.stringify(docChecks));
@@ -738,15 +746,17 @@ function saveChecks() {
 }
 function paintFind() {
   // 후보로 적은 업무는 지도의 칸에도 표시한다
-  document.querySelectorAll("main [data-wm]").forEach((b) => b.classList.toggle("added", findName(Number(b.dataset.wm.split("-")[1])) === b.firstChild.textContent));
+  document.querySelectorAll("main [data-wm]").forEach((b) => b.classList.toggle("added", findCells.some((_, i) => findName(i) === b.firstChild.textContent)));
   document.querySelectorAll(".find-fig").forEach((fig) => {
-    const pick = docChecks.findpick;
+    const pick = docChecks.find2pick;
     fig.querySelectorAll("[data-find]").forEach((x) => {
-      const i = Number(x.dataset.find), v = docChecks["find-" + i] || "", b = fig.querySelector(`[data-find-pick="${i}"]`), on = pick === i;
+      const i = Number(x.dataset.find), v = docChecks["find2-" + i] || "", b = fig.querySelector(`[data-find-pick="${i}"]`), on = pick === i;
       if (x.value !== v) x.value = v;
-      b.disabled = !v.trim();
-      b.setAttribute("aria-pressed", on);
-      b.textContent = on ? "골랐습니다" : "고르기";
+      if (b) {
+        b.disabled = !v.trim();
+        b.setAttribute("aria-pressed", on);
+        b.textContent = on ? "골랐습니다" : "고르기";
+      }
       x.closest(".ff-cell").classList.toggle("on", on);
     });
     const live = fig.querySelector(".ff-live"), name = pick === undefined ? "" : findName(pick);
@@ -757,10 +767,10 @@ function paintFind() {
 document.addEventListener("input", (e) => {
   const i = e.target.dataset?.find;
   if (i === undefined) return;
-  docChecks["find-" + i] = e.target.value;
-  if (docChecks.findpick === Number(i)) {
+  docChecks["find2-" + i] = e.target.value;
+  if (docChecks.find2pick === Number(i)) {
     if (findName(i)) docChecks["scorename-" + scoreTask] = findName(i);
-    else delete docChecks.findpick;
+    else delete docChecks.find2pick;
   }
   saveChecks();
   paintFind();
@@ -775,7 +785,7 @@ document.addEventListener("click", (e) => {
     if (!confirm(`채점표에 ${old ? `「${old}」의` : "이미 매긴"} 점수가 있습니다. 점수를 지우고 「${findName(i)}」 채점을 새로 시작할까요?`)) return;
     scored.forEach((k) => delete docChecks[k]);
   }
-  docChecks.findpick = i;
+  docChecks.find2pick = i;
   docChecks["scorename-" + scoreTask] = findName(i);
   saveChecks();
   paintFind();
@@ -911,7 +921,7 @@ function docPage(id) {
     p.minutes ? p.minutes + "분" : "",
     ...(p.design || []).map((x) => "직무기술서 · " + x),
   ].filter(Boolean);
-  const board = boardPages[id];
+  const board = boardOf(id);
   const head = `<small>${stageName}　 /　 ${pageText(p.tag)}</small>
   <h1 tabindex="-1">${pageText(p.title)}${p.en ? ` <span class="title-en" lang="en">${pageText(p.en)}</span>` : ""}</h1>${p.subtitle ? `<p class="doc-subtitle">${pageText(p.subtitle)}</p>` : ""}
   ${p.lead ? `<p>${pageText(p.lead)}</p>` : ""}
@@ -923,9 +933,7 @@ function docPage(id) {
   // 영상이 있는 강의(지금은 01강)는 영상을 머리 장면에 올리고 제목을 그 옆에 둔다. 좁은 화면에서는 머리 장면 아래에 놓인다. 00강은 영상을 내려 제목만 둔다.
   const film = p.film ? filmFigure(p.film) : "";
   const onMap = ["axmap", "loop"].includes(board) && film;
-  return `${onMap ? `<div class="film-on-map${board === "loop" ? " film-left" : ""}">${boardHero(board, backLink + head)}${film}</div>` : board ? boardHero(board, backLink + head) : `${backLink}
-  <div class="prep-title doc-title"><div>${head}</div>
-  ${stageMascot(Math.max(0, Math.min(stage, 4)))}</div>`}
+  return `${onMap ? `<div class="film-on-map${board === "loop" ? " film-left" : ""}">${boardHero(board, backLink + head)}${film}</div>` : boardHero(board, backLink + head)}
   ${onMap ? "" : film}
   <div class="doc-layout">
     <nav class="doc-toc" aria-label="이 페이지의 목차"><small>목차</small>${toc
@@ -1128,15 +1136,64 @@ new MutationObserver((list) => { if (list.some((m) => [...m.addedNodes].some((n)
 const deckIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v12H3zM8 21h8M12 17v4"/><path d="M10 9l4 2-4 2z"/></svg>`;
 const DECK_W = 1280, DECK_H = 720, DECK_TYPE = 1.3;
 let deck = null;
+// ===== 팔레트 전용 슬라이드 =====
+// 「에이전트 경영 팔레트」(p.deck === "palette")는 섹션을 복제하지 않고 1280×720 판에 맞춘 장을 따로 만든다.
+// 문구는 웹과 같은 데이터(AX_PAGES.l00, AX_FRAMEWORK, axWhen)에서 가져온다. 모양은 design.css의 pd- 규칙에 둔다.
+const pdBlob = (tone, text) => `<svg class="pd-blob ${tone}" viewBox="0 0 100 100" aria-hidden="true"><path class="pd-shade" d="${axBlob(52, 55, 43, 41, text.length + 3)}"/><path class="pd-fill" d="${axBlob(50, 49, 43, 41, text.length + 3)}"/><path class="pd-shine" d="M15 34 Q18 16 35 14"/><text x="50" y="62" text-anchor="middle">${text}</text></svg>`;
+const pdWood = "M40 70 C44 22 96 10 190 12 C480 4 820 14 1080 8 C1150 8 1176 40 1178 110 C1184 240 1174 330 1180 430 C1180 492 1144 514 1070 514 C930 518 800 512 700 512 C670 512 660 496 630 496 C600 496 590 512 560 512 C400 520 260 512 130 516 C50 516 14 484 12 420 C6 330 4 260 14 200 C18 150 36 120 40 70 Z";
+function deckPalette(p) {
+  const F = window.AX_FRAMEWORK, [wheel, intent, agenda, course, rest] = p.sections;
+  const slide = (cls, html) => {
+    const sec = document.createElement("section");
+    sec.className = "pd " + cls;
+    sec.innerHTML = html;
+    return sec;
+  };
+  const page = (cls, h, mini, body) => slide(cls, `<div class="pd-head"><span class="pd-no"></span><h2>${pageText(h)}</h2>${mini ? axMini(mini) : ""}</div><div class="pd-body">${body}</div><div class="pd-foot"><span>AX Roasting · axroasting.com</span><span>${pageText(p.title)}</span></div>`);
+  const tones = F.roles.map(([name]) => axTone(name));
+  const board = document.createElement("div");
+  board.innerHTML = axWheel();
+  const cover = slide("pd-cover", `<div class="pd-cover-t"><small>오리엔테이션　/　${pageText(p.tag)}</small><h2>${pageText(p.title)}</h2><p class="en">${pageText(p.en)}</p><p>${pageText(p.subtitle)}</p></div>
+    <ul>${F.roles.map(([name], i) => `<li>${pdBlob(tones[i], axRoman[name])}<b>${pageText(name)}</b></li>`).join("")}</ul>`);
+  const map = page("pd-map", wheel.h, "", `<figure class="axm">${board.querySelector(".axm-wide").outerHTML}<figcaption>${board.querySelector(".axm-key").outerHTML}</figcaption></figure>`);
+  const core = page("pd-core", intent.h, intent.axmini, `<div class="pd-ask"><small>${pageText(intent.cards2.label)}</small><p>우리 조직은 AI로 <b>누구의</b> <b>어떤 문제를</b> 풀고, <b>무엇을 얼마나</b> 개선할까?</p></div>
+    <div class="pd-cols">${intent.cards2.items.map(([tag, h, t]) => `<article><small>${pageText(tag)}</small><h3>${pageText(h)}</h3><p>${pageText(t)}</p></article>`).join("")}</div>
+    <div class="pd-case"><small>${pageText(intent.box.label)}</small><div class="pd-cols">${intent.box.parts.map((t) => `<p>${pageText(t)}</p>`).join("")}</div></div>`);
+  const role = ([no, name, t, areas, en], i) => `<article class="${tones[i]}">${pdBlob(tones[i], axRoman[name])}<div><div class="pd-top"><h3>${pageText(name)}</h3>${en ? `<em>${pageText(en)}</em>` : ""}<small>${pageText(no)}</small></div><p>${pageText(t)}</p><ul>${areas.split(", ").map((a) => `<li>${pageText(a)}</li>`).join("")}</ul></div></article>`;
+  const four = agenda.cards2.items.map(role);
+  const roles = page("pd-roles", agenda.h, agenda.axmini, [["에이전트 도입으로 달라지는", "사업과 업무"], ["그 변화를 뒷받침하는", "조직과 전환"]].map(([a, b], i) => `<div class="pd-row"><p>${a}<b>${b}</b></p>${four[i * 2]}${four[i * 2 + 1]}</div>`).join(""));
+  const work = page("pd-work", course.h, course.axmini, `<p class="pd-lead">${pageText(course.p)}</p><figure class="axm"><svg viewBox="0 0 1192 530" role="group" aria-label="${pageText(course.h)}">${axWood(pdWood)}<g transform="translate(72 98) rotate(28) scale(.5)"><ellipse class="axm-hole-in" rx="50" ry="78"/><ellipse class="axm-hole" cx="4" cy="5" rx="43" ry="70"/></g>${axGroup(1, 132, 1016, 82, 37)}</svg></figure>`);
+  let n = 0;
+  const cols = F.roles.map(([name, , pairs], r) => {
+    const body = pairs.map(([area, ...qs]) => `<h4>${pageText(area)}</h4>${qs.map((q) => `<p><b>${axNum(n++)}</b><span>${pageText(q)}</span></p>`).join("")}`).join("");
+    return axWhen[name] ? `<article class="${tones[r]}"><div class="pd-top"><h3><i>${axRoman[name]}</i>${pageText(name)}</h3><p>${pageText(axWhen[name])}</p></div><div class="pd-qs">${body}</div></article>` : "";
+  }).join("");
+  const more = page("pd-rest", rest.h, rest.axmini, `<div class="pd-cols">${cols}</div>`);
+  const check = page("pd-check", "실행 점검표", "", `<div class="pd-cols">${p.checklist.map((t, k) => `<article>${pdBlob("r1", String(k + 1))}<label><input type="checkbox" data-doc-check="${p.id}-${k}" ${docChecks[p.id + "-" + k] ? "checked" : ""}><span>${pageText(t)}</span></label><ul>${p.checkLines[k].map((x) => `<li>${pageText(x)}</li>`).join("")}</ul></article>`).join("")}</div>`);
+  return [cover, map, core, roles, work, more, check];
+}
+// 「혼동하기 쉬운 세 가지 상황」의 표를 슬라이드에서는 캔버스 띠 세 줄로 그린다(섹션 데이터의 deckMix).
+function deckMix(t) {
+  return `<figure class="axl axq"><div class="axq-head" aria-hidden="true">${t.head.map((h) => `<b>${pageText(h)}</b>`).join("")}</div>${t.rows.map(([a, b, c]) => `<section class="axq-band axl-${c.loop}"><h3>${pageText(a)}</h3><p class="axq-why">${pageText(b)}</p><div class="axq-do"><i>${axKey[c.loop]}</i><p><b>${pageText(c.tag)}</b>${pageText(c.t)}</p></div></section>`).join("")}</figure>`;
+}
 function deckSlides() {
+  const p = window.AX_PAGES[(document.body.dataset.route || "").replace("p/", "")];
+  if (p?.deck === "palette") return deckPalette(p);
   const body = document.querySelector(".doc-body");
-  if (body && !body.closest(".prep-layout")) return [...body.querySelectorAll(":scope > section")].map((s) => {
+  // deckCheck: false면 실행 점검표는 웹에만 두고 슬라이드에서 뺀다
+  if (body && !body.closest(".prep-layout")) return [...body.querySelectorAll(":scope > section")].filter((s) => p?.deckCheck !== false || s.id !== "doc-check").map((s) => {
+    const mix = p?.sections?.[s.id.replace("doc-sec-", "")];
+    if (mix?.deckMix) {
+      const c = s.cloneNode(true);
+      c.querySelector(".doc-table").outerHTML = deckMix(mix.table);
+      return c;
+    }
     const map = s.querySelector(".wm-fig");
     if (!map && !s.querySelector(".db-card.open")) return s;
     const c = s.cloneNode(true); // 슬라이드에서는 논쟁 카드를 답하기 전 상태로 되돌린다
     if (map) {
       // 슬라이드에서는 업무를 누를 수 없으므로 안내 문장을 바꾸고 고른 표시를 지운다
-      [...c.querySelectorAll("p")].find((p) => !p.closest(".wm-fig")).textContent = "이 지도에서는 사무직 업무 36개를 부서와 네 가지 유형으로 나눴습니다. 관심 있는 부서의 줄부터 읽습니다. 후보는 웹페이지에서 적습니다.";
+      [...c.querySelectorAll("p")].find((p) => !p.closest(".wm-fig")).textContent = "이 지도에서는 사무직 업무 36개를 부서별로 나눴습니다. 관심 있는 부서의 줄부터 읽습니다. 후보는 웹페이지에서 적습니다.";
       c.querySelectorAll("[data-wm]").forEach((b) => (b.classList.remove("added"), b.setAttribute("aria-pressed", false)));
     }
     c.querySelectorAll(".db-card").forEach((x) => x.classList.remove("open"));
@@ -1317,6 +1374,14 @@ function deckRender(spec, n, idx) {
   }
   const page = deck.el.querySelector(".deck-page");
   page.innerHTML = "";
+  const own = clone.matches(".pd"); // 판에 맞춰 만든 장은 배율을 쓰지 않는다
+  deck.el.classList.toggle("pd-on", own);
+  if (own) {
+    const no = clone.querySelector(".pd-no");
+    if (no) no.textContent = `${String(idx + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}`;
+    page.append(clone);
+    return clone;
+  }
   const wrap = document.createElement("div");
   wrap.className = "doc-body deck-body";
   wrap.style.cssText = `--slides: '${String(n).padStart(2, "0")}'; counter-reset: slide ${idx};`;
@@ -1339,7 +1404,7 @@ function deckPaginate(sections) {
   const fits = (spec) => slideFit(deckRender(spec, 1, 0), room, width, DECK_TYPE) >= DECK_TYPE - 0.001;
   const out = [];
   sections.forEach((src) => {
-    if (src.querySelector(".ax-map") || fits({ src })) return out.push({ src });
+    if (src.matches(".pd") || src.querySelector(".ax-map") || fits({ src })) return out.push({ src });
     if (fits({ src, only: true })) return out.push({ src, hide: true });
     const it = deckItems(deckMain(src).main);
     if (!it || it.list.length < 2) return out.push({ src, hide: true });
@@ -1420,6 +1485,7 @@ function deckFit() {
   const wrap = page.firstElementChild;
   const s = Math.min(stage.clientWidth / DECK_W, stage.clientHeight / DECK_H);
   frame.style.transform = `scale(${s})`;
+  if (wrap.matches(".pd")) return;
   const cs = getComputedStyle(page);
   const room = page.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 8;
   const width = page.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
