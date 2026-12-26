@@ -802,7 +802,7 @@ window.AX_FRAMEWORK = { roles, questions, courseScope };
 function prepPage() {
   return `${boardHero("ready", `<a class="back-design" href="#materials-prep">← 오리엔테이션 단계로 돌아가기</a>
   <small>오리엔테이션　 /　 실습 점검</small><h1 tabindex="-1">실습 준비</h1>
-  <p class="doc-subtitle">시작하기 전에 CEO가 궁금해하는 점</p>`, { output: prepStage.output, next: ["#p/find", window.AX_PAGES.find.title] })}
+  <p class="doc-subtitle">시작하기 전에 CEO가 궁금해하는 점</p>`)}
   <div class="doc-layout prep-layout">
     <nav class="doc-toc" aria-label="이 페이지의 목차"><small>목차</small>${preparation
       .map((q, i) => `<button type="button" data-jump="doc-sec-${i}"><i>${serial(i)}</i><span>${q.toc || q.type}</span></button>`)
@@ -847,6 +847,16 @@ const cardMinutes = {
   "근거 자료": 10,
 };
 // 90일 뒤 다시 평가하기는 과정이 끝난 뒤의 일이라 과정 밖 약 3시간에 넣지 않는다.
+// 채용부터 개선까지 네 작업 화면의 머리 장면이다(2026-12-25부터 첫 화면에는 쓰지 않는다). 그림은 assets/forest에 둔다.
+// 둘째 값이 그림 설명이다. 장면을 다시 그리는 방법은 site_art/README.md에 있다.
+const scenes = {
+  dusk: ["left", "해 질 녘 책상에서 사람이 ‘내가 맡길 업무’라고 적힌 직무기술서를 쓰고, 말랑이와 캠핑카가 숲길에 서 있다."],
+  design: ["right", "빈칸 없이 채운 에이전트 직무기술서 판과 그 앞에 선 말랑이."],
+  hire: ["left", "캠핑카의 열린 문 앞에서 올라타려는 말랑이."],
+  trial: ["right", "나무뿌리 아래 작업장에서 책상에 앉아 일하는 말랑이들과 업무 게시판."],
+  review: ["left", "‘지난달’, ‘출처 없음’ 꼬리표가 붙은 신문 앞에서 손을 든 말랑이."],
+  plan: ["right", "말랑이와 리더를 태우고 숲길을 떠나는 캠핑카의 뒷모습."],
+};
 // 영상 두 편. 1편은 에이전트 경영 팔레트의 제목 아래와 첫 화면의 오리엔테이션 단계에, 2편은 01강 맨 위와 직무기술서 쓰기, 첫 화면의 증류 단계에 둔다.
 // 1편은 2026-12-26에 팔레트(4대 의제, 16가지 질문)를 설명하는 새 판으로 바꿨다.
 const films = {
@@ -1030,25 +1040,81 @@ function extrasSection() {
   if (!items.length) return "";
   return `<section class="stop extras" id="extras" aria-labelledby="extras-title"><div class="stop-title"><h2 tabindex="-1" id="extras-title">용어와 근거</h2><p>과정에서 쓰는 말의 정의와, 각 페이지가 인용한 원문을 한곳에서 확인합니다.</p></div>${ledger(items)}</section>`;
 }
-// 단계 길: 점선 위의 정류장이다. 오리엔테이션은 준비라서 단계 번호가 없다.
+// 단계 길: 점선 위로 캠핑카가 스크롤을 따라 달린다. 오리엔테이션은 준비라서 단계 번호가 없다.
+const vanIcon = `<svg viewBox="0 0 76 46" aria-hidden="true"><path d="M17 8V4h11v4m2 0V2h13v6M12 9h38" fill="none" stroke="#4a3a2a" stroke-width="1.6"/><path d="M18 4.6h9V8h-9z" fill="#5f7f74"/><path d="M31 2.8h11V8H31z" fill="#c9703f"/><path d="M5 25V15q0-5 5-5h43q6 0 9 5l6 10z" fill="#f6efdf"/><path d="M4 25h65q4 2 4 7v5H4q-2-6 0-12Z" fill="#d2562a"/><path d="M9 14h12v9H9zm15 0h12v9H24zm15 0h13q3 0 5 3l4 6H39z" fill="#33403a"/><path d="M41.5 23c-1-6 2.500-7.500 6-7.500s7 1.500 6 7.500z" fill="#fbf6e9"/><path class="ax" d="m44 21 1.300-2.500L46.600 21m2-2.500 2.400 2.500m0-2.500L48.600 21" fill="none" stroke="#241a12" stroke-width=".9" stroke-linecap="round"/><path d="M47.500 15.500q-.6-2 .8-2.700" fill="none" stroke="#241a12" stroke-width=".8"/><circle cx="48.600" cy="12.600" r="1.200" fill="#d2562a"/><path d="M4 25h65" stroke="#f6efdf" stroke-width="1.200"/><circle cx="70.500" cy="30" r="2.300" fill="#ffe9a8"/><g fill="#2a211a"><circle cx="18" cy="37" r="7"/><circle cx="57" cy="37" r="7"/></g><g fill="#e8dcc2"><circle cx="18" cy="37" r="3"/><circle cx="57" cy="37" r="3"/></g></svg>`;
 function trail() {
   const at = (action, no, step, name, output) =>
     button(action, `<i class="dot"></i><i class="mark" ${no}></i><strong>${step ? `<small>${step}단계</small> ` : ""}${name}</strong><span>${output}</span>`);
-  return `<nav class="trail" aria-label="과정 단계"><div class="trail-stops"><div class="trail-road" aria-hidden="true"></div>${at("topicprep", "", 0, prepStage.name, prepStage.output)}${at("topicpick", "", 1, pickStage.name, pickStage.output)}${stages.map((s, i) => at("topic" + i, `data-num="${i}"`, i + 2, s[1], s[2])).join("")}</div></nav>`;
+  return `<nav class="trail" aria-label="과정 단계"><div class="trail-stops"><div class="trail-road" aria-hidden="true"></div>${at("topicprep", "", 0, prepStage.name, prepStage.output)}${at("topicpick", "", 1, pickStage.name, pickStage.output)}${stages.map((s, i) => at("topic" + i, `data-num="${i}"`, i + 2, s[1], s[2])).join("")}<div class="van" aria-hidden="true">${vanIcon}</div></div></nav>`;
 }
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
-// 첫 화면은 책 표지다. 왼쪽 앞표지에는 팔레트, 오른쪽 책날개에는 지금 할 일과 과정 정보를 둔다(2026-12-26).
-// 표지의 팔레트에는 의제 이름만 싣는다. 번호와 질문은 팔레트 페이지에서 읽는다. 그림은 pages.js의 axm-small이고 번호는 home.css가 감춘다.
-const coverPalette = () => axWheel().match(/<svg class="axm-small"[\s\S]*?<\/svg>/)?.[0].replace(/role="[^"]*"|aria-label="[^"]*"/g, "") || "";
+// 첫 화면은 캠핑카가 도착하는 편으로 시작해 말랑이의 연기를 순서를 섞어 이어 튼다.
+// 모든 편이 같은 자세에서 시작하고 끝나므로 화면 두 장을 번갈아 겹치기만 하면 이어진다. 제작은 site_art/README.md
+const heroActs = ["wave", "van", "butterfly", "dance"];
+const heroTall = () => (matchMedia("(max-aspect-ratio: 4/5)").matches ? "-tall" : "");
+function heroScene() {
+  const tall = heroTall();
+  const still = calm.matches || location.hash.startsWith("#materials");
+  const poster = still ? "hero" : "act-arrive";
+  return `<div class="hero-scene" role="img" aria-label="숲길로 캠핑카가 들어와 멈추고, 사원증을 목에 건 말랑이가 차 앞에서 뛰고 춤추고 나비를 쫓는다. 운전석의 사람이 웃으며 손을 흔든다."><img src="assets/forest/${poster}${tall}.webp" alt=""><video muted playsinline preload="auto"></video><video muted playsinline preload="auto"></video></div>`;
+}
+let heroWatch;
+function playHero() {
+  heroWatch?.disconnect();
+  const box = main.querySelector(".hero-scene");
+  if (!box || calm.matches) return;
+  const tall = heroTall();
+  const src = (name) => `assets/forest/act-${name}${tall}.mp4`;
+  let [now, next] = box.querySelectorAll("video");
+  let bag = [];
+  let last = "";
+  const draw = () => {
+    if (!bag.length) {
+      bag = [...heroActs].sort(() => Math.random() - 0.5);
+      if (bag.at(-1) === last) bag.reverse();
+    }
+    return (last = bag.pop());
+  };
+  let seen = true;
+  // 재생이 막히면(절전 모드 등) 차가 도착한 정지 화면을 둔다
+  const hold = () => {
+    if (now.currentTime > 0 || !seen) return;
+    box.querySelector("img").src = `assets/forest/hero${tall}.webp`;
+  };
+  const swap = async () => {
+    try {
+      await next.play();
+    } catch {
+      return hold();
+    }
+    next.classList.add("on");
+    now.classList.remove("on");
+    [now, next] = [next, now];
+    next.src = src(draw());
+  };
+  for (const video of [now, next]) {
+    video.muted = true;
+    video.addEventListener("ended", swap);
+  }
+  const arrive = !location.hash.startsWith("#materials");
+  now.src = src(arrive ? "arrive" : draw());
+  now.addEventListener("playing", () => now.classList.add("on"), { once: true });
+  // 도착한 뒤 첫 연기는 인사다
+  if (arrive) last = "wave";
+  next.src = src(arrive ? "wave" : draw());
+  heroWatch = new IntersectionObserver(([entry]) => {
+    seen = entry.isIntersecting;
+    if (!seen) now.pause();
+    else if (!now.ended) now.play().catch(hold);
+    else swap();
+  });
+  heroWatch.observe(box);
+}
 function home() {
   const task = present("task");
-  return `<div class="forest-hero"><div class="cover-front">
- <div class="hero-title"><h1>AI 에이전트를 <span class="brush">경영하라<svg viewBox="0 0 220 17" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12C60 3 150 1 218 7 150 6 70 9 30 15 90 9 150 8 196 11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span></h1><p>에이전트 경영: 업무 위임 실전 워크숍</p></div>
- <a class="cover-palette axm" href="#p/l00" aria-label="에이전트 경영 팔레트, 4대 의제와 16가지 질문 보기"><span class="cover-board" aria-hidden="true">${coverPalette()}</span><span class="cover-note">이 워크숍에서는 <b>업무 재설계</b>를 다룹니다. <u>16가지 질문 보기</u></span></a></div>
- <aside class="cover-flap" aria-label="지금 할 일과 과정 안내"><section class="flap-now"><h2>${task ? "이어서 할 일" : "가장 먼저 할 일"}</h2><p>${task ? `「${escapeText(d.task)}」 업무의 다음 단계를 이어서 합니다.` : `에이전트에게 맡길 일의 목표와 평가 기준을 적습니다. ${cardMinutes["직무기술서 쓰기"]}분이면 초안을 완성합니다.`}</p>
- <div class="hero-actions">${heroActions(task)}</div>${task ? "" : '<p class="flap-find">맡길 업무를 아직 못 정하셨다면 <a href="#p/find">업무 후보 찾기</a>부터 하세요.</p>'}</section>
- <dl><div><dt>과정에서 만드는 것</dt><dd>직무기술서, 스킬, 수습 일지, 검수 에이전트, 운영 계획서</dd></div><div><dt>일정</dt><dd>하루 5시간씩 이틀, 그 사이 1주 심화 과제</dd></div><div><dt>수강 대상</dt><dd>「C-level을 위한 Claude 에이전트 경영」 수료자 <small>외부 신청자는 심사를 거칩니다.</small></dd></div></dl>
- <a class="flap-more" href="#p/curriculum">강의 커리큘럼 보기 →</a></aside></div>
+  return `<div class="forest-hero">${heroScene()}
+ <div class="hero-title"><h1><span>AI 에이전트를</span> <span>경영하라</span></h1><p>에이전트 경영: 업무 위임 실전 워크숍</p>
+ <div class="hero-actions">${heroActions(task)}</div></div></div>
  ${trail()}${contentSections()}${extrasSection()}
  <section class="closing" aria-labelledby="closing-title"><div class="closing-title">${task && requirements().every(Boolean) ? `<h2 id="closing-title">다음 90일 이어 가기</h2><p>운영 계획서를 열어 30일 안에 할 일부터 확인합니다.</p>` : `<h2 id="closing-title">직무기술서부터 쓰기</h2><p>맡길 업무 하나만 고르면 시작할 수 있습니다.</p>`}</div><div class="hero-actions">${heroActions(task)}</div>
  <footer><span>© 강정구 · Jayden Kang</span>${button("prep", "실습 준비와 선행 과정 복습")}</footer></section>`;
@@ -1056,10 +1122,20 @@ function home() {
 const privacy =
   '<p class="notice">공개 자료나, 이름과 숫자를 바꾼 가상 자료로 연습합니다. 회사 자료는 그대로 넣지 않습니다.</p>';
 const verdicts = ["합격", "불합격", "확인 불가"];
-// 페이지 종류의 이름이다. 제목 크기, 중간 단추, 영상 위치를 고르는 데 쓴다. 모양은 design.css
+// 모든 페이지는 영상 1편과 2편의 숲속 무대를 쓴다. 값은 머리 장면의 이름이다. 모양은 design.css
 const boardPages = { curriculum: "plan", l00: "axmap", loops: "hire", l01: "loop", find: "dusk", criteria: "criteria", distill: "ready", sample: "sample" };
+// 따로 정하지 않은 페이지는 단계의 장면을 쓴다. 참고 페이지(용어, 근거)는 해 질 녘 책상이다.
 const stageScenes = ["ready", "hire", "trial", "review", "plan"];
 const boardOf = (id) => boardPages[id] || stageScenes[window.AX_PAGES[id].stage] || "dusk";
+const boardSides = { trial: "right", plan: "right" };
+const boardAlts = {
+  axmap: "아침 숲길 오른쪽에서 말랑이가 ‘직무 미정’ 명찰을 달고 서 있다.",
+  loop: "숲길에 도착한 캠핑카 앞에서 말랑이가 운전석의 사람과 함께 이쪽을 바라본다.",
+  ready: "숲속 책상 위 노란 쪽지에 ‘뉴스 정리해 줘’라고 적혀 있고, 말랑이가 그루터기에 서서 기다린다.",
+  criteria: "해 질 녘 책상 위 직무기술서에 사업 기여도, 위임 가능성, 첫 업무는 우선 실험이라고 적은 노란 쪽지가 놓여 있고, 말랑이가 들여다본다.",
+  sample: "숲속 빈터의 나무 판에 아직 비어 있는 에이전트 직무기술서가 있고, 숲길에 캠핑카가 서 있다.",
+  write: "해 질 녘 등불 옆 책상에서 사람이 직무기술서의 칸을 채우고, 말랑이가 지켜본다.",
+};
 // 첫 화면의 두 단추. 앞의 것이 지금 할 일이다.
 function heroActions(task) {
   const next = task
@@ -1067,10 +1143,10 @@ function heroActions(task) {
     : '<a class="tape" href="#design"><strong>직무기술서 쓰기</strong></a>';
   return next + button("sample", "견본 보기", "plain");
 }
-// 상세 페이지의 머리. 왼쪽 종이에 제목, 오른쪽 책날개에 이 단계의 산출물과 다음 페이지를 둔다.
-function boardHero(name, html, { output = "", next } = {}) {
-  const flap = next ? `<aside class="board-flap" aria-label="이 단계 안내">${output ? `<p><small>이 단계의 산출물</small><b>${escapeText(output)}</b></p>` : ""}<a href="${next[0]}"><small>다음 페이지</small><b>${escapeText(next[1])} →</b></a></aside>` : "";
-  return `<div class="board-hero hero-${name}"><div class="board-title">${html}</div>${flap}</div>`;
+function boardHero(name, html) {
+  const own = name in boardAlts;
+  const file = own ? "board-" + name : name;
+  return `<div class="board-hero ${boardSides[name] || ""} hero-${name}"><div class="board-scene"><img src="assets/forest/${file}.webp" srcset="assets/forest/${file}-m.webp ${own ? 1200 : 1100}w, assets/forest/${file}.webp ${own ? 2016 : 1920}w" sizes="(max-width: 760px) 200vw, 100vw" width="${own ? 2016 : 1920}" height="${own ? 840 : 1080}" alt="${boardAlts[name] || scenes[name][1]}"></div><div class="board-title">${html}</div></div>`;
 }
 // 직무기술서 양식. 영상 2편의 판과 같다. 원 8개(바깥 점선 원, 가운데 LLM, 여섯 요소)와 사각형 2개(시작 조건, 종료 규칙)다.
 const cells = [["context", "Context", "목표·배경"], ["role", "Role", "역할"], ["rubric", "Rubric", "평가 기준"], ["tools", "Tools", "도구"], ["flow", "Workflow", "작업 순서"], ["guardrail", "Guardrail", "금지선"], ["loopStart", "Trigger", "시작 조건", "무엇이 루프를 시작하는지 정합니다"], ["stop", "Stop", "종료 규칙", "성공 조건, 최대 반복 수, 실패 시 출구를 정합니다"]];
@@ -1330,7 +1406,7 @@ const conditions = [
 ];
 // 내 업무의 첫 상자. 무엇을 맡길지, 첫 업무로 알맞은지, 지금 얼마나 걸리는지를 먼저 묻는다.
 function startBox() {
-  return `<div class="start-box"><div class="start-ask">
+  return `<div class="start-box"><img src="assets/forest/mallang-face.webp" width="160" height="160" alt="말랑이"><div class="start-ask">
   <p>지난 일주일 동안 되풀이하신 일을 떠올려 보세요. 업무 이름만 적어도 시작할 수 있습니다. 처음 일주일은 이름과 숫자를 바꾼 자료로 연습하고, 실제 자료는 회사의 승인을 받은 뒤에 씁니다.</p>
   <label>맡길 일<input data-key="task" type="text" maxlength="32" placeholder="예시 · 거래처 미팅 회의록 정리" value="${escapeText(d.task)}"></label>
   <label class="start-min">지금 한 번에 걸리는 시간(분)<input data-key="minutes" type="number" min="1" max="1440" step="1" placeholder="예시 · 30" value="${escapeText(d.minutes)}"></label></div>
@@ -1355,7 +1431,7 @@ function stagePage({ scene, tag, lead, chips, parts, end = "" }) {
   const pager = stagePager[index].map((id, i) => `<a href="#p/${id}" class="${i ? "next" : ""}"><small>${i ? "다음 →" : "← 이전"}</small>${window.AX_PAGES[id].title}</a>`).join("");
   const hero = boardHero(scene, `<div class="file-links"><a href="#materials-${index}">← ${name} 단계로 돌아가기</a>${button("files", "업무 전환")}</div>
   <small>${name}　 /　 ${tag}</small><h1 tabindex="-1">${output}</h1><p>${lead}</p>
-  <ul class="doc-chips">${chips.map((c) => `<li>${c}</li>`).join("")}</ul>`, { output, next: ["#p/" + stagePager[index][1], window.AX_PAGES[stagePager[index][1]].title] });
+  <ul class="doc-chips">${chips.map((c) => `<li>${c}</li>`).join("")}</ul>`);
   return `${hero}
   <div class="doc-layout">
     <nav class="doc-toc" aria-label="이 페이지의 목차"><small>목차</small>${parts.map(([toc], i) => `<button type="button" data-jump="doc-sec-${i}"><i>${serial(i)}</i><span>${toc}</span></button>`).join("")}</nav>
@@ -1453,13 +1529,13 @@ function todoBox() {
   // 개선에서 이 단계로 돌아왔으면 적어 둔 고칠 점을 먼저 보인다.
   const fix = index < 4 && present("decision") && present("fixPlan") && String(d.returnTo || "").startsWith(stages[index][1])
     ? `<div class="todo-first"><p>개선에서 적은 고칠 점입니다. 「${escapeText(d.fixPlan)}」</p></div>` : "";
-  return `<div class="greet"><p>${stageSay[index]}</p></div>${fix}${first || open}<ol class="todo" aria-label="이 단계에서 할 일">${stageTodo[index]().map(([text, tools = ""]) => `<li><span>${text}</span>${tools}</li>`).join("")}</ol>`;
+  return `<div class="greet"><img src="assets/forest/mallang-face.webp" width="160" height="160" alt="말랑이"><p>${stageSay[index]}</p></div>${fix}${first || open}<ol class="todo" aria-label="이 단계에서 할 일">${stageTodo[index]().map(([text, tools = ""]) => `<li><span>${text}</span>${tools}</li>`).join("")}</ol>`;
 }
 // 내 업무로 끝까지 왔을 때. 예시의 마지막 장면에 본인의 숫자를 넣는다.
 function ownEnd() {
   const { ran, pass, time } = tally();
   const saved = pass * Number(d.minutes) - time;
-  return `<section class="finale" aria-labelledby="end-title"><div><h2 id="end-title">끝까지 오셨습니다</h2><p>「${escapeText(d.task)}」 업무를 일주일 동안 ${ran}번 맡겨 ${pass}번 합격했습니다. ${d.decision === "중단" ? "이번에는 멈추기로 하셨습니다. 무엇이 맞지 않았는지 알게 된 것도 성과입니다." : `${saved > 0 ? `${saved}분을 아끼셨습니다.` : "아직 아낀 시간은 없지만, 고칠 곳을 찾았습니다."} 90일 뒤에 다시 뵙겠습니다.`}</p></div></section><div class="tools end-tools">${button("print", "운영 계획서 저장", "cta")}${button("newTask", "다음 업무 시작")}</div>`;
+  return `<section class="finale" aria-labelledby="end-title"><img src="assets/forest/plan.webp" width="1920" height="1080" alt="사람과 말랑이가 함께 탄 캠핑카가 숲길을 떠난다."><div><h2 id="end-title">끝까지 오셨습니다</h2><p>「${escapeText(d.task)}」 업무를 일주일 동안 ${ran}번 맡겨 ${pass}번 합격했습니다. ${d.decision === "중단" ? "이번에는 멈추기로 하셨습니다. 무엇이 맞지 않았는지 알게 된 것도 성과입니다." : `${saved > 0 ? `${saved}분을 아끼셨습니다.` : "아직 아낀 시간은 없지만, 고칠 곳을 찾았습니다."} 90일 뒤에 다시 뵙겠습니다.`}</p></div></section><div class="tools end-tools">${button("print", "운영 계획서 저장", "cta")}${button("newTask", "다음 업무 시작")}</div>`;
 }
 function workspace() {
   const s = stages[index];
@@ -1607,6 +1683,7 @@ function refresh() {
 }
 // 인덱스의 현재 위치와 인사 파일의 완료 상태를 따로 표시합니다.
 let topicFrame = 0;
+let vanY = scrollY;
 function trackTopic() {
   if (index !== -1 || topicFrame) return;
   topicFrame = requestAnimationFrame(() => {
@@ -1618,6 +1695,23 @@ function trackTopic() {
     const line = bar.offsetHeight + Math.min(160, innerHeight * 0.2);
     const tops = sections.map((el) => el.getBoundingClientRect().top - line);
     const active = tops.findLastIndex((top) => top <= 0);
+    // 캠핑카는 한 단계를 읽는 동안 그대로 서 있다가 끝날 무렵 다음 단계로 간다.
+    const ends = [...tops.slice(1), tops.at(-1) + sections.at(-1).offsetHeight];
+    const start = main.querySelector(".forest-hero").getBoundingClientRect().top - line;
+    const from = active < 0 ? start : tops[active];
+    const to = active < 0 ? tops[0] : ends[active];
+    const run = calm.matches ? 0 : Math.min(1, Math.max(0, (-from / (to - from) - 0.7) / 0.3));
+    const spot = Math.min(stops.length - 1, Math.max(0, active + run * run * (3 - 2 * run)));
+    // 휴대폰에서는 칸의 폭이 달라 정류장 점의 실제 위치 사이를 잇는다
+    const dots = [...stops].map((btn) => btn.offsetLeft + btn.firstElementChild.offsetLeft);
+    const at = Math.floor(spot);
+    bar.style.setProperty("--van", dots[at] + ((dots[at + 1] ?? dots[at]) - dots[at]) * (spot - at) + "px");
+    // 캠핑카는 스크롤하는 쪽을 본다. 손떨림과 화면 끝의 튕김에는 돌아서지 않는다.
+    const y = Math.min(document.documentElement.scrollHeight - innerHeight, Math.max(0, scrollY));
+    if (Math.abs(y - vanY) > 5) {
+      bar.classList.toggle("back", y < vanY);
+      vanY = y;
+    }
     stops.forEach((btn, i) => {
       btn.classList.toggle("active", i === active);
       btn.classList.toggle("passed", i < active);
@@ -1735,6 +1829,7 @@ function render() {
     dayPicked = true;
   }
   main.innerHTML = index < 0 ? home() : workspace();
+  if (index < 0) playHero();
   refresh();
   if (index < 0) {
     coverObserver.observe($(".trail"));
