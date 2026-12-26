@@ -481,7 +481,7 @@ const resources = [
     [
       "변환 도구",
       "직무기술서를 스킬로 변환",
-      "직무기술서에 적은 다섯 가지 설계로 만든 SKILL.md 초안을 받습니다.",
+      "직무기술서에 적은 내용으로 만든 SKILL.md 초안을 받습니다.",
       "convert",
     ],
   ],
@@ -802,7 +802,7 @@ window.AX_FRAMEWORK = { roles, questions, courseScope };
 function prepPage() {
   return `${boardHero("ready", `<a class="back-design" href="#materials-prep">← 오리엔테이션 단계로 돌아가기</a>
   <small>오리엔테이션　 /　 실습 점검</small><h1 tabindex="-1">실습 준비</h1>
-  <p class="doc-subtitle">시작하기 전에 CEO가 묻는 여섯 가지 질문</p>`)}
+  <p class="doc-subtitle">시작하기 전에 CEO가 궁금해하는 점</p>`)}
   <div class="doc-layout prep-layout">
     <nav class="doc-toc" aria-label="이 페이지의 목차"><small>목차</small>${preparation
       .map((q, i) => `<button type="button" data-jump="doc-sec-${i}"><i>${serial(i)}</i><span>${q.toc || q.type}</span></button>`)
@@ -851,7 +851,7 @@ const cardMinutes = {
 // 둘째 값이 그림 설명이다. 장면을 다시 그리는 방법은 site_art/README.md에 있다.
 const scenes = {
   dusk: ["left", "해 질 녘 책상에서 사람이 ‘내가 맡길 업무’라고 적힌 직무기술서를 쓰고, 말랑이와 캠핑카가 숲길에 서 있다."],
-  design: ["right", "여덟 칸을 모두 채운 에이전트 직무기술서 판과 그 앞에 선 말랑이."],
+  design: ["right", "빈칸 없이 채운 에이전트 직무기술서 판과 그 앞에 선 말랑이."],
   hire: ["left", "캠핑카의 열린 문 앞에서 올라타려는 말랑이."],
   trial: ["right", "나무뿌리 아래 작업장에서 책상에 앉아 일하는 말랑이들과 업무 게시판."],
   review: ["left", "‘지난달’, ‘출처 없음’ 꼬리표가 붙은 신문 앞에서 손을 든 말랑이."],
@@ -861,7 +861,7 @@ const scenes = {
 // 1편은 옛 프레임워크(질문 12개)를 설명해 2026-12-25부터 어느 화면에도 걸지 않는다. 새 판으로 다시 만들면 00강의 film과 prepSection()에 되돌린다.
 const films = {
   1: { id: "tdyVn5ooC8E", title: "열두 개의 질문", time: "1분 39초", about: "숲길에서 지도를 펴고, 에이전트를 도입하기 전에 조직이 답할 열두 질문을 살펴봅니다." },
-  2: { id: "apoOakRLyjs", title: "에이전트 직무기술서", time: "2분 28초", about: "AI 산업 뉴스 브리핑을 예로 들어 직무기술서의 여덟 칸을 하나씩 채웁니다." },
+  2: { id: "apoOakRLyjs", title: "에이전트 직무기술서", time: "2분 28초", about: "AI 산업 뉴스 브리핑을 예로 들어 직무기술서를 한 칸씩 채웁니다." },
 };
 // 영상은 유튜브에서 재생한다. 누르기 전에는 포스터만 보이고 유튜브에 접속하지 않는다.
 const filmPlayer = (n) =>
@@ -1736,8 +1736,8 @@ const coverObserver = new ResizeObserver(() => {
 });
 // 페이지마다 별도 HTML 파일이 있다. 각 파일은 <body data-route>로 자기 경로를 알리고,
 // 예전 해시 주소(#p/l01, #design 등)는 해당 파일로 옮긴다. 홈 안의 #materials-N은 index.html에 남는다.
-// 파일 이름은 강의 제목을 따른다. 데이터 안의 id와 해시 주소는 그대로 둔다.
-const routeFiles = {"curriculum": "workshop-curriculum", "l00": "agentic-management-palette", "loops": "agentic-workflow-canvas", "find": "task-candidate-finder", "criteria": "task-selection-criteria", "distill": "know-how-distillation", "sample": "sample-news-briefing", "l01": "orientation-agentic-loop", "l02": "job-description-skill", "l03": "first-run-review", "l04": "second-run-stabilize", "convert": "job-description-to-skill", "l05": "loop-setup-wrapup", "runcheck": "run-check", "rubric": "output-rubric", "troubleshoot": "loop-troubleshooting", "l06": "advanced-task-review", "l07": "reviewer-agent-design", "l08": "reviewer-agent-test", "reviewer": "reviewer-agent-builder", "l09": "delegation-scope-90day-plan", "l10": "presentation-wrapup", "reassess": "reassess-after-90days", "glossary": "glossary", "references": "references", "design": "stage-design", "hire": "stage-hire", "trial": "stage-trial", "review": "stage-review", "plan": "stage-plan", "prep": "practice-prep"};
+// 파일 이름은 페이지에 크게 보이는 제목을 영어로 옮긴 것이다. 제목을 바꾸면 파일 이름도 맞춘다. 데이터 안의 id와 해시 주소는 그대로 둔다.
+const routeFiles = {"curriculum": "course-curriculum", "l00": "agentic-management-palette", "loops": "agentic-workflow-canvas", "find": "task-candidate-finder", "criteria": "task-selection-criteria", "distill": "know-how-distillation", "sample": "industry-news-briefing", "l01": "agentic-loop-requirements", "l02": "job-description-refinement-skill-creation", "l03": "first-run-evaluation-skill-improvement", "l04": "second-run-evaluation-skill-stabilization", "convert": "job-description-to-skill", "l05": "loop-setup-wrapup", "runcheck": "run-check", "rubric": "output-rubric", "troubleshoot": "loop-troubleshooting", "l06": "advanced-assignment-review", "l07": "reviewer-agent-setup", "l08": "reviewer-agent-connection-test", "reviewer": "reviewer-agent-builder", "l09": "delegation-scope-90day-plan", "l10": "presentation-wrapup", "reassess": "reassess-after-90days", "glossary": "delegation-glossary", "references": "references", "design": "job-description", "hire": "skill", "trial": "trial-log", "review": "reviewer-agent", "plan": "operating-plan", "prep": "practice-prep"};
 const fileOf = (id) => (routeFiles[id] || id) + ".html";
 function routeFile(hash) {
   const h = (hash || "").replace(/^#/, "");
