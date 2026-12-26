@@ -562,10 +562,12 @@ function axRest() {
   return `<div class="ax-rest">${Object.entries(groups).map(([role, list]) => `<section><h3>${axRole(role)}</h3><p class="ax-when">${axWhen[role]}</p><ul>${list.map(([i, q]) => `${i % 2 ? "" : `<li class="area">${pageText(q.area)}</li>`}<li><b>${axNum(i)}</b><span>${pageText(q.title)}</span></li>`).join("")}</ul></section>`).join("")}</div>`;
 }
 // 팔레트 앞 장: 회사의 질문, 경영진의 고민, 그 고민이 이어지는 네 의제. 슬라이드도 같은 조각을 쓴다.
-const axVoices = (w) => `<ul class="aw-voices">${w.voices.map((t) => `<li>${pageText(t)}</li>`).join("")}</ul>`;
+// 말풍선은 몸통과 꼬리를 한 선으로 그린다. 글 크기에 맞춰 늘어나도 선 굵기는 그대로다. 줄바꿈은 데이터의 \n을 따른다.
+const axBubble = `<svg viewBox="0 0 300 122" preserveAspectRatio="none" aria-hidden="true"><path d="M150 2 C254 2 298 15 298 50 C298 85 254 98 150 98 C130 98 114 97.600 99 96.600 C86 108 64 117 36 119.500 C50 111 57 102 58 92.500 C20 86 2 72 2 50 C2 15 46 2 150 2 Z"/></svg>`;
+const axVoices = (w) => `<ul class="aw-voices">${w.voices.map((t) => `<li>${axBubble}<span>${pageText(t)}</span></li>`).join("")}</ul>`;
 const axCxo = (w) => `<dl class="aw-cxo">${w.cxo.map(([who, q]) => `<div><dt>${pageText(who)}</dt><dd>${pageText(q)}</dd></div>`).join("")}</dl>`;
-const axBridge = (w) => `<div class="aw-bridge"><p>${pageText(w.bridge)}</p><p class="aw-answer">${pageText(w.answer)}</p><ul>${w.map.map(([role, who, no]) => `<li><b>${axRole(role)}</b><span>${pageText(who)}</span><small>${pageText(no)}</small></li>`).join("")}</ul></div>`;
-const axWhy = (w) => `${axVoices(w)}<h3 class="aw-h">${pageText(w.cxoTitle)}</h3>${axCxo(w)}${axBridge(w)}`;
+const axBridge = (w) => `<div class="aw-bridge"><p class="aw-answer">${pageText(w.answer)}</p><ul>${w.map.map(([role, who, no]) => `<li><b>${axRole(role)}</b><span>${pageText(who)}</span><small>${pageText(no)}</small></li>`).join("")}</ul></div>`;
+const axWhy = (w) => `<div class="aw-top">${axVoices(w)}<div><h3 class="aw-h">${pageText(w.cxoTitle)}</h3>${axCxo(w)}</div></div>${axBridge(w)}`;
 function layersDiagram(l) {
   const box = (b, cls) => `<div class="${cls}"><small>${pageText(b.who)}</small><b>${pageText(b.t)}</b><span>${pageText(b.d)}</span><em>${pageText(b.when)}</em></div>`;
   return `<figure class="dg-layers">${box(l.source, "dg-src")}<p class="dg-arrow">${pageText(l.arrow)}</p><div class="dg-outer"><div class="dg-outer-head"><small>${pageText(l.outer.who)}</small><b>${pageText(l.outer.t)}</b><em>${pageText(l.outer.when)}</em></div>${box(l.inner, "dg-inner")}<ul>${l.outer.chips.map((t) => `<li>${pageText(t)}</li>`).join("")}</ul></div></figure>`;
@@ -1160,7 +1162,7 @@ function deckPalette(p) {
     <ul>${F.roles.map(([name], i) => `<li>${pdBlob(tones[i], axRoman[name])}<b>${pageText(name)}</b></li>`).join("")}</ul>`);
   const voices = page("pd-voices", why.h, "", axVoices(why.axwhy));
   const cxo = page("pd-cxo", why.axwhy.cxoTitle, "", axCxo(why.axwhy));
-  const bridge = page("pd-bridge", "고민은 4대 의제로 이어집니다", "", axBridge(why.axwhy));
+  const bridge = page("pd-bridge", "경영진의 고민을 4대 의제로 정리했습니다", "", axBridge(why.axwhy));
   const map = page("pd-map", wheel.h, "", `<figure class="axm">${board.querySelector(".axm-wide").outerHTML}<figcaption>${board.querySelector(".axm-key").outerHTML}</figcaption></figure>`);
   const core = page("pd-core", intent.h, intent.axmini, `<div class="pd-ask"><small>${pageText(intent.cards2.label)}</small><p>우리 조직은 AI로 <b>누구의</b> <b>어떤 문제를</b> 풀고, <b>무엇을 얼마나</b> 개선할까?</p></div>
     <div class="pd-cols">${intent.cards2.items.map(([tag, h, t]) => `<article><small>${pageText(tag)}</small><h3>${pageText(h)}</h3><p>${pageText(t)}</p></article>`).join("")}</div>

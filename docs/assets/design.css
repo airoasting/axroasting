@@ -1379,8 +1379,17 @@ body[data-route="design"] main .film-ticket .film-name strong { color: var(--gre
 
 /* 팔레트 페이지 01장: 회사의 질문과 경영진의 고민에서 팔레트로 이어진다(pages.js의 axWhy). 슬라이드도 같은 조각을 쓴다 */
 :where(.aw-voices, .aw-cxo, .aw-bridge, .aw-bridge ul) { margin: 0; padding: 0; list-style: none; word-break: keep-all; }
-.aw-voices { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.aw-voices li { display: flex; align-items: center; min-height: 116px; padding: 20px 26px; box-sizing: border-box; border: 1px solid #d5c9b0; background: #fffdf6; font-size: 22px; font-weight: 700; line-height: 1.45; letter-spacing: -0.03em; color: #2a211a; text-wrap: balance; }
+.aw-voices { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; padding: 8px 12px 34px; }
+.aw-voices li { position: relative; justify-self: start; align-self: start; padding: 26px 46px 28px; font-size: 24px; font-weight: 700; line-height: 1.42; letter-spacing: -0.03em; text-align: center; color: #2a211a; }
+.aw-voices svg { position: absolute; inset: 0; width: 100%; height: 122%; overflow: visible; }
+.aw-voices path { fill: #fffefa; stroke: #3b2a22; stroke-width: 2.2px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.aw-voices span { position: relative; white-space: pre-line; }
+.aw-voices li:nth-child(even) svg { transform: scaleX(-1); }
+.aw-voices li:nth-child(even) path { fill: #fbe2d2; }
+.aw-voices li:nth-child(2) { margin-top: 36px; }
+.aw-voices li:nth-child(3) { margin-left: 52px; }
+.aw-voices li:nth-child(4) { margin: 36px 0 0 56px; }
+/* 말풍선. pages.js의 axBubble이 그린 만화식 풍선이 글 뒤에 깔린다. 그림 아래 18%는 꼬리라 상자 밖으로 내려간다 */
 .board .aw-h { margin: 40px 0 10px; font-size: 24px; font-weight: 800; line-height: 1.35; letter-spacing: -0.04em; color: var(--green); }
 .aw-cxo > div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 20px; align-items: baseline; padding: 13px 4px; border-bottom: 1px dashed rgba(36, 68, 60, 0.32); }
 .aw-cxo > div:last-child { border-bottom: 0; }
@@ -1389,16 +1398,21 @@ body[data-route="design"] main .film-ticket .film-name strong { color: var(--gre
 .aw-cxo dd { font-size: 19px; font-weight: 600; color: #2a211a; }
 .aw-bridge { margin-top: 28px; padding: 30px 32px 32px; background: #3b2a22; color: #fff8ea; }
 .aw-bridge p { max-width: 46em; margin: 0; font-size: 18px; line-height: 1.7; text-wrap: pretty; }
-.aw-bridge .aw-answer { max-width: none; margin-top: 12px; font-size: 23px; font-weight: 800; line-height: 1.45; letter-spacing: -0.035em; color: #ffd98a; }
+.aw-bridge .aw-answer { max-width: none; margin-top: 0; font-size: 23px; font-weight: 800; line-height: 1.45; letter-spacing: -0.035em; color: #ffd98a; }
 .aw-bridge ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
 .aw-bridge li { display: grid; gap: 4px; padding: 16px 18px; background: #fbf6e9; color: #2a211a; }
 .aw-bridge li b { font-size: 19px; font-weight: 800; letter-spacing: -0.03em; }
 .aw-bridge li span { font-size: 16px; font-weight: 600; }
 .aw-bridge li small { font: 500 15px/1.4 Pretendard, sans-serif; letter-spacing: 0; color: #5d5142; }
-@media (max-width: 999px) { .doc-body .aw-bridge ul { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 999px) {
+  .doc-body .aw-bridge ul { grid-template-columns: 1fr 1fr; }
+  .doc-body .aw-voices { padding-inline: 0; }
+  .doc-body .aw-voices li { padding-inline: 26px; margin-left: 0; font-size: 17px; }
+}
 @media (max-width: 760px) {
-  .doc-body .aw-voices { grid-template-columns: 1fr; gap: 10px; }
-  .doc-body .aw-voices li { min-height: 0; padding: 16px 18px; font-size: 19px; }
+  .doc-body .aw-voices { grid-template-columns: 1fr; gap: 34px; padding: 4px 0 26px; }
+  .doc-body .aw-voices li { margin: 0; padding: 20px 30px 22px; font-size: 18px; }
+  .doc-body .aw-voices li:nth-child(even) { justify-self: end; }
   .doc-body .aw-cxo > div { grid-template-columns: 1fr; gap: 2px; padding: 12px 0; }
   .doc-body .aw-cxo dd { font-size: 18px; }
   .doc-body .aw-bridge { padding: 22px 18px; }
@@ -1406,19 +1420,45 @@ body[data-route="design"] main .film-ticket .film-name strong { color: var(--gre
   .doc-body .aw-bridge .aw-answer { font-size: 20px; }
 }
 @media (max-width: 480px) { .doc-body .aw-bridge ul { grid-template-columns: 1fr; } }
+/* 넓은 화면: 말풍선과 CxO 질문을 나란히 놓아 01장이 목차 아래 한 화면에 들어오게 한다 */
+@media (min-width: 1000px) {
+  body[data-route="p/l00"] main #doc-sec-0 { padding-top: 20px; padding-bottom: 22px; }
+  body[data-route="p/l00"] main #doc-sec-0 > h2 { display: flex; align-items: center; gap: 14px; margin: 0 0 14px; padding: 0; border: 0; }
+  body[data-route="p/l00"] main #doc-sec-0 > h2::before { margin: 0; }
+  .doc-body .aw-top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px; align-items: stretch; }
+  .doc-body .aw-voices { grid-template-columns: 1fr; align-content: space-between; gap: 14px; padding: 4px 0 20px; }
+  .doc-body .aw-voices li { margin: 0; padding: 19px 42px 21px; font-size: 20px; line-height: 1.4; }
+  .doc-body .aw-voices li:nth-child(even) { justify-self: end; }
+  .doc-body .aw-h { margin: 0 0 4px; font-size: 21px; }
+  .doc-body .aw-cxo > div { grid-template-columns: 84px minmax(0, 1fr); gap: 12px; padding: 9px 2px; }
+  .doc-body .aw-cxo dt { font-size: 17px; }
+  .doc-body .aw-cxo dd { font-size: 18px; }
+  .doc-body .aw-bridge { margin-top: 14px; padding: 20px 26px 22px; }
+  .doc-body .aw-bridge p { max-width: none; font-size: 17px; line-height: 1.6; }
+  .doc-body .aw-bridge .aw-answer { font-size: 22px; }
+  .doc-body .aw-bridge ul { margin-top: 14px; }
+  .doc-body .aw-bridge li { gap: 2px; padding: 11px 16px 12px; }
+}
 /* 슬라이드 */
 .pd-voices .pd-body, .pd-cxo .pd-body, .pd-bridge .pd-body { display: grid; align-content: center; }
-.pd-voices .aw-voices { gap: 22px; }
-.pd-voices .aw-voices li { min-height: 230px; padding: 30px 40px; font-size: 35px; font-weight: 800; }
+.pd-voices .aw-voices { gap: 34px 20px; padding: 0 0 40px; }
+.pd-voices .aw-voices li { padding: 46px 58px 48px; font-size: 33px; font-weight: 800; }
+.pd-voices .aw-voices li:nth-child(3) { margin-left: 22px; }
+.pd-voices .aw-voices li:nth-child(4) { margin-left: 50px; }
 .pd-cxo .aw-cxo > div { grid-template-columns: 190px minmax(0, 1fr); padding: 15px 8px; }
 .pd-cxo .aw-cxo dt { font-size: 28px; }
 .pd-cxo .aw-cxo dd { font-size: 29px; font-weight: 700; }
 .pd .aw-bridge { margin: 0; padding: 40px 44px 44px; }
 .pd .aw-bridge p { max-width: none; font-size: 26px; line-height: 1.6; }
-.pd .aw-bridge .aw-answer { margin-top: 20px; font-size: 32px; }
+.pd .aw-bridge .aw-answer { font-size: 33px; }
 .pd .aw-bridge ul { gap: 16px; margin-top: 34px; }
 .pd .aw-bridge li { gap: 8px; padding: 22px 22px 24px; }
 .pd .aw-bridge li b { font-size: 27px; }
 .pd .aw-bridge .ax-rn { margin-right: 10px; }
 .pd .aw-bridge li span { font-size: 22px; }
 .pd .aw-bridge li small { font-size: 19px; }
+/* 팔레트 페이지는 목차가 일곱 칸이라 이 폭에서 단추와 겹친다. 실습 준비처럼 단추를 목차 아래 줄에 둔다 */
+@media (min-width: 1000px) and (max-width: 1119px) {
+  body[data-route="p/l00"] main .deck-open-bar { position: static; margin: 0 0 12px; }
+  body[data-route="p/l00"] main .deck-open { border-color: var(--green); color: var(--green); }
+}
