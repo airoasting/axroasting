@@ -14,7 +14,7 @@ const pageOrder = [
   ["glossary", "references"],
 ];
 // resources[i][n] 카드가 여는 페이지. 작성기 카드는 작업 화면으로 바로 간다.
-// 견본(sample)은 카드가 없고 업무 선정 기준(criteria) 안에서 연다. 데이터의 parent가 돌아갈 곳이다.
+// 샘플(sample)은 카드가 없고 업무 선정 기준(criteria) 안에서 연다. 데이터의 parent가 돌아갈 곳이다.
 const cardPages = [
   ["find", "criteria", "distill", null],
   ["l01", "l02", "l03", "l04", "convert"],
@@ -467,17 +467,17 @@ function axCanvas() {
     list.forEach(([q, lines], i) => {
       const y = (Q + S) / 2, left = left0 + i * 246, x = left + 36;
       if (i) qs += `<path class="axc-rule thin" d="M${left} ${Q + 14} V${S - 14}"/>`;
-      qs += `${axPaint(x, y, 20, 19, q + 1, `axp-p r1${q % 4 > 1 ? " b" : ""}`)}${axText(x, y + 7, [axNum(q)], "axc-qn", 0)}<text class="axc-qt">${lines.map((t, j) => `<tspan x="${left + 65}" y="${y - 6 + j * 26}">${pageText(t)}</tspan>`).join("")}</text>`;
+      qs += `<circle class="axc-dot" cx="${x}" cy="${y}" r="20"/>${axText(x, y + 7, [axNum(q)], "axc-qn", 0)}<text class="axc-qt">${lines.map((t, j) => `<tspan x="${left + 65}" y="${y - 6 + j * 26}">${pageText(t)}</tspan>`).join("")}</text>`;
     });
     if (no0 > 1) qs += `<path class="axc-rule" d="M${left0} ${Q} V${S}"/>`;
     stages.forEach(([no, name, outs]) => {
       const x = cols[no - 1], w = cols[no] - x;
       if (no > 1) steps += `<path class="axc-rule" d="M${x} ${S} V${L}"/><path class="axc-tip" d="M${x - 8} ${S + 32} v24 l15 -12 Z"/>`;
-      steps += `<path class="axc-stroke${no === 6 ? " last" : ""}" d="${axStroke(x + 14, S + 16, w - 34, 46)}"/><text class="axc-step${no === 6 ? " last" : ""}"><tspan class="n" x="${x + 24}" y="${S + 46}">${no}단계</tspan><tspan x="${x + 75}" y="${S + 48}">${name}</tspan></text><text class="axc-gl" x="${x + 17}" y="${S + 87}">${axGloss[no]}</text>`;
+      steps += `<path class="axc-stroke${no === 6 ? " last" : ""}" d="M${x + 14} ${S + 16}h${w - 34}v46h${34 - w}Z"/><text class="axc-step${no === 6 ? " last" : ""}"><tspan class="n" x="${x + 24}" y="${S + 46}">${no}단계</tspan><tspan x="${x + 75}" y="${S + 48}">${name}</tspan></text><text class="axc-gl" x="${x + 17}" y="${S + 87}">${axGloss[no]}</text>`;
       // 산출물은 붙임 종이에 적는다. 두 장이면 위아래로 붙인다.
       const two = outs.length > 1, nw = w - 34, h = two ? 38 : 72, cx = x + w / 2;
       outs.forEach((o, j) => {
-        const y = S + 108 + j * 48, tilt = [-1.6, 1.4, -1, 1.5, -1.3][(no + j) % 5] * (two ? 0.6 : 1);
+        const y = S + 108 + j * 48, tilt = 0;
         // 좁은 종이에서는 괄호 앞에서 줄을 나눈다
         const lines = w < 200 && o.includes("(") ? [o.slice(0, o.indexOf("(")), o.slice(o.indexOf("("))] : [o];
         steps += `<g transform="rotate(${tilt} ${cx} ${y + h / 2})"><rect class="axc-note-s" x="${cx - nw / 2 + 3}" y="${y + 4}" width="${nw}" height="${h}"/><rect class="axc-note" x="${cx - nw / 2}" y="${y}" width="${nw}" height="${h}"/>${j ? "" : `<rect class="axc-tape" x="${cx - 21}" y="${y - 7}" width="42" height="13"/>`}${axText(cx, y + h / 2 + 7 - (lines.length - 1) * 12, lines, "axc-out", 24)}</g>`;
@@ -887,6 +887,15 @@ function docBlock(s) {
     html += `<p class="doc-cite-line">근거 ${citeMarks(s.cite)}</p>`;
   return html;
 }
+// 머리에 두는 다음 행동 단추. 숫자는 그 페이지의 구역 번호이고 문자열은 옮겨 갈 주소다(2026-12-26 평가 반영). 실습 준비의 단추는 site.js의 prepPage()에 있다.
+const heroActs = {
+  curriculum: ["실습 준비로 가기", "#prep"], l00: ["팔레트 펼쳐 보기", 1], loops: ["단계별 할 일 보기", 1], find: ["업무 지도에서 찾기", 0], criteria: ["내 업무 채점하기", 3],
+  distill: ["증류 순서 보기", 3], sample: ["샘플 보기", 0], l01: ["강의 시작하기", 0], l02: ["빈칸 채우기", 1], l03: ["한 번 실행하기", 0], l04: ["안정화 판정하기", 1],
+  convert: ["초안 확인하기", 2], l05: ["시작 조건 정하기", 0], runcheck: ["날마다 확인할 것 보기", 1], rubric: ["평가 기준 쓰기", 1], troubleshoot: ["증상 찾기", 0],
+  l06: ["사례 고르기", 1], l07: ["검수 기준 고치기", 1], l08: ["두 에이전트 연결하기", 0], reviewer: ["검수 에이전트 만들기", "#review"],
+  glossary: ["용어 찾기", 0], references: ["먼저 읽을 글 보기", 0],
+  l09: ["계속 맡길지 정하기", 0], l10: ["발표 순서 보기", 0], reassess: ["다시 리뷰하기", 0],
+};
 function docPage(id) {
   const p = window.AX_PAGES[id];
   const stage = p.stage;
@@ -908,18 +917,17 @@ function docPage(id) {
     ...sections.map((s, k) => ["doc-sec-" + k, s.toc || s.h, s.h]),
     p.checklist ? ["doc-check", "실행 점검표"] : null,
     p.mistakes ? ["doc-mistakes", "흔한 실수"] : null,
-    p.sources ? ["doc-sources", "근거 자료"] : null,
+    p.sources ? ["doc-sources", id === "references" ? "원문 목록" : "근거 자료"] : null,
   ].filter(Boolean);
   const chips = [
-    p.schedule ? "워크숍 " + p.schedule : "",
+    p.schedule && p.schedule !== p.tag ? "워크숍 " + p.schedule : "",
     p.minutes ? p.minutes + "분" : "",
-    p.design?.length ? `직무기술서의 ${p.design.join(", ")} 칸과 이어집니다` : "",
   ].filter(Boolean);
   const board = boardOf(id);
   const head = `<small>${stage < 0 ? "시작 전　·　" : ""}${pageText(p.tag)}</small>
-  <h1 tabindex="-1">${pageText(p.title)}${p.en ? ` <span class="title-en" lang="en">${pageText(p.en)}</span>` : ""}</h1>${p.subtitle ? `<p class="doc-subtitle">${pageText(p.subtitle)}</p>` : ""}
+  <h1 tabindex="-1">${p.title.length > 17 ? `<span class="long">${pageText(p.title)}</span>` : pageText(p.title)}${p.en ? ` <span class="title-en" lang="en">${pageText(p.en)}</span>` : ""}</h1>${p.subtitle && !["l00", "loops"].includes(id) ? `<p class="doc-subtitle">${pageText(p.subtitle)}</p>` : ""}
   ${p.lead ? `<p>${pageText(p.lead)}</p>` : ""}
-  ${chips.length ? `<ul class="doc-chips">${chips.map((c) => `<li>${pageText(c)}</li>`).join("")}</ul>` : ""}${p.filmLink ? filmLink(p.filmLink) : ""}`;
+  ${heroRow(heroActs[id], chips, p.filmLink ? filmLink(p.filmLink) : "")}`;
   // 긴 기준 페이지는 중간에서도 바로 쓰러 갈 수 있게 한다.
   // 업무 선정 기준은 직무기술서로 건너뛰지 않고 채점부터 시작하게 한다.
   const midCta = board === "criteria" ? `<div class="mid-cta"><span>맡기고 싶은 업무 하나를 정해 채점합니다.</span><button type="button" class="cta" data-jump="doc-sec-2">채점 시작하기 ↓</button></div>` : board === "sample" && p.cta ? `<div class="mid-cta"><span>빈 판에 내 업무를 적습니다.</span><a class="cta" href="${pageText(p.cta.href)}">${pageText(p.cta.label)} →</a></div>` : "";
@@ -931,14 +939,14 @@ function docPage(id) {
   return `${onMap ? `<div class="film-on-map${board === "loop" ? " film-left" : ""}">${boardHero(board, backLink + head, at)}${film}</div>` : boardHero(board, backLink + head, at, routeFiles[id])}
   ${onMap ? "" : film}
   <div class="doc-layout">
-    <nav class="doc-toc" aria-label="이 페이지의 목차"><small>목차</small>${toc
+    <nav class="doc-toc" aria-label="이 페이지의 목차"><small>목차</small>${tocAll}${toc
       .map(([anchor, label, full], k) => `<button type="button" data-jump="${anchor}"${full && full !== label ? ` title="${pageText(full)}"` : ""}><i>${String(k + 1).padStart(2, "0")}</i><span>${pageText(label)}</span></button>`)
       .join("")}</nav>
     ${inkDefs()}<div class="doc-body" style="--slides: '${String(toc.length).padStart(2, "0")}'">
       ${p.slides !== false ? `<div class="deck-open-bar"><button type="button" class="deck-open" data-deck-open>${deckIcon}슬라이드로 보기</button></div>` : ""}
       ${
         p.summary
-          ? `<section class="doc-summary${p.summaryCards ? " doc-sec has-art" : ""}" id="doc-summary" tabindex="-1">${p.summaryCards ? artBlock("book") : ""}<h2>핵심 요약</h2><ul${p.summaryCards ? ' class="doc-summary-cards"' : ""}>${p.summary
+          ? `<section class="doc-summary${p.summaryCards ? " doc-sec has-art" : ""}" id="doc-summary" tabindex="-1">${p.summaryCards ? artBlock("book") : ""}<h2>핵심 요약</h2><ul class="doc-summary-cards">${p.summary
               .map((t) => `<li>${pageText(t)}</li>`)
               .join("")}</ul></section>`
           : ""
