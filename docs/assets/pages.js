@@ -4,8 +4,9 @@
 window.AX_PAGES = window.AX_PAGES || {};
 
 // 홈 화면 카드 순서와 같은 순서다. 이전·다음 이동과 카드 연결이 이 배열을 따른다.
+// 실습 준비(prep)는 AX_PAGES가 아니라 site.js가 그리는 화면이라 이전·다음에만 쓴다.
 const pageOrder = [
-  ["curriculum", "l00", "loops", "find", "criteria", "distill", "sample"],
+  ["curriculum", "prep", "l00", "loops", "find", "criteria", "distill", "sample"],
   ["l01", "l02", "l03", "l04", "convert"],
   ["l05", "runcheck", "rubric", "troubleshoot"],
   ["l06", "l07", "l08", "reviewer"],
@@ -93,7 +94,7 @@ function harnessDiagram() {
 }
 // 슬라이드형 도식. 데이터는 페이지 파일에 두고, 모양은 여기서만 정한다.
 // 라인아트 세밀화: 가는 펜 한 자루, 따뜻한 종이, 강조색 하나. 잉크는 currentColor, 종이는 .pp.
-const INK_ACCENT = "#b5532c";
+const INK_ACCENT = "#2c6fa3";
 const inkIcons = {
   design: `<path class="pp" d="M22 18 L86 12 L94 96 L30 102 Z"/><path d="M78 13 L86 12 L87.5 22 Q82 18 78 13"/>
     <path class="fine" d="M34 34 Q56 31 78 30 M35 46 Q58 43 80 42 M36 58 Q52 56 70 55 M37 70 Q57 68 76 66 M38 82 Q50 81 60 80"/>
@@ -272,12 +273,10 @@ const axHole = (() => {
   const [x, y] = axPolar(834, -47).map((v) => +v.toFixed(1));
   return `<g transform="translate(${x} ${y}) rotate(43)"><ellipse class="axm-hole-in" rx="50" ry="78"/><ellipse class="axm-hole" cx="4" cy="5" rx="43" ry="70"/></g>`;
 })();
-// 질문 칸 하나. 바깥 끝을 짜 놓은 물감처럼 둥글고 고르지 않게 맺는다.
-function axDaub(r1, a1, a2, i) {
-  const w = a2 - a1, wave = (k) => 4 * Math.sin(i * 1.9 + k * 2.3);
-  const pts = [[0, 676], [0.03, 712], [0.12, 738], [0.3, 743], [0.5, 736], [0.7, 744], [0.88, 738], [0.97, 712], [1, 676]].map(([t, rr], k) => axPolar(rr + (k > 1 && k < 7 ? wave(k) : 0), a1 + w * t));
+// 질문 칸 하나. 바깥 끝은 반듯한 호로 맺는다(2026-12-26).
+function axDaub(r1, a1, a2) {
   const p = (rr, a) => axPolar(rr, a).map((n) => n.toFixed(1)).join(" ");
-  return `M${p(r1, a1)} L${p(676, a1)} ${axSmooth(pts)} L${p(r1, a2)} A${r1} ${r1} 0 0 0 ${p(r1, a1)} Z`;
+  return `M${p(r1, a1)} L${p(740, a1)} A740 740 0 0 1 ${p(740, a2)} L${p(r1, a2)} A${r1} ${r1} 0 0 0 ${p(r1, a1)} Z`;
 }
 const axGlint = (a1) => { const p = (a) => axPolar(716, a).map((n) => n.toFixed(1)).join(" "); return `<path class="axm-glint" d="M${p(a1 + 2.6)} A716 716 0 0 1 ${p(a1 + 6.6)}"/>`; };
 // 반원의 질문은 칸이 좁아 원본과 같은 곳에서 줄을 바꾼다. 이어 붙이면 AX_FRAMEWORK의 질문과 같아야 한다.
@@ -329,10 +328,8 @@ function axBlob(x, y, rx, ry, seed) {
 // 물감의 두께(아래쪽 그늘)와 윤기(위쪽 빛)
 const axPaint = (x, y, rx, ry, seed, cls) => `<path class="axp-shade" d="${axBlob(x + 4, y + 8, rx, ry, seed)}"/><path class="${cls}" d="${axBlob(x, y, rx, ry, seed)}"/><path class="axp-shine" d="M${x - rx * 0.86} ${y - ry * 0.4} Q${x - rx * 0.82} ${y - ry * 0.8} ${x - rx * 0.5} ${y - ry * 0.84}"/>`;
 // 아래쪽 의제의 질문 칸. 윗변은 핵심 과제 띠에 붙고, 아랫변은 반원의 물감처럼 고르지 않게 맺는다.
-function axDrip(x, w, y1, y2, i) {
-  const s = 5 * Math.sin(i * 1.9), h = y2 - 6;
-  const pts = [[0, h - 62], [0.03, h - 27], [0.15, h - 5 + s], [0.5, h - s * 0.6], [0.84, h - 3 - s], [0.97, h - 29], [1, h - 62]].map(([t, y]) => [x + w * t, y]);
-  return `M${x} ${y1} L${x} ${h - 62} ${axSmooth(pts)} L${x + w} ${y1} Z`;
+function axDrip(x, w, y1, y2) {
+  return `M${x} ${y1} H${x + w} V${y2} H${x} Z`;
 }
 // 위쪽 반원: 사업 재설계와 업무 재설계, 가운데 전략 의도. fs는 질문 글자 크기, plain은 번호와 의제 이름만 싣는 휴대전화용이다.
 function axHalf(fs, plain) {
@@ -392,7 +389,7 @@ function axWheel() {
   <div class="axm-list"><div class="axm-intent"><p><b>전략 의도</b>우리 조직은 AI로 누구의 어떤 문제를 풀고, 무엇을 얼마나 개선할까?</p>${key}</div>${list}</div>
   <figcaption>${key}<span>© axroasting.com</span></figcaption></figure></div>`;
 }
-// 설명 섹션 옆에 붙는 축소 도표. 테라코타 채움은 그 절이 설명하는 부분이다.
+// 설명 섹션 옆에 붙는 축소 도표. 짙은 남색 채움은 그 절이 설명하는 부분이다.
 const axMiniText = {
   core: "전략 의도",
   roles: "4대 의제, 8가지 과제",
@@ -402,7 +399,7 @@ const axMiniText = {
 function axMini(focus) {
   const F = window.AX_FRAMEWORK;
   if (!F) return "";
-  // 의제 색은 큰 도표와 같다. r0 블루, r1 테라코타, r2 초록, r3 자주다.
+  // 의제 색은 큰 도표와 같다. r0 블루, r1 짙은 남색, r2 강철색, r3 청록 기운의 남색이다.
   const tone = (i) => " r" + (i >> 2);
   const lit = (i) => focus === "roles" || (focus === "course" && F.courseScope[i]) || (focus === "rest" && !F.courseScope[i]);
   let g = `<path class="axm-rim" d="${axRimPath} V1130 C1598 1230 1570 1258 1470 1262 H1060 C1010 1262 1000 1240 950 1240 C900 1240 890 1262 840 1262 H130 C30 1258 2 1230 2 1130 Z"/>${axHole}`;
@@ -498,7 +495,7 @@ function axCanvas() {
     const w = (R - X) / 3, x = X + w * i;
     return `${i ? `<path class="axc-rule" d="M${x} ${G} V${B}"/>` : ""}<g class="axl-${cls}"><rect class="axc-kp" x="${x + 16}" y="${G + 14}" width="126" height="31" rx="3"/><rect x="${x + 24}" y="${G + 19}" width="29" height="21" rx="10.5" fill="#fff"/>${axText(x + 38.5, G + 35.5, [axKey[cls]], "axc-gk", 0)}<text class="axc-gn" x="${x + 61}" y="${G + 36.5}">${name}</text><text class="axc-gt" x="${x + 16}" y="${G + 72}">${pageText(cond)} ${pageText(act)}.</text></g>`;
   }).join("");
-  const weave = `<defs><pattern id="axc-weave" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 1.5 H6 M0 4.5 H6 M1.5 0 V6 M4.5 0 V6" stroke="#dccba5" stroke-width="0.7" opacity="0.32"/></pattern></defs>`;
+  const weave = `<defs><pattern id="axc-weave" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 1.5 H6 M0 4.5 H6 M1.5 0 V6 M4.5 0 V6" stroke="#a6c4db" stroke-width="0.7" opacity="0.32"/></pattern></defs>`;
   const tacks = [60, 240, 420, 700, 880, 1060].map((x) => `<circle cx="${x}" cy="${T - 5}" r="2.6"/>`).join("");
   const label = "에이전트 업무 캔버스. 질문 05는 1단계 선정, 06은 2단계 증류, 07은 3단계 채용과 4단계 실행, 08은 5단계 검증과 6단계 개선이 답한다. 개선에서 교정 루프는 실행으로, 개정 루프는 채용으로, 성찰 루프는 증류로 돌아간다.";
   const art = `${weave}
@@ -590,21 +587,12 @@ function fileDiagram(d) {
     .join("")}</div></figure>`;
 }
 // 팔레트의 엄지 구멍. 매트릭스와 채점표가 함께 쓴다.
-const fmHole = `<svg class="fm-hole" viewBox="0 0 120 170" aria-hidden="true"><g transform="rotate(38 60 85)"><ellipse class="axm-hole-in" cx="60" cy="85" rx="44" ry="68"/><ellipse class="axm-hole" cx="64" cy="89" rx="38" ry="61"/></g></svg>`;
-const fmHoleRound = `<svg class="fm-hole" viewBox="0 0 100 100" aria-hidden="true"><circle class="axm-hole-in" cx="50" cy="50" r="48"/><circle class="axm-hole" cx="53" cy="53" r="42"/></svg>`;
+const fmHole = "";
+const fmHoleRound = "";
 // 한 페이지에 나무판이 여럿일 때 판마다 윤곽을 달리한다(강의 커리큘럼). 넓은 화면에서만 그리고, 휴대폰과 슬라이드는 design.css의 테두리를 쓴다.
 // lobe 아래로 처진 판, kidney 오른쪽을 베어 문 판, slab 네모판, wave 어깨가 깎인 판, paddle 손잡이 달린 판. [viewBox, 윤곽, 구멍]
-const boardShapes = {
-  lobe: ["0 0 1126 490", "M70 6C330 -2 760 14 1040 5C1100 4 1122 40 1121 110C1116 220 1125 320 1119 390C1108 470 1010 486 880 485C740 484 700 430 570 424C420 418 240 432 110 425C40 421 6 418 6 350C11 250 1 150 8 80C14 30 30 8 70 6Z", fmHole],
-  kidney: ["0 0 1126 495", "M80 6C360 -2 700 12 960 5C1060 4 1122 60 1121 160C1120 250 1096 262 1060 280C1008 308 1006 352 1044 380C1086 412 1070 488 960 489C700 494 360 483 90 490C34 490 6 478 6 400C11 280 1 170 7 90C10 34 34 8 80 6Z", fmHole],
-  slab: ["0 0 1126 305", "M30 6L1094 4Q1121 5 1121 30L1119 272Q1119 299 1094 299L164 298C136 298 138 246 100 246C62 246 66 298 38 298C14 298 6 290 6 268L5 32Q5 6 30 6Z", fmHoleRound],
-  wave: ["0 0 1126 495", "M50 24C180 -4 330 2 480 12C640 22 780 2 900 5C974 7 1004 28 1005 96C1006 164 1032 178 1068 200C1112 226 1122 284 1121 350C1119 450 1060 490 960 489C800 487 700 494 540 490C360 485 220 494 80 489C24 487 5 470 6 410C10 300 1 190 7 100C9 52 20 32 50 24Z", fmHole],
-  paddle: ["0 0 1126 428", "M160 6C460 2 780 8 1060 5C1106 5 1121 24 1120 66C1123 160 1118 270 1121 356C1121 404 1104 422 1060 422C760 425 460 419 166 422C126 422 112 404 113 362L113 312C113 276 78 286 44 282C-6 276 -6 152 44 146C78 142 113 152 113 116L112 64C112 24 126 6 160 6Z", fmHole],
-};
-const boardShape = (name) => {
-  const [box, d, hole] = boardShapes[name];
-  return `<svg class="pb-shape" viewBox="${box}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>${hole}`;
-};
+// 2026-12-26부터 표와 도식의 바탕은 반듯한 판이다. 나무판 모양은 그리지 않는다.
+const boardShape = () => "";
 // 업무 선정 프레임워크. 여섯 항목의 점수별 기준표와 본격 위임 조건이다.
 function frameFigure(f) {
   const cols = [0, 1, 2, 3, 4];
@@ -806,7 +794,7 @@ const boardDaubs = {
   slab: "M84 12C190 2 300 14 420 6C540 4 596 46 594 102C594 160 540 196 430 191C310 200 190 188 96 196C32 194 4 150 6 98C8 44 34 18 84 12Z",
   wave: "M26 24C150 8 330 20 566 10L544 32L595 46L564 68L598 90L568 112L592 134L556 154L582 182C400 196 190 180 34 192C10 186 22 160 8 140C18 110 2 84 14 62C8 46 12 30 26 24Z",
 };
-const fmDaub = (i, board) => `<svg class="fm-daub" viewBox="0 0 600 202" preserveAspectRatio="none" aria-hidden="true"><path d="${boardDaubs[board] || fmDaubs[i % fmDaubs.length]}"${boardDaubs[board] && i % 2 ? ' transform="matrix(1 0 0 -1 0 202)"' : ""}/></svg>`;
+const fmDaub = () => `<svg class="fm-daub" viewBox="0 0 600 202" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H600V202H0Z"/></svg>`;
 // 판정 매트릭스. 세로는 사업 기여도, 가로는 위임 가능성이고 축 이름 아래에 세 기준과 배점을 적는다. cells는 왼쪽 위부터 읽는 순서다.
 function matrixFigure(m) {
   const at = [[m.hi, m.lo], [m.hi, m.hi], [m.lo, m.lo], [m.lo, m.hi]];
@@ -903,16 +891,17 @@ function docPage(id) {
   const p = window.AX_PAGES[id];
   const stage = p.stage;
   const ids = pageIds();
-  const at = ids.indexOf(id);
-  const prev = ids[at - 1],
-    next = ids[at + 1];
+  const walk = pageOrder.flat().filter((x) => x === "prep" || window.AX_PAGES[x]);
+  const stop = (x) => x && (x === "prep" ? ["#prep", "실습 준비"] : ["#p/" + x, window.AX_PAGES[x].title]);
+  const prev = stop(walk[walk.indexOf(id) - 1]),
+    next = stop(walk[walk.indexOf(id) + 1]);
   const parent = p.parent && window.AX_PAGES[p.parent];
   // 업무 후보 찾기와 업무 선정 기준은 증류 데이터에 들어 있지만 화면에서는 1단계 선정이다
   const pick = id === "find" || id === "criteria", stageName = pick ? "선정" : pageStageName(stage);
   const back = parent ? `#p/${p.parent}` : pick ? "#materials-pick" : stage < 5 ? `#materials-${stage < 0 ? "prep" : stage}` : "#materials-5";
   const backLabel = parent
-    ? `← ${parent.title}로 돌아가기`
-    : stage < 5 ? `← ${stageName} 단계로 돌아가기` : "← 처음 화면으로 돌아가기";
+    ? `← ${parent.title}${[0, 8].includes((parent.title.charCodeAt(parent.title.length - 1) - 44032) % 28) ? "로" : "으로"} 돌아가기`
+    : stage < 5 ? `← ${stageName}${stage < 0 ? "으로" : " 단계로"} 돌아가기` : "← 처음 화면으로 돌아가기";
   const sections = p.sections || [];
   const toc = [
     p.summary ? ["doc-summary", "핵심 요약"] : null,
@@ -924,10 +913,10 @@ function docPage(id) {
   const chips = [
     p.schedule ? "워크숍 " + p.schedule : "",
     p.minutes ? p.minutes + "분" : "",
-    ...(p.design || []).map((x) => "직무기술서 · " + x),
+    p.design?.length ? `직무기술서의 ${p.design.join(", ")} 칸과 이어집니다` : "",
   ].filter(Boolean);
   const board = boardOf(id);
-  const head = `<small>${stageName}　 /　 ${pageText(p.tag)}</small>
+  const head = `<small>${stage < 0 ? "시작 전　·　" : ""}${pageText(p.tag)}</small>
   <h1 tabindex="-1">${pageText(p.title)}${p.en ? ` <span class="title-en" lang="en">${pageText(p.en)}</span>` : ""}</h1>${p.subtitle ? `<p class="doc-subtitle">${pageText(p.subtitle)}</p>` : ""}
   ${p.lead ? `<p>${pageText(p.lead)}</p>` : ""}
   ${chips.length ? `<ul class="doc-chips">${chips.map((c) => `<li>${pageText(c)}</li>`).join("")}</ul>` : ""}${p.filmLink ? filmLink(p.filmLink) : ""}`;
@@ -935,10 +924,11 @@ function docPage(id) {
   // 업무 선정 기준은 직무기술서로 건너뛰지 않고 채점부터 시작하게 한다.
   const midCta = board === "criteria" ? `<div class="mid-cta"><span>맡기고 싶은 업무 하나를 정해 채점합니다.</span><button type="button" class="cta" data-jump="doc-sec-2">채점 시작하기 ↓</button></div>` : board === "sample" && p.cta ? `<div class="mid-cta"><span>빈 판에 내 업무를 적습니다.</span><a class="cta" href="${pageText(p.cta.href)}">${pageText(p.cta.label)} →</a></div>` : "";
   const backLink = `<a class="back-design" href="${back}">${backLabel}</a>`;
-  // 영상이 있는 강의(지금은 01강)는 영상을 머리 장면에 올리고 제목을 그 옆에 둔다. 좁은 화면에서는 머리 장면 아래에 놓인다. 00강은 제목 아래에 영상 단추(filmLink)만 둔다.
+  // 영상이 있는 강의(지금은 01강)는 영상을 머리에 올리고 제목을 그 옆에 둔다. 좁은 화면에서는 머리 아래에 놓인다. 00강은 제목 아래에 영상 단추(filmLink)만 둔다.
   const film = p.film ? filmFigure(p.film) : "";
+  const at = pick ? 0 : stage >= 0 && stage < 5 ? stage + 1 : -1;
   const onMap = ["axmap", "loop"].includes(board) && film;
-  return `${onMap ? `<div class="film-on-map${board === "loop" ? " film-left" : ""}">${boardHero(board, backLink + head)}${film}</div>` : boardHero(board, backLink + head)}
+  return `${onMap ? `<div class="film-on-map${board === "loop" ? " film-left" : ""}">${boardHero(board, backLink + head, at)}${film}</div>` : boardHero(board, backLink + head, at, routeFiles[id])}
   ${onMap ? "" : film}
   <div class="doc-layout">
     <nav class="doc-toc" aria-label="이 페이지의 목차"><small>목차</small>${toc
@@ -988,8 +978,8 @@ function docPage(id) {
           : ""
       }
       <div class="doc-pager">
-        ${prev ? `<a href="#p/${prev}"><small>← 이전</small>${pageText(window.AX_PAGES[prev].title)}</a>` : "<span></span>"}
-        ${next ? `<a href="#p/${next}" class="next"><small>다음 →</small>${pageText(window.AX_PAGES[next].title)}</a>` : "<span></span>"}
+        ${prev ? `<a href="${prev[0]}"><small>← 이전</small>${pageText(prev[1])}</a>` : "<span></span>"}
+        ${next ? `<a href="${next[0]}" class="next"><small>다음 →</small>${pageText(next[1])}</a>` : "<span></span>"}
       </div>
       <div class="bottom"><a href="${back}">${parent ? "← " + parent.title : stage < 5 ? "← " + stageName + " 단계" : "← 처음 화면"}</a>${
         p.cta && !p.cta.inCheck ? `<a class="cta" href="${pageText(p.cta.href)}">${pageText(p.cta.label)} →</a>` : ""
@@ -1144,7 +1134,7 @@ let deck = null;
 // ===== 팔레트 전용 슬라이드 =====
 // 「에이전트 경영 팔레트」(p.deck === "palette")는 섹션을 복제하지 않고 1280×720 판에 맞춘 장을 따로 만든다.
 // 문구는 웹과 같은 데이터(AX_PAGES.l00, AX_FRAMEWORK, axWhen)에서 가져온다. 모양은 design.css의 pd- 규칙에 둔다.
-const pdBlob = (tone, text) => `<svg class="pd-blob ${tone}" viewBox="0 0 100 100" aria-hidden="true"><path class="pd-shade" d="${axBlob(52, 55, 43, 41, text.length + 3)}"/><path class="pd-fill" d="${axBlob(50, 49, 43, 41, text.length + 3)}"/><path class="pd-shine" d="M15 34 Q18 16 35 14"/><text x="50" y="62" text-anchor="middle">${text}</text></svg>`;
+const pdBlob = (tone, text) => `<svg class="pd-blob ${tone}" viewBox="0 0 100 100" aria-hidden="true"><circle class="pd-fill" cx="50" cy="50" r="44"/><text x="50" y="62" text-anchor="middle">${text}</text></svg>`;
 const pdWood = "M40 70 C44 22 96 10 190 12 C480 4 820 14 1080 8 C1150 8 1176 40 1178 110 C1184 240 1174 330 1180 430 C1180 492 1144 514 1070 514 C930 518 800 512 700 512 C670 512 660 496 630 496 C600 496 590 512 560 512 C400 520 260 512 130 516 C50 516 14 484 12 420 C6 330 4 260 14 200 C18 150 36 120 40 70 Z";
 function deckPalette(p) {
   const F = window.AX_FRAMEWORK, [why, wheel, intent, agenda, course, rest] = p.sections;

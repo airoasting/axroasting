@@ -753,7 +753,7 @@ function references(sources) {
     .join("");
   return `<div class="references">Claude 공식 문서<div>${links}</div></div>`;
 }
-// 답변 카드는 강의 커리큘럼과 같은 나무 팔레트에 올린다. 색에 뜻이 있는 질문만 tones로 물감을 정한다(판단: 올리브는 확대, 주황은 유지, 벽돌색은 중단).
+// 답변 카드는 강의 커리큘럼과 같은 나무 팔레트에 올린다. 색에 뜻이 있는 질문만 tones로 물감을 정한다(판단: 강철색은 확대, 금색은 유지, 짙은 남색은 중단).
 const prepPalette = (cards, tones = ["t1", "t2", "t3", "t4"]) =>
   `<div class="guide-columns prep-wood wood${cards.length === 4 ? " four" : ""}">${cards.map(([h, t], i) => `<div><h3 class="${tones[i]}">${fmDaub(i)}<span>${h}</span></h3><p>${t}</p></div>`).join("")}</div>`;
 const guideNote = ([h, t]) => `<div class="guide-note"><h3>${h}</h3><p>${t}</p></div>`;
@@ -800,9 +800,9 @@ const questions = roles.flatMap(([role, en, pairs]) =>
 const serial = (n) => String(n + 1).padStart(2, "0");
 window.AX_FRAMEWORK = { roles, questions, courseScope };
 function prepPage() {
-  return `${boardHero("ready", `<a class="back-design" href="#materials-prep">← 오리엔테이션 단계로 돌아가기</a>
-  <small>오리엔테이션　 /　 실습 점검</small><h1 tabindex="-1">실습 준비</h1>
-  <p class="doc-subtitle">시작하기 전에 CEO가 궁금해하는 점</p>`)}
+  return `${boardHero("ready", `<a class="back-design" href="#materials-prep">← 오리엔테이션으로 돌아가기</a>
+  <small>시작 전　·　실습 점검</small><h1 tabindex="-1">실습 준비</h1>
+  <p class="doc-subtitle">시작하기 전에 CEO가 궁금해하는 점</p>`, -1, "practice-prep")}
   <div class="doc-layout prep-layout">
     <nav class="doc-toc" aria-label="이 페이지의 목차"><small>목차</small>${preparation
       .map((q, i) => `<button type="button" data-jump="doc-sec-${i}"><i>${serial(i)}</i><span>${q.toc || q.type}</span></button>`)
@@ -819,7 +819,7 @@ function prepPage() {
           ["언제 시작하고 멈출까 <small>루프</small>", "매일 오전 9시에 시작하게 합니다. 원문이 열리지 않으면 작업을 멈추고 결과에 이유를 적게 합니다. 사람이 고친 내용은 다음 지침에 반영합니다."],
         ])}
       </section>
-      <div class="bottom"><a href="#materials-prep">← 오리엔테이션 단계</a><a class="cta" href="#p/find">사전 과제: 업무 후보 찾기 →</a></div>
+      <div class="bottom"><a href="#materials-prep">← 오리엔테이션 단계</a><a class="cta" href="#p/l00">다음, 에이전트 경영 팔레트 →</a></div>
     </div>
   </div>`;
 }
@@ -847,16 +847,6 @@ const cardMinutes = {
   "근거 자료": 10,
 };
 // 90일 뒤 다시 평가하기는 과정이 끝난 뒤의 일이라 과정 밖 약 3시간에 넣지 않는다.
-// 채용부터 개선까지 네 작업 화면의 머리 장면이다(2026-12-25부터 첫 화면에는 쓰지 않는다). 그림은 assets/forest에 둔다.
-// 둘째 값이 그림 설명이다. 장면을 다시 그리는 방법은 site_art/README.md에 있다.
-const scenes = {
-  dusk: ["left", "해 질 녘 책상에서 사람이 ‘내가 맡길 업무’라고 적힌 직무기술서를 쓰고, 말랑이와 캠핑카가 숲길에 서 있다."],
-  design: ["right", "빈칸 없이 채운 에이전트 직무기술서 판과 그 앞에 선 말랑이."],
-  hire: ["left", "캠핑카의 열린 문 앞에서 올라타려는 말랑이."],
-  trial: ["right", "나무뿌리 아래 작업장에서 책상에 앉아 일하는 말랑이들과 업무 게시판."],
-  review: ["left", "‘지난달’, ‘출처 없음’ 꼬리표가 붙은 신문 앞에서 손을 든 말랑이."],
-  plan: ["right", "말랑이와 리더를 태우고 숲길을 떠나는 캠핑카의 뒷모습."],
-};
 // 영상 두 편. 1편은 에이전트 경영 팔레트의 제목 아래와 첫 화면의 오리엔테이션 단계에, 2편은 01강 맨 위와 직무기술서 쓰기, 첫 화면의 증류 단계에 둔다.
 // 1편은 2026-12-26에 팔레트(4대 의제, 16가지 질문)를 설명하는 새 판으로 바꿨다.
 const films = {
@@ -910,55 +900,78 @@ modal.addEventListener("close", () => {
 modal.addEventListener("close", () => modal.classList.remove("board-modal"));
 // 번호는 카드에만 붙인다. 오리엔테이션의 첫 카드부터 개선의 마지막 카드까지 이어서 센다. 단계와 도구 단추에는 번호가 없다.
 // 카드에는 순서와 시간만 적는다. 강 번호(02강 등)는 본문에서만 쓴다. 업무 후보 찾기와 업무 선정 기준은 강 번호 대신 「사전 과제」로 부른다.
-const cardNo = (n) => `<b class="pill">${String(n).padStart(2, "0")}</b>`;
-// 번호가 없는 강의 커리큘럼 카드에는 같은 필 안에 달력 아이콘을 둔다.
-const cardCal = '<b class="pill pill-icon"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="13.5" rx="2.5"/><path d="M2.5 8.5h15M6.5 2v3.6M13.5 2v3.6M6.2 12h2M11.8 12h2M6.2 14.8h2"/></svg></b>';
-function ledgerItem(open, close, title, summary, minutes, no = 0) {
-  return `${open}${no === "cal" ? cardCal : no ? cardNo(no) : '<b class="no"></b>'}<span class="what"><strong>${title}</strong><span>${summary}</span></span>${minutes ? `<em>${minutes}분</em>` : ""}${close}`;
+// 카드 그림. 표지의 시계탑과 같은 청사진 선화이며, 글마다 핵심이 되는 물건 하나를 그린다. a는 옅은 면, d는 짙은 면, g는 금색 면이다. 모양은 home.css의 .art 규칙이다.
+const cardArt = {
+  "강의 커리큘럼": '<rect class="w" x="12" y="14" width="56" height="48" rx="4"/><path class="d" d="M12 26V18a4 4 0 0 1 4-4h48a4 4 0 0 1 4 4v8Z"/><path d="M26 8v11M54 8v11M12 38h56M12 50h56M26 26v36M40 26v36M54 26v36"/><path class="g" d="M40 38h14v12H40Z"/>',
+  "에이전트 경영 팔레트": '<path class="a" d="M40 10C20 10 7 22 7 37s13 26 27 26c7 0 8-4 6-9-2-6 2-9 8-9h12c8 0 13-5 13-12C73 19 58 10 40 10Z"/><circle class="w" cx="22" cy="35" r="5.500"/><circle class="d" cx="32" cy="22" r="5.500"/><circle class="g" cx="48" cy="21" r="5.500"/><circle class="w" cx="61" cy="31" r="5.500"/>',
+  "에이전트 업무 캔버스": '<path d="M24 58l-6 10M56 58l6 10M40 58v8M40 6v5"/><rect class="w" x="8" y="11" width="64" height="47" rx="3"/><path d="M40 20l14 8v13l-14 8-14-8V28Z"/><circle class="g" cx="40" cy="20" r="4"/><circle class="a" cx="54" cy="28" r="4"/><circle class="a" cx="54" cy="41" r="4"/><circle class="a" cx="40" cy="49" r="4"/><circle class="a" cx="26" cy="41" r="4"/><circle class="a" cx="26" cy="28" r="4"/>',
+  "실습 준비": '<path d="M29 22v-6a5 5 0 0 1 5-5h12a5 5 0 0 1 5 5v6"/><path class="a" d="M12 26a4 4 0 0 1 4-4h48a4 4 0 0 1 4 4v12H12Z"/><path class="w" d="M12 38h56v20a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4Z"/><path class="g" d="M34 33h12v11H34Z"/><path d="M20 38v24M60 38v24M40 37v3"/>',
+  "업무 후보 찾기": '<rect class="a" x="9" y="19" width="36" height="44" rx="3"/><rect class="w" x="16" y="10" width="38" height="46" rx="3"/><path d="M23 20h20M23 28h12M23 36h8"/><path class="g" d="M59 53l12 11-4 4-12-12Z"/><circle class="w" cx="49" cy="43" r="14"/><path d="M42.500 43l5 5 8.500-10"/>',
+  "에이전트 업무 선정 기준": '<path d="M40 12v48M14 21h52M40 8a4 4 0 1 0 .1 0M14 21L5 43M14 21l9 22M66 21l-9 22M66 21l9 22"/><path class="a" d="M4 43h20a10 10 0 0 1-20 0Z"/><path class="g" d="M56 43h20a10 10 0 0 1-20 0Z"/><path class="d" d="M27 60h26l4 6H23Z"/>',
+  "노하우 증류하기": '<path class="w" d="M22 10h14v17l14 24a8 8 0 0 1-7 12H15A8 8 0 0 1 8 51l14-24Z"/><path class="a" d="M15 40h28l7 11a8 8 0 0 1-7 12H15A8 8 0 0 1 8 51Z"/><path d="M19 10h20M36 16h22a8 8 0 0 1 8 8v10M22 50h6M33 54h5"/><path class="g" d="M66 42c5 6 7 9 7 13a7 7 0 0 1-14 0c0-4 2-7 7-13Z"/>',
+  "에이전트 직무기술서 쓰기": '<path class="w" d="M16 7h36l12 12v46H16Z"/><path class="a" d="M52 7v12h12Z"/><rect class="a" x="23" y="15" width="17" height="19" rx="2"/><circle class="w" cx="31.500" cy="22" r="3.500"/><path d="M25.500 33c.5-5 11.500-5 12 0M46 28h11M23 42h34M23 49h34M23 56h16"/><circle class="g" cx="53" cy="57" r="6"/>',
+  "에이전틱 루프의 요건": '<circle cx="40" cy="36" r="23" stroke-dasharray="17 7"/><circle class="a" cx="40" cy="11" r="6"/><circle class="a" cx="62" cy="24" r="6"/><circle class="a" cx="62" cy="49" r="6"/><circle class="a" cx="40" cy="61" r="6"/><circle class="a" cx="18" cy="49" r="6"/><circle class="a" cx="18" cy="24" r="6"/><circle class="g" cx="40" cy="36" r="9"/><path d="M37 32l6 4-6 4Z"/>',
+  "에이전트 직무기술서 고도화·스킬 생성": '<path class="a" d="M8 64V26l42 38Z"/><path class="w" d="M18 55v-10l11 10Z"/><path d="M8 34h4M8 42h4M8 50h4M8 58h4"/><circle class="g" cx="54" cy="11" r="5"/><path class="w" d="M51 15L38 57l2 7 4-6 11-41ZM57 15l13 42-2 7-4-6-11-41Z"/><path d="M45 39c6 4 12 4 18 0"/>',
+  "첫 실행 및 산출물 평가·스킬 보완": '<path class="w" d="M8 52a32 32 0 0 1 64 0v8H8Z"/><path class="a" d="M18 52a22 22 0 0 1 44 0Z"/><path d="M40 20v6M17.500 29.500l4 4M62.500 29.500l-4 4M8 52h6M66 52h6"/><path class="g" d="M37 50l18-20-12 24Z"/><circle class="d" cx="40" cy="52" r="4.500"/>',
+  "2차 실행 및 산출물 평가·스킬 안정화": '<rect class="a" x="5" y="26" width="70" height="24" rx="4"/><rect class="w" x="26" y="31" width="28" height="13" rx="6.500"/><path d="M35 31v13M45 31v13M12 33h7M12 43h7M61 33h7M61 43h7M10 60h60M18 60v5M34 60v5M50 60v5M66 60v5M40 14v6M34 17l6-6 6 6"/><ellipse class="g" cx="40" cy="37.500" rx="4" ry="3.500"/>',
+  "루프 설정과 랩업": '<path class="a" d="M12 21a10 10 0 0 1 15-9ZM68 21a10 10 0 0 0-15-9Z"/><path d="M22 59l-6 7M58 59l6 7"/><circle class="w" cx="40" cy="39" r="25"/><circle cx="40" cy="39" r="20"/><path d="M40 22v4M40 52v4M23 39h4M53 39h4"/><path class="g" d="M40 39V25a14 14 0 0 1 13 9Z"/><circle class="d" cx="40" cy="39" r="2.500"/>',
+  "작동 여부 확인": '<path d="M12 25l-6-3M12 34H5M68 25l6-3M68 34h7"/><path class="a" d="M24 18L40 7l16 11Z"/><path class="g" d="M27 18h26l-5 25H32Z"/><path d="M40 18v25"/><path class="d" d="M30 43h20v5H30Z"/><path class="w" d="M37 48h6v14h-6Z"/><path class="a" d="M29 62h22v5H29Z"/>',
+  "결과물 평가 기준": '<rect class="g" x="6" y="12" width="20" height="50" rx="3"/><rect class="w" x="30" y="12" width="20" height="50" rx="3"/><rect class="a" x="54" y="12" width="20" height="50" rx="3"/><path d="M11 28l4 4 7-8M36 23l8 8M44 23l-8 8M60.500 25a3.500 3.500 0 1 1 5 3.200c-1.200.6-1.500 1.300-1.500 2.800M64 34v.3M11 44h10M11 51h7M35 44h10M35 51h7M59 44h10M59 51h7"/>',
+  "루프가 멈췄을 때": '<path d="M5 37h12M63 37h12M40 13v8M30 17l4 6M50 17l-4 6"/><path class="a" d="M17 27h10a10 10 0 0 1 0 20H17Z"/><path class="w" d="M63 25H52a4 4 0 0 0-4 4v16a4 4 0 0 0 4 4h11Z"/><path d="M36 32h6M36 42h6"/><path class="g" d="M34 55h12l-6 10Z"/>',
+  "심화 과제 리뷰": '<path class="a" d="M6 17v44c12-4 24-3 34 3 10-6 22-7 34-3V17Z"/><path class="w" d="M10 12c11-3 21-2 30 4v44c-9-6-19-7-30-4ZM70 12c-11-3-21-2-30 4v44c9-6 19-7 30-4Z"/><path d="M17 23c6-1 11 0 16 2M17 32c6-1 11 0 16 2M17 41c6-1 11 0 16 2M47 34c5-2 10-3 16-2M47 43c5-2 10-3 16-2"/><path class="g" d="M53 11h9v15l-4.500-4-4.500 4Z"/>',
+  "검수 에이전트 구성": '<path d="M22 6v8M57 14v8"/><rect class="a" x="8" y="14" width="29" height="42" rx="4"/><rect class="w" x="43" y="22" width="29" height="42" rx="4"/><circle class="w" cx="22.500" cy="28" r="5.500"/><path d="M13.500 43c1-10 17-10 18 0M15 49h15M51 57h13"/><circle class="g" cx="57.500" cy="41" r="9"/><path d="M53.500 41l3 3 5.500-6"/>',
+  "검수 에이전트 연결과 시험 실행": '<path class="a" d="M10 64V34a30 26 0 0 1 60 0v30H58V36a18 16 0 0 0-36 0v28Z"/><path d="M6 64h68M22 36H10M58 36h12M40 8v12M27 12l5 9M53 12l-5 9"/><rect class="w" x="31" y="36" width="18" height="24" rx="2"/><path d="M35 43h10M35 48h10"/><circle class="g" cx="49" cy="57" r="6"/><path d="M47 55l4 4M51 55l-4 4"/>',
+  "위임 범위 결정과 90일 계획": '<path class="a" d="M6 64V53h17V42h17V31h17v33Z"/><path class="w" d="M40 64V31h17v33ZM57 64V31h17v33Z"/><path d="M23 53v11M40 42v22M4 64h72M65 31V8"/><path class="g" d="M65 8l-16 5.500L65 19Z"/>',
+  "발표와 랩업": '<path d="M27 54l-8 13M53 54l8 13M40 54v9M40 5v5"/><rect class="w" x="8" y="10" width="64" height="44" rx="3"/><path class="a" d="M19 37h9v10h-9ZM33 30h9v17h-9Z"/><path class="g" d="M47 21h9v26h-9Z"/><path d="M15 47h50M18 27l14-7 9 2"/>',
+  "90일 뒤 다시 평가하기": '<path class="w" d="M20 13h40c0 14-14 16-14 23s14 9 14 23H20c0-14 14-16 14-23S20 27 20 13Z"/><path class="g" d="M25 24h30c-3 6-9 7-9 12H34c0-5-6-6-9-12ZM24 59c1-7 9-7 16-12 7 5 15 5 16 12Z"/><path class="d" d="M15 8h50v5H15ZM15 59h50v5H15Z"/><path d="M40 36v11"/>',
+  "직무기술서를 스킬로 변환": '<path class="w" d="M6 12h20l8 8v36H6Z"/><path class="a" d="M26 12v8h8Z"/><path d="M12 27h15M12 34h15M12 41h9M38 36h9M43 31.500l5 4.500-5 4.500"/><path class="a" d="M53 26l11-6 11 6v20l-11 6-11-6Z"/><path d="M53 26l11 6 11-6M64 32v20"/><path class="g" d="M53 26l11-6 11 6-11 6Z"/>',
+  "수습 일지 쓰기": '<rect class="a" x="14" y="8" width="46" height="57" rx="4"/><path class="w" d="M22 8h34a4 4 0 0 1 4 4v49a4 4 0 0 1-4 4H22Z"/><path d="M10 18h8M10 30h8M10 42h8M10 54h8M29 21l3 3 5-6M42 22h11M29 33l3 3 5-6M42 34h11M29 46h8M42 46h6"/><path class="g" d="M70 28l5 4-20 26-7 3 2-7Z"/>',
+  "검수 에이전트 만들기": '<path d="M40 7v7M40 5a2 2 0 1 0 .1 0"/><rect class="w" x="19" y="14" width="42" height="31" rx="8"/><path class="a" d="M12 65v-5a9 9 0 0 1 9-9h38a9 9 0 0 1 9 9v5Z"/><path d="M34 45v6M46 45v6M13 25v9M67 25v9M34 37h12"/><circle class="d" cx="31" cy="28" r="2.500"/><circle class="g" cx="49" cy="28" r="7"/><path d="M54 33l7 7"/>',
+  "운영 계획서 쓰기": '<path class="a" d="M17 12h46v53H17Z"/><path class="w" d="M22 18h36v42H22Z"/><path class="g" d="M31 8h18v9H31Z"/><path d="M28 27h24M28 34h7M39 34h13M28 42h7M39 42h13M28 50h7M39 50h9M37 34v0"/>',
+  "위임 용어": '<path class="a" d="M16 12a5 5 0 0 1 5-5h41v50H21a5 5 0 0 0-5 5Z"/><path class="w" d="M62 57H21a5 5 0 0 0 0 10h41Z"/><path d="M24 7v50M33 38l7-19 7 19M35.500 32h9M55 62H24"/><path class="g" d="M49 7h7v13l-3.500-3-3.500 3Z"/>',
+  "근거 자료": '<rect class="a" x="10" y="50" width="58" height="13" rx="2"/><rect class="w" x="15" y="37" width="52" height="13" rx="2"/><rect class="g" x="9" y="24" width="52" height="13" rx="2"/><path d="M19 50v13M58 50v13M24 37v13M59 37v13M18 24v13M52 24v13"/><path class="w" d="M23 24l5-13 32 6-3 7Z"/>',
+};
+const artOf = (title) => `<svg class="art" viewBox="0 0 80 72" aria-hidden="true">${cardArt[title.split(":")[0]] || ""}</svg>`;
+const clock = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.300"/><path d="M8 4.500V8l2.300 1.500"/></svg>';
+function ledgerItem(open, close, title, summary, minutes, no) {
+  return `${open}${artOf(title)}<strong>${title}</strong><b class="no">${String(no).padStart(2, "0")}</b><span class="meta">${minutes ? `<em>${clock}${minutes}분</em>` : ""}</span><span class="what">${summary}</span>${close}`;
 }
-function ledger(items, finish = "", i = "", tool = "") {
-  return `<div class="ledger"><div class="ledger-items">${items.join("")}</div>${finish ? `<div class="finish-line" data-finish="${i}"><p><b>완료 조건</b><span>${finish}</span></p>${tool}</div>` : ""}</div>`;
-}
-// 첫 화면의 단계. 그림 없이 왼쪽에 단계 이름과 설명, 오른쪽에 차례대로 할 일을 둔다.
+const ledger = (items) => `<div class="ledger${items.length % 2 || items.length > 4 ? "" : " pairs"}">${items.join("")}</div>`;
+// 첫 화면의 단계. airoasting.com처럼 단계 제목 아래에 카드를 세 칸씩 놓는다. 두 장이나 네 장이면 두 칸씩 놓아 빈칸을 없앤다. 완료 조건은 각 단계 페이지에만 적는다(2026-12-26 사용자 요청).
 function filmLink(n) {
   const f = films[n];
   return `<button type="button" class="film-link" data-action="film${n}"><i aria-hidden="true"></i><span>영상으로 보기, ${f.title} <small>${f.time}</small></span></button>`;
 }
-function stopSection({ key, id, name, output, description, tool = "", film, items, finish, i }) {
-  return `<section class="stop stop-${key}" aria-labelledby="${id}"><div class="stop-title"><h2 tabindex="-1" id="${id}">${name}<span>${output}</span></h2><p>${description}</p>${film ? filmLink(film) : ""}</div>
-    ${ledger(items, finish, i, tool)}</section>`;
+// 단계 머리는 이름표와 제목, 그 아래 설명이다. 이름표의 색은 단계 번호(step)를 따라 짙어진다. 색은 home.css의 roast- 규칙이다.
+function stopSection({ key, id, step = 0, name, output, description, film, items }) {
+  return `<section class="stop stop-${key}" aria-labelledby="${id}"><div class="stop-head"><b class="stop-step roast-${step}">${step ? `${step}단계` : "준비"}</b><h2 tabindex="-1" id="${id}">${name}${step ? `: ${output}` : ""}</h2></div><div class="stop-about"><p>${description}</p>${film ? filmLink(film) : ""}</div>
+    ${ledger(items)}</section>`;
 }
 function prepSection() {
   const link = (href, ...rest) => ledgerItem(`<a class="item" href="${href}">`, "</a>", ...rest);
   return stopSection({
     key: "prep", id: "topic-prep", name: prepStage.name, output: prepStage.output,
-    description: prepStage.description, film: 1, finish: prepStage.condition,
+    description: prepStage.description, film: 1,
     items: [
-      // 과정 안내라서 번호를 붙이지 않는다. 01은 팔레트부터 센다.
-      link("#p/curriculum", "강의 커리큘럼", "사전 과제부터 1일차, 심화 과제, 2일차까지 10강의 시간표와 산출물을 살펴봅니다.", cardMinutes["강의 커리큘럼"], "cal"),
-      link("#p/l00", "에이전트 경영 팔레트: 4대 의제와 16가지 질문", "사업, 업무, 조직, 전환의 네 의제에서 리더가 답할 질문을 살펴봅니다.", cardMinutes["에이전트 경영 팔레트: 4대 의제와 16가지 질문"], 1),
-      link("#p/loops", "에이전트 업무 캔버스: 6단계와 3개의 개선 루프", "업무 하나를 에이전트에게 맡기는 여섯 단계와, 문제에 따라 되돌아가는 길을 살펴봅니다.", cardMinutes["에이전트 업무 캔버스: 6단계와 3개의 개선 루프"], 2),
-      link("#prep", "실습 준비", "누가 직접 할지, 무엇을 쓸지, 언제 멈출지처럼 CEO가 자주 묻는 여섯 질문에 답합니다.", cardMinutes["실습 준비"], 3),
+      // airoasting.com처럼 모든 카드에 01부터 차례로 번호를 붙인다(2026-12-26 사용자 요청).
+      link("#p/curriculum", "강의 커리큘럼", "사전 과제부터 1일차, 심화 과제, 2일차까지 10강의 시간표와 산출물을 살펴봅니다.", cardMinutes["강의 커리큘럼"], 1),
+      link("#prep", "실습 준비", "누가 직접 할지, 무엇을 쓸지, 언제 멈출지처럼 CEO가 자주 묻는 여섯 질문에 답합니다.", cardMinutes["실습 준비"], 2),
+      link("#p/l00", "에이전트 경영 팔레트: 4대 의제와 16가지 질문", "사업, 업무, 조직, 전환의 네 의제에서 리더가 답할 질문을 살펴봅니다.", cardMinutes["에이전트 경영 팔레트: 4대 의제와 16가지 질문"], 3),
+      link("#p/loops", "에이전트 업무 캔버스: 6단계와 3개의 개선 루프", "업무 하나를 에이전트에게 맡기는 여섯 단계와, 문제에 따라 되돌아가는 길을 살펴봅니다.", cardMinutes["에이전트 업무 캔버스: 6단계와 3개의 개선 루프"], 4),
     ],
   });
 }
-// 읽을거리는 번호를 매겨 싣고, 단계마다 직접 쓰는 도구 하나는 완료 조건 옆의 단추로 둔다.
-// 증류는 직무기술서 쓰기가 노하우 증류 다음 순서라 단추 없이 카드로만 싣는다.
+// 읽을거리와 직접 쓰는 도구를 차례대로 번호를 매겨 싣는다.
 function contentSections() {
-  let no = 3;
+  let no = 4;
   return prepSection() + resources
     .map((list, i) => {
       const [key, name, output, , description] = stages[i];
-      const isTool = ([tag, , , action]) =>
-        action === "convert" || (action === "go" + i && !tag.endsWith("강") && tag !== "문제 해결");
-      const t = list.findIndex(isTool);
-      const items = list.flatMap(([tag, title, summary, action], n) =>
-        n === t && i ? [] : [ledgerItem(`<button type="button" class="item" data-action="item-${i}-${n}">`, "</button>", n === t ? "에이전트 " + title : title, summary, tag.endsWith("강") ? 60 : cardMinutes[title], ++no)],
-      );
-      const tool = t < 0 || !i ? "" : `<button type="button" class="tape" data-action="item-${i}-${t}"><strong>${list[t][1]}</strong><span>${cardMinutes[list[t][1]]}분</span></button>`;
+      const items = list.map(([tag, title, summary, action], n) =>
+        ledgerItem(`<button type="button" class="item" data-action="item-${i}-${n}">`, "</button>", action === "go0" && title === "직무기술서 쓰기" ? "에이전트 " + title : title, summary, tag.endsWith("강") ? 60 : cardMinutes[title], ++no));
       // 업무 후보 찾기와 업무 선정 기준은 증류 앞의 선정 단계로 따로 싣는다
-      const pick = i ? "" : stopSection({ key: "pick", id: "topic-pick", name: pickStage.name, output: pickStage.output, description: pickStage.description, items: items.splice(0, 2), finish: pickStage.condition });
-      return pick + stopSection({ key, id: "topic-" + i, name, output, description, tool, film: i ? 0 : 2, items, finish: conditions[i], i });
+      const pick = i ? "" : stopSection({ key: "pick", id: "topic-pick", step: 1, name: pickStage.name, output: pickStage.output, description: pickStage.description, items: items.splice(0, 2) });
+      return pick + stopSection({ key, id: "topic-" + i, step: i + 2, name, output, description, film: i ? 0 : 2, items });
     })
     .join("");
 }
@@ -1033,88 +1046,102 @@ function extrasSection() {
     ["glossary", "낯선 단어가 나오면 이곳에서 뜻과 쓰임을 확인합니다."],
     ["references", "프레임워크와 각 강의의 근거가 된 원문 자료를 모았습니다."],
   ].filter(([id]) => window.AX_PAGES?.[id])
-    .map(([id, summary]) => {
+    .map(([id, summary], n) => {
       const title = window.AX_PAGES[id].title;
-      return ledgerItem(`<a class="item" href="#p/${id}">`, "</a>", escapeText(title), summary, cardMinutes[title]);
+      return ledgerItem(`<a class="item" href="#p/${id}">`, "</a>", escapeText(title), summary, cardMinutes[title], 5 + resources.flat().length + n);
     });
   if (!items.length) return "";
-  return `<section class="stop extras" id="extras" aria-labelledby="extras-title"><div class="stop-title"><h2 tabindex="-1" id="extras-title">용어와 근거</h2><p>과정에서 쓰는 말의 정의와, 각 페이지가 인용한 원문을 한곳에서 확인합니다.</p></div>${ledger(items)}</section>`;
+  return `<section class="stop extras" id="extras" aria-labelledby="extras-title"><div class="stop-head"><b class="stop-step roast-0">참고</b><h2 tabindex="-1" id="extras-title">용어와 근거</h2></div><div class="stop-about"><p>과정에서 쓰는 말의 정의와, 각 페이지가 인용한 원문을 한곳에서 확인합니다.</p></div>${ledger(items)}</section>`;
 }
-// 단계 길: 점선 위로 캠핑카가 스크롤을 따라 달린다. 오리엔테이션은 준비라서 단계 번호가 없다.
-const vanIcon = `<svg viewBox="0 0 76 46" aria-hidden="true"><path d="M17 8V4h11v4m2 0V2h13v6M12 9h38" fill="none" stroke="#4a3a2a" stroke-width="1.6"/><path d="M18 4.6h9V8h-9z" fill="#5f7f74"/><path d="M31 2.8h11V8H31z" fill="#c9703f"/><path d="M5 25V15q0-5 5-5h43q6 0 9 5l6 10z" fill="#f6efdf"/><path d="M4 25h65q4 2 4 7v5H4q-2-6 0-12Z" fill="#d2562a"/><path d="M9 14h12v9H9zm15 0h12v9H24zm15 0h13q3 0 5 3l4 6H39z" fill="#33403a"/><path d="M41.5 23c-1-6 2.500-7.500 6-7.500s7 1.500 6 7.500z" fill="#fbf6e9"/><path class="ax" d="m44 21 1.300-2.500L46.600 21m2-2.500 2.400 2.500m0-2.500L48.600 21" fill="none" stroke="#241a12" stroke-width=".9" stroke-linecap="round"/><path d="M47.500 15.500q-.6-2 .8-2.700" fill="none" stroke="#241a12" stroke-width=".8"/><circle cx="48.600" cy="12.600" r="1.200" fill="#d2562a"/><path d="M4 25h65" stroke="#f6efdf" stroke-width="1.200"/><circle cx="70.500" cy="30" r="2.300" fill="#ffe9a8"/><g fill="#2a211a"><circle cx="18" cy="37" r="7"/><circle cx="57" cy="37" r="7"/></g><g fill="#e8dcc2"><circle cx="18" cy="37" r="3"/><circle cx="57" cy="37" r="3"/></g></svg>`;
+// 단계 메뉴다. 오리엔테이션은 준비라서 단계 번호가 없다.
 function trail() {
   const at = (action, no, step, name, output) =>
-    button(action, `<i class="dot"></i><i class="mark" ${no}></i><strong>${step ? `<small>${step}단계</small> ` : ""}${name}</strong><span>${output}</span>`);
-  return `<nav class="trail" aria-label="과정 단계"><div class="trail-stops"><div class="trail-road" aria-hidden="true"></div>${at("topicprep", "", 0, prepStage.name, prepStage.output)}${at("topicpick", "", 1, pickStage.name, pickStage.output)}${stages.map((s, i) => at("topic" + i, `data-num="${i}"`, i + 2, s[1], s[2])).join("")}<div class="van" aria-hidden="true">${vanIcon}</div></div></nav>`;
+    button(action, `<i class="mark" ${no}></i><strong><small>${step ? `${step}단계` : "준비"}</small> ${name}</strong>`, `roast-${step}`);
+  return `<nav class="trail" aria-label="과정 단계"><div class="trail-stops">${at("topicprep", "", 0, prepStage.name, prepStage.output)}${at("topicpick", "", 1, pickStage.name, pickStage.output)}${stages.map((s, i) => at("topic" + i, `data-num="${i}"`, i + 2, s[1], s[2])).join("")}</div></nav>`;
 }
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
-// 첫 화면은 캠핑카가 도착하는 편으로 시작해 말랑이의 연기를 순서를 섞어 이어 튼다.
-// 모든 편이 같은 자세에서 시작하고 끝나므로 화면 두 장을 번갈아 겹치기만 하면 이어진다. 제작은 site_art/README.md
-const heroActs = ["wave", "van", "butterfly", "dance"];
-const heroTall = () => (matchMedia("(max-aspect-ratio: 4/5)").matches ? "-tall" : "");
-function heroScene() {
-  const tall = heroTall();
-  const still = calm.matches || location.hash.startsWith("#materials");
-  const poster = still ? "hero" : "act-arrive";
-  return `<div class="hero-scene" role="img" aria-label="숲길로 캠핑카가 들어와 멈추고, 사원증을 목에 건 말랑이가 차 앞에서 뛰고 춤추고 나비를 쫓는다. 운전석의 사람이 웃으며 손을 흔든다."><img src="assets/forest/${poster}${tall}.webp" alt=""><video muted playsinline preload="auto"></video><video muted playsinline preload="auto"></video></div>`;
-}
-let heroWatch;
-function playHero() {
-  heroWatch?.disconnect();
-  const box = main.querySelector(".hero-scene");
-  if (!box || calm.matches) return;
-  const tall = heroTall();
-  const src = (name) => `assets/forest/act-${name}${tall}.mp4`;
-  let [now, next] = box.querySelectorAll("video");
-  let bag = [];
-  let last = "";
-  const draw = () => {
-    if (!bag.length) {
-      bag = [...heroActs].sort(() => Math.random() - 0.5);
-      if (bag.at(-1) === last) bag.reverse();
-    }
-    return (last = bag.pop());
+// 첫 화면은 밝은 파란 면이다. 구도는 airoasting.com을 따른다. 왼쪽 넓은 면에 제목과 6단계 계기판, 오른쪽 어두운 면에 지금 할 일과 과정 안내를 둔다(2026-12-26).
+// 계기판의 여섯 칸은 단계로 가는 단추다. 맨 위에서 1단계로 시작해 시계 방향으로 돌고, 옅은 파랑이 한 칸씩 옮겨 간다. 모양은 home.css의 dial- 규칙이다.
+// now는 동작 줄이기를 켰을 때 켜 둘 단계다.
+// 단계 아이콘. 48칸 격자에 같은 굵기의 선으로 그리고, 그 단계의 핵심 하나만 면(solid)으로 채운다.
+const stageIcons = [
+  '<rect x="6" y="6" width="14.500" height="14.500" rx="3"/><rect x="27.500" y="6" width="14.500" height="14.500" rx="3"/><rect x="6" y="27.500" width="14.500" height="14.500" rx="3"/><rect x="27.500" y="27.500" width="14.500" height="14.500" rx="3"/><path d="M31 35l3 3 5-6"/>',
+  '<path d="M24 4c9.500 11 14 18 14 25a14 14 0 0 1-28 0C10 22 14.500 15 24 4Z"/><path d="M17 29.500a7.200 7.200 0 0 0 6.500 6.800"/>',
+  '<rect x="7" y="11" width="34" height="32" rx="4"/><path d="M19 11V5h10v6"/><circle cx="24" cy="23" r="4.600"/><path d="M15.500 36.500c.8-4.600 4.200-6.200 8.500-6.200s7.700 1.600 8.500 6.200"/>',
+  '<path d="M27.500 4L9 27.500h13.500L20 44l19-24.500H25Z"/>',
+  '<circle cx="21" cy="21" r="15"/><path class="handle" d="M33 33l9 9"/><path class="bold" d="M14.500 21.500l4.700 4.700 8.600-9.700"/>',
+  '<path d="M6 23L19 12l8.500 6L42 5"/><path d="M32.500 5H42v9.500"/><path d="M9 43v-8"/><path d="M24 43V31"/><path d="M39 43V25"/>',
+].map((shapes) => `<svg class="stage-icon" viewBox="0 0 48 48" aria-hidden="true">${shapes.replace(/<(rect|path|circle)/g, '<$1 pathLength="1"')}</svg>`);
+// 시계탑 건물의 세밀화. 가운데 탑에 걸린 시계가 6단계 계기판이다(2026-12-26 사용자 결정: 원판이 아니라 건물이 그림의 주인공이다).
+// 건축 입면도처럼 가는 선으로만 그리고, 왼쪽 반을 뒤집어 오른쪽에 쓴다. 시계의 지름이 1000칸이라 화면 크기가 바뀌어도 어긋나지 않는다.
+const clockTower = (() => {
+  const steps = (from, to, by) => Array.from({ length: Math.floor(Math.abs(to - from) / by) + 1 }, (_, k) => from + Math.sign(to - from) * by * k);
+  const polar = (cx, cy, r, deg) => { const a = (deg * Math.PI) / 180; return `${(cx - r * Math.cos(a)).toFixed(1)} ${(cy - r * Math.sin(a)).toFixed(1)}`; };
+  const mirror = (shapes) => `${shapes}<g transform="matrix(-1 0 0 1 1000 0)">${shapes}</g>`;
+  // 아치 창: 테두리, 쐐기돌, 창살, 창턱
+  const opening = (x, top, h) => {
+    const y = top + 24, b = top + h, m = y + (b - y) / 2;
+    return `M${x - 24} ${b} V${y} A24 24 0 0 1 ${x + 24} ${y} V${b} Z M${x - 32} ${b} V${y} A32 32 0 0 1 ${x + 32} ${y} V${b} M${x - 5} ${top - 8} L${x - 7} ${top - 18} H${x + 7} L${x + 5} ${top - 8} M${x} ${top} V${b} M${x - 24} ${y} H${x + 24} M${x - 24} ${m} H${x + 24} M${x - 38} ${b} H${x + 38} V${b + 8} H${x - 38} Z`;
   };
-  let seen = true;
-  // 재생이 막히면(절전 모드 등) 차가 도착한 정지 화면을 둔다
-  const hold = () => {
-    if (now.currentTime > 0 || !seen) return;
-    box.querySelector("img").src = `assets/forest/hero${tall}.webp`;
-  };
-  const swap = async () => {
-    try {
-      await next.play();
-    } catch {
-      return hold();
-    }
-    next.classList.add("on");
-    now.classList.remove("on");
-    [now, next] = [next, now];
-    next.src = src(draw());
-  };
-  for (const video of [now, next]) {
-    video.muted = true;
-    video.addEventListener("ended", swap);
-  }
-  const arrive = !location.hash.startsWith("#materials");
-  now.src = src(arrive ? "arrive" : draw());
-  now.addEventListener("playing", () => now.classList.add("on"), { once: true });
-  // 도착한 뒤 첫 연기는 인사다
-  if (arrive) last = "wave";
-  next.src = src(arrive ? "wave" : draw());
-  heroWatch = new IntersectionObserver(([entry]) => {
-    seen = entry.isIntersecting;
-    if (!seen) now.pause();
-    else if (!now.ended) now.play().catch(hold);
-    else swap();
-  });
-  heroWatch.observe(box);
+  const pane = (x, top, h) => `M${x - 24} ${top + h} V${top + 24} A24 24 0 0 1 ${x + 24} ${top + 24} V${top + h} Z`;
+  // 시계가 걸린 층: 시계를 두른 돌, 벽돌, 네 귀의 꽃 장식, 홈이 파인 기둥
+  const surround = steps(-90, 90, 7.5).map((a) => `M${polar(500, 500, 508, a)} L${polar(500, 500, 532, a)}`).join(" ");
+  const bricks = steps(-14, 1014, 22).map((y, row) => {
+    const end = 500 - Math.sqrt(Math.max(0, 540 ** 2 - (y - 500) ** 2));
+    const dy = Math.min(Math.abs(y - 44), Math.abs(y - 956)), gap = dy < 50 ? Math.sqrt(50 ** 2 - dy ** 2) : 0;
+    return (gap ? [[-46, 20 - gap], [20 + gap, end]] : [[-46, end]]).filter(([a, b]) => b - a > 6).map(([a, b]) => `M${a.toFixed(0)} ${y} H${b.toFixed(0)} ${steps(-22 + (row % 2) * 24, 480, 48).filter((x) => x > a + 4 && x < b - 16).map((x) => `M${x} ${y} v22`).join(" ")}`).join(" ");
+  }).join(" ");
+  const rosette = (cy) => `<circle cx="20" cy="${cy}" r="42"/><circle cx="20" cy="${cy}" r="8"/><path d="${steps(0, 300, 60).map((a) => { const t = (a * Math.PI) / 180, p = (r, d) => `${(20 + r * Math.cos(t + d)).toFixed(1)} ${(cy + r * Math.sin(t + d)).toFixed(1)}`; return `M${p(8, 0)} Q${p(27, -0.5)} ${p(35, 0)} Q${p(27, 0.5)} ${p(8, 0)}`; }).join(" ")}"/>`;
+  const pilaster = `<path class="main" d="M-104 34 V962 M-54 34 V962 M-114 -10 H-44 M-116 986 H-42 M-120 1008 H-38"/><path d="${[-92, -79, -66].map((x) => `M${x} 60 V940`).join(" ")} M-108 34 H-50 M-104 26 C-104 12 -112 4 -114 -10 M-54 26 C-54 12 -46 4 -44 -10 M-104 26 H-54 M-108 962 H-50 M-116 986 V1008 M-42 986 V1008"/>`;
+  const cornice = `<path class="main" d="M500 -36 H-120 M500 -62 H-134 M-120 -36 L-134 -62 M500 1036 H-126 M500 1070 H-134 M-126 1036 L-134 1070"/><path d="M500 -54 H-130 ${steps(-112, 488, 22).map((x) => `M${x} -36 v-11 h11 v11`).join(" ")} M500 1046 H-128 M500 1060 H-132"/>`;
+  const pinnacle = `<path class="main" d="M-112 -62 V-98 H-46 V-62 M-118 -98 H-40 M-100 -102 L-84 -176 H-74 L-58 -102 M-79 -192 V-216"/><circle class="main" cx="-79" cy="-184" r="8"/><path d="M-102 -70 H-56 V-90 H-102 Z M-94 -128 H-64 M-89 -152 H-69"/>`;
+  // 꼭대기: 난간, 종루, 돔, 깃대
+  const crown = `<path class="main" d="M-40 -88 H238 M500 -204 H226 M500 -222 H218 M226 -204 L218 -222 M250 -62 V-204 M500 -76 H250 M264 -222 C266 -318 372 -372 456 -384 H500 M452 -384 V-424 M500 -424 H444 M456 -424 C462 -448 484 -456 500 -470 M500 -466 V-520"/><path d="${steps(-24, 226, 16).map((x) => `M${x} -62 V-88`).join(" ")} M268 -76 V-204 M312 -76 V-204 M330 -76 V-204 M500 -196 H250 ${opening(382, -176, 92).replace(/M\d+ -84 H\d+ V-76 H\d+ Z/, "")} M330 -222 C336 -312 408 -366 470 -384 M414 -222 C418 -308 458 -366 484 -384 M500 -222 V-384 M292 -290 C360 -274 430 -268 500 -268 M348 -340 C400 -328 450 -322 500 -322 M474 -392 V-418 M488 -392 V-418"/>`;
+  const bell = `<path d="M436 -84 V-150 A64 64 0 0 1 564 -150 V-84 M424 -84 V-150 A76 76 0 0 1 576 -150 V-84"/><path class="main" d="M500 -190 V-172 M474 -108 C482 -118 480 -138 484 -152 C488 -166 512 -166 516 -152 C520 -138 518 -118 526 -108 Z"/><circle class="main" cx="500" cy="-100" r="6"/><circle class="main" cx="500" cy="-476" r="7"/>`;
+  // 현관 층: 모서리돌, 가로 줄눈, 창, 아치문과 계단
+  const quoins = steps(1078, 1366, 36).map((y, k) => `M-112 ${y} H${k % 2 ? -50 : -72} V${y + 36} H-112`).join(" ");
+  const entry = `<path class="fine" d="${steps(1096, 1384, 24).map((y) => `M-44 ${y} H18 M122 ${y} H${(500 - (y < 1262 ? Math.sqrt(Math.max(0, 176 ** 2 - (1262 - y) ** 2)) : 176)).toFixed(0)}`).join(" ")}"/><path class="glass" d="${pane(35, 581, 118)}" transform="matrix(2 0 0 2 0 0)"/><path d="${quoins}"/><path transform="matrix(2 0 0 2 0 0)" d="${opening(35, 581, 106)}"/><path class="main" d="M-112 1070 V1400 H-134 V1430 M352 1400 V1262 A148 148 0 0 1 500 1114 M382 1400 V1262 A118 118 0 0 1 500 1144 M500 1262 H382 M340 1262 H394"/><path d="${steps(0, 90, 10).map((a) => `M${polar(500, 1262, 118, a)} L${polar(500, 1262, 148, a)}`).join(" ")} ${[30, 60, 90].map((a) => `M${polar(500, 1262, 40, a)} L${polar(500, 1262, 118, a)}`).join(" ")} M460 1262 A40 40 0 0 1 500 1222 M500 1262 V1400 M396 1276 H440 V1326 H396 Z M450 1276 H490 V1326 H450 Z M396 1338 H440 V1390 H396 Z M450 1338 H490 V1390 H450 Z"/><path class="main" d="M500 1400 H320 V1410 H296 V1420 H272 V1430"/><path d="M500 1410 H320 M500 1420 H296"/>`;
+  // 양쪽 본관: 다섯 칸의 창과 끝의 박공 건물
+  const bays = steps(-172, -540, 92), end = -596, far = -790, ends = [-650, -736];
+  const row = (xs) => xs.map((x) => `${opening(x, 664, 122)} ${opening(x, 862, 122)}`).join(" ");
+  const panes = (xs) => xs.map((x) => `${pane(x, 664, 122)} ${pane(x, 862, 122)}`).join(" ");
+  const band = (a, b, ys) => ys.map((y) => `M${a} ${y} H${b}`).join(" ");
+  const wing = `<g class="wing" transform="translate(25 178) scale(1.227)"><path class="roof" d="M-112 482 H${end + 20} L${end} 554 H-112 Z M-112 584 H${end} V1012 H-112 Z"/><path class="glass" d="${panes(bays)}"/><path class="fine" d="${steps(496, 544, 12).map((y, k) => `M-112 ${y} H${end + 16} ${steps(-118 - (k % 2) * 8, end + 24, 16).map((x) => `M${x} ${y} v12`).join(" ")}`).join(" ")} ${steps(846, 1000, 22).map((y) => bays.map((x) => `M${x + 34} ${y} H${x + 58}`).join(" ")).join(" ")} ${steps(-124, end + 6, 13).map((x) => `M${x} 584 V562`).join(" ")}"/><path class="roof" d="${bays.filter((_, k) => k % 2 === 0).map((x) => `M${x - 24} 552 V504 L${x} 484 L${x + 24} 504 V552 Z M${x - 11} 552 V520 A11 11 0 0 1 ${x + 11} 520 V552 M${x} 509 V552`).join(" ")} ${[-218, -402].map((x) => `M${x - 12} 482 V438 H${x + 12} V482 M${x - 16} 438 H${x + 16} V430 H${x - 16} Z`).join(" ")}"/><path d="${row(bays)} ${bays.map((x) => x - 46).map((x) => `M${x - 6} 624 V812 M${x + 6} 624 V812`).join(" ")} ${band(-112, end, [598])} ${steps(-124, end + 10, 15).map((x) => `M${x} 598 v8 h-8 v-8`).join(" ")}"/><path class="main" d="M-112 482 H${end + 20} L${end} 554 ${band(-112, end, [562, 584, 592, 612, 818, 832, 1000])}"/>
+<path class="roof" d="M${end} 1020 V592 L${(end + far) / 2} 500 L${far} 592 V1020 Z"/><path class="glass" d="${panes(ends)}"/><path d="${row(ends)} ${steps(612, 996, 24).map((y, k) => `M${end} ${y} h${k % 2 ? -14 : -22} M${far} ${y} h${k % 2 ? 14 : 22}`).join(" ")}"/><circle cx="${(end + far) / 2}" cy="556" r="16"/><circle cx="${(end + far) / 2}" cy="556" r="10"/><path class="main" d="M${end} 1012 V592 M${far} 1012 V592 M${end + 12} 592 H${far - 12} M${end + 12} 604 H${far - 12} M${end + 12} 592 L${(end + far) / 2} 498 L${far - 12} 592 M${end - 10} 586 L${(end + far) / 2} 512 L${far + 10} 586 M${(end + far) / 2} 498 V474 ${band(end + 6, far - 6, [818, 832, 1000])}"/><circle class="main" cx="${(end + far) / 2}" cy="469" r="5"/></g>`;
+  // 밤에 불이 켜진 창. 좌우가 똑같지 않게 따로 고른다. 마지막 값은 불이 켜지는 순서다
+  const lit = (x, top, h, w) => `<g class="room" style="--w:${w}"><path d="${pane(x, top, h)}"/><path class="bars" d="M${x} ${top} V${top + h} M${x - 24} ${top + 24} H${x + 24} M${x - 24} ${top + 24 + (h - 24) / 2} H${x + 24}"/></g>`;
+  const wingLights = (list) => `<g transform="translate(25 178) scale(1.227)">${list.map(([x, top, w]) => lit(x, top, 122, w)).join("")}</g>`;
+  const lights = `<g class="lit">${wingLights([[-172, 664, 3], [-448, 664, 9], [-448, 862, 6], [-650, 664, 11], [-540, 862, 8]])}<g transform="matrix(-1 0 0 1 1000 0)">${wingLights([[-448, 664, 7], [-540, 664, 5], [-172, 862, 10], [-736, 862, 4], [-448, 862, 12]])}</g>${mirror(`<g transform="scale(2)">${lit(35, 581, 106, 2)}</g>`)}${lit(382, -176, 92, 5)}${lit(618, -176, 92, 5)}<g class="room" style="--w:1"><path d="M382 1262 A118 118 0 0 1 618 1262 Z"/><path class="bars" d="${[30, 60, 90, 120, 150].map((a) => `M${polar(500, 1262, 40, a)} L${polar(500, 1262, 118, a)}`).join(" ")} M460 1262 A40 40 0 0 1 540 1262"/></g></g>`;
+  const lampGlow = (x) => `<circle class="glow room" style="--w:0" cx="${x}" cy="1218" r="120"/>`;
+  const lamp = (x) => `<path class="main" d="M${x} 1430 V1236 M${x - 12} 1430 H${x + 12} M${x - 7} 1414 H${x + 7} M${x - 11} 1236 L${x - 16} 1200 H${x + 16} L${x + 11} 1236 Z M${x - 20} 1200 L${x} 1180 L${x + 20} 1200 Z M${x} 1180 V1168"/><path class="bulb room" style="--w:0" d="M${x - 8} 1233 L${x - 12} 1203 H${x + 12} L${x + 8} 1233 Z"/>`;
+  const body = `<path class="body" d="M218 -222 H782 L750 -204 V-62 H1134 L1112 -36 V1400 H1134 V1430 H-134 V1400 H-112 V-36 L-134 -62 H250 V-204 Z M264 -222 C266 -318 372 -372 456 -384 H544 C628 -372 734 -318 736 -222 Z"/>`;
+  const half = `<path class="fine" d="${bricks}"/>${rosette(44)}${rosette(956)}${pilaster}${cornice}${pinnacle}${crown}${entry}`;
+  return `<svg class="tower" viewBox="-1600 -680 4200 2320" aria-hidden="true"><defs><linearGradient id="window-light" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#efd08a" stop-opacity="0.92"/><stop offset="1" stop-color="#c99a55" stop-opacity="0.8"/></linearGradient><radialGradient id="lamp-glow"><stop stop-color="#f3d592" stop-opacity="0.42"/><stop offset="0.35" stop-color="#f3d592" stop-opacity="0.14"/><stop offset="1" stop-color="#f3d592" stop-opacity="0"/></radialGradient></defs><g transform="translate(-50 -50) scale(1.1)">${mirror(wing)}${body}${mirror(half)}${bell}${lights}<g class="lamp-glow">${mirror(lampGlow(-355) + lampGlow(-1060))}</g><g class="lamp">${mirror(lamp(-355) + lamp(-1060))}</g></g>${mirror(`<path d="${surround}"/>`)}<circle class="main" cx="500" cy="500" r="532"/><circle class="main" cx="500" cy="500" r="508"/></svg>`;
+})();
+// 도로는 건물 그림의 폭에 갇히지 않게 거리 그림에 넣고, 넓은 화면에서도 양쪽 끝까지 닿도록 길게 긋는다
+const road = `<g class="road" transform="translate(-50 -50) scale(1.1)"><path class="base" d="M-9000 1430 H10000"/><path class="kerb" d="M-9000 1469 H10000"/><path d="M-9000 1504 H10000 M-9000 1514 H10000 ${Array.from({ length: 158 }, (_, k) => `M${k * 120 - 8980} 1504 v10`).join(" ")}"/></g>`;
+function stageDial(now) {
+  const xy = (r, deg) => { const a = ((deg - 90) * Math.PI) / 180; return [500 + r * Math.cos(a), 500 + r * Math.sin(a)]; };
+  const at = (r, deg) => xy(r, deg).map((n) => n.toFixed(1)).join(" ");
+  const pct = (r, deg) => xy(r, deg).map((n) => (n / 10).toFixed(2) + "%").join(" ");
+  const ticks = (long) => Array.from({ length: 60 }, (_, k) => k * 6).filter((a) => (a % 60 === 0) === long && a % 60 !== 30).map((a) => `M${at(long ? 458 : 472, a)} L${at(484, a)}`).join(" ");
+  const wedge = (k) => { const a = k * 60 + 0.7, b = k * 60 + 59.3; return `M${at(416, a)} A416 416 0 0 1 ${at(416, b)} L${at(160, b - 1.1)} A160 160 0 0 0 ${at(160, a + 1.1)} Z`; };
+  const cells = [["topicpick", pickStage.name, pickStage.output], ...stages.map((s, i) => ["topic" + i, s[1], s[2]])].map(([action, name, output], k) => {
+    const a = k * 60 + 0.7, b = k * 60 + 59.3, [x, y] = xy([296, 288, 288, 288, 288, 296][k], k * 60 + 30);
+    const hit = [pct(146, a), pct(420, a), pct(431, a + 20), pct(431, a + 39), pct(420, b), pct(146, b), pct(146, k * 60 + 30)].join(", ");
+    return button(action, `<svg viewBox="0 0 1000 1000" aria-hidden="true"><path d="${wedge(k)}"/></svg><span style="left:${x / 10}%;top:${y / 10}%;--in-x:${((500 - x) / 288).toFixed(2)};--in-y:${((500 - y) / 288).toFixed(2)}">${stageIcons[k]}<strong>${name}</strong></span>`, `dial-cell${k + 1 === now ? " now" : ""}`).replace("<button", `<button aria-label="${k + 1}단계 ${name}, ${output}" style="--k:${k};clip-path:polygon(${hit})"`);
+  }).join("");
+  const numbers = stageIcons.map((_, k) => { const [x, y] = xy(453, k * 60 + 30); return `<i aria-hidden="true" style="--k:${k};left:${(x / 10).toFixed(2)}%;top:${(y / 10).toFixed(2)}%">${k + 1}</i>`; }).join("");
+  return `<div class="dial" role="group" aria-label="업무 위임 6단계">${clockTower}<svg class="street" viewBox="-1600 -540 4200 2020" aria-hidden="true">${road}</svg><svg viewBox="0 0 1000 1000" aria-hidden="true"><defs><linearGradient id="dial-face" gradientUnits="userSpaceOnUse" x1="200" y1="90" x2="780" y2="930"><stop stop-color="#173d59"/><stop offset="1" stop-color="#0e2a3f"/></linearGradient><linearGradient id="dial-lit" gradientUnits="userSpaceOnUse" x1="200" y1="90" x2="780" y2="930"><stop stop-color="#f6d273"/><stop offset="1" stop-color="#d3a02f"/></linearGradient><linearGradient id="dial-core" x1="0" y1="0" x2="0.6" y2="1"><stop stop-color="#0f2a3f"/><stop offset="1" stop-color="#071825"/></linearGradient></defs><circle class="dial-ring" cx="500" cy="500" r="490"/><path class="dial-tick" d="${ticks(false)}"/><path class="dial-tick long" d="${ticks(true)}"/><circle class="dial-arc" pathLength="1" cx="500" cy="500" r="490" transform="rotate(-90 500 500)"/><path class="dial-face" d="${stageIcons.map((_, k) => wedge(k)).join(" ")}"/><circle class="dial-core" cx="500" cy="500" r="151"/></svg><p>업무 위임<br><b>6단계</b></p>${numbers}${cells}</div>`;
 }
 function home() {
   const task = present("task");
-  return `<div class="forest-hero">${heroScene()}
- <div class="hero-title"><h1><span>AI 에이전트를</span> <span>경영하라</span></h1><p>에이전트 경영: 업무 위임 실전 워크숍</p>
- <div class="hero-actions">${heroActions(task)}</div></div></div>
+  return `<div class="forest-hero"><div class="cover-front"><h1>AI 에이전트를 <span class="brush">경영하라<svg viewBox="0 0 220 22" preserveAspectRatio="none" aria-hidden="true"><path d="M1 10C60 4 140 1 219 3.500C150 4 80 6.800 34 11C22 12 8 11.700 1 10Z"/><path d="M26 19.500C80 13.500 150 10.800 212 12.500C156 13.300 98 16 56 20C45 21 33 21 26 19.500Z"/></svg></span></h1><p class="hero-sub">비즈니스 리더를 위한 에이전트 위임 실전 워크숍</p>
+ ${stageDial(task ? progress() + 2 : 1)}<div class="signature"><span class="mark" role="img" aria-label="AX ROASTING"><span class="seal"></span><b>${[..."AX ROASTING"].map((c, i) => `<i style="--i:${i}">${c === " " ? "&nbsp;" : c}</i>`).join("")}</b></span><a href="?about=1" data-about-open aria-haspopup="dialog">강정구 <span aria-hidden="true">↗</span></a></div></div>
+ <aside class="cover-flap" aria-label="지금 할 일과 과정 안내"><section class="flap-now"><h2>${task ? "이어서 할 일" : "가장 먼저 할 일"}</h2><p>${task ? `「${escapeText(d.task)}」 업무의 다음 단계를 이어서 합니다.` : `맡길 업무를 정하셨다면 목표와 평가 기준을 적습니다. <span>${cardMinutes["직무기술서 쓰기"]}분이면 초안을 완성합니다.</span>`}</p>
+ ${nextAction(task)}
+ <div class="flap-cards"><a class="flap-card first" href="#p/find"><b>업무 후보 찾기</b><small>아직 못 정했다면</small></a>${button("sample", "<b>샘플 보기</b><small>직무기술서 완성본</small>", "flap-card")}<a class="flap-card" href="#p/curriculum"><b>강의 커리큘럼</b><small>강의 순서와 시간</small></a>${button("prep", "<b>실습 준비</b><small>시작 전 점검</small>", "flap-card")}</div></section>
+ <dl><div><dt>목적</dt><dd><a class="flap-link" href="?about=1" data-about-open="aboutTop" aria-haspopup="dialog">AI를 쓰는 사람에서, 에이전트를 경영하는 리더로</a><small>업무 하나를 위임하고 90일 운영 계획서를 작성합니다.</small></dd></div><div><dt>담당 교수</dt><dd><a class="flap-link" href="?about=1" data-about-open="aboutMaker" aria-haspopup="dialog">강정구 · Jayden Kang</a><small>경영 리더를 위한 AI 업무 운영체계 설계</small></dd></div><div><dt>연혁</dt><dd><a class="flap-link" href="?about=1" data-about-open="aboutChangelog" aria-haspopup="dialog"><span>최초 공개 2026년 12월 ·</span> <span>최근 업데이트 2026년 12월</span></a><small>6단계 강의 자료와 실습 템플릿을 공개했습니다.</small></dd></div><div><dt>이용 범위</dt><dd><a class="flap-link" href="?about=1" data-about-open="aboutLicense" aria-haspopup="dialog">개인 학습은 자유롭게</a><small>강의·사내 교육 등 상업적 활용은 사전 협의가 필요합니다.</small></dd></div></dl></aside></div>
  ${trail()}${contentSections()}${extrasSection()}
  <section class="closing" aria-labelledby="closing-title"><div class="closing-title">${task && requirements().every(Boolean) ? `<h2 id="closing-title">다음 90일 이어 가기</h2><p>운영 계획서를 열어 30일 안에 할 일부터 확인합니다.</p>` : `<h2 id="closing-title">직무기술서부터 쓰기</h2><p>맡길 업무 하나만 고르면 시작할 수 있습니다.</p>`}</div><div class="hero-actions">${heroActions(task)}</div>
  <footer><span>© 강정구 · Jayden Kang</span>${button("prep", "실습 준비와 선행 과정 복습")}</footer></section>`;
@@ -1122,31 +1149,26 @@ function home() {
 const privacy =
   '<p class="notice">공개 자료나, 이름과 숫자를 바꾼 가상 자료로 연습합니다. 회사 자료는 그대로 넣지 않습니다.</p>';
 const verdicts = ["합격", "불합격", "확인 불가"];
-// 모든 페이지는 영상 1편과 2편의 숲속 무대를 쓴다. 값은 머리 장면의 이름이다. 모양은 design.css
+// 페이지 종류의 이름이다. 제목 크기, 중간 단추, 영상 위치를 고르는 데 쓴다. 모양은 design.css
 const boardPages = { curriculum: "plan", l00: "axmap", loops: "hire", l01: "loop", find: "dusk", criteria: "criteria", distill: "ready", sample: "sample" };
-// 따로 정하지 않은 페이지는 단계의 장면을 쓴다. 참고 페이지(용어, 근거)는 해 질 녘 책상이다.
 const stageScenes = ["ready", "hire", "trial", "review", "plan"];
 const boardOf = (id) => boardPages[id] || stageScenes[window.AX_PAGES[id].stage] || "dusk";
-const boardSides = { trial: "right", plan: "right" };
-const boardAlts = {
-  axmap: "아침 숲길 오른쪽에서 말랑이가 ‘직무 미정’ 명찰을 달고 서 있다.",
-  loop: "숲길에 도착한 캠핑카 앞에서 말랑이가 운전석의 사람과 함께 이쪽을 바라본다.",
-  ready: "숲속 책상 위 노란 쪽지에 ‘뉴스 정리해 줘’라고 적혀 있고, 말랑이가 그루터기에 서서 기다린다.",
-  criteria: "해 질 녘 책상 위 직무기술서에 사업 기여도, 위임 가능성, 첫 업무는 우선 실험이라고 적은 노란 쪽지가 놓여 있고, 말랑이가 들여다본다.",
-  sample: "숲속 빈터의 나무 판에 아직 비어 있는 에이전트 직무기술서가 있고, 숲길에 캠핑카가 서 있다.",
-  write: "해 질 녘 등불 옆 책상에서 사람이 직무기술서의 칸을 채우고, 말랑이가 지켜본다.",
-};
 // 첫 화면의 두 단추. 앞의 것이 지금 할 일이다.
-function heroActions(task) {
-  const next = task
+const nextAction = (task) =>
+  task
     ? `<a class="tape" href="#${stages[progress()][0]}"><strong>내 업무 이어 하기</strong></a>`
     : '<a class="tape" href="#design"><strong>직무기술서 쓰기</strong></a>';
-  return next + button("sample", "견본 보기", "plain");
-}
-function boardHero(name, html) {
-  const own = name in boardAlts;
-  const file = own ? "board-" + name : name;
-  return `<div class="board-hero ${boardSides[name] || ""} hero-${name}"><div class="board-scene"><img src="assets/forest/${file}.webp" srcset="assets/forest/${file}-m.webp ${own ? 1200 : 1100}w, assets/forest/${file}.webp ${own ? 2016 : 1920}w" sizes="(max-width: 760px) 200vw, 100vw" width="${own ? 2016 : 1920}" height="${own ? 840 : 1080}" alt="${boardAlts[name] || scenes[name][1]}"></div><div class="board-title">${html}</div></div>`;
+const heroActions = (task) => nextAction(task) + button("sample", "샘플 보기", "plain");
+// 상세 페이지의 머리. 왼쪽 종이에 제목, 오른쪽 책날개에 이 단계의 산출물과 다음 페이지를 둔다.
+// 산출물을 직접 만드는 작업 화면은 제목이 곧 산출물이라 done(이 단계를 마치는 조건)을 적는다.
+// 머리의 단계 필버튼. at은 지금 페이지의 단계(0 선정 ~ 5 개선)이고, 준비와 참고 페이지는 켜진 단추가 없다(2026-12-26 사용자 요청).
+const stagePills = [["pick", "선정"], ["0", "증류"], ["1", "채용"], ["2", "실행"], ["3", "검증"], ["4", "개선"]];
+// 머리 오른쪽의 라인아트 세밀화. 페이지마다 한 장이고 _ops/heads.mjs가 만든다. 01강은 그 자리에 영상이 있어 그림이 없다.
+const headArt = (file) => (file ? `<img class="head-art" src="assets/heads/${file}.svg" alt="" width="520" height="320" />` : "");
+const stageFiles = ["job-description", "skill", "trial-log", "reviewer-agent", "operating-plan"];
+function boardHero(name, html, at = -1, art = "") {
+  const pills = stagePills.map(([id, label], i) => `<a href="#materials-${id}"${i === at ? ' aria-current="step"' : ""}><small>${i + 1}단계</small>${label}</a>`).join("");
+  return `<div class="board-hero hero-${name}"><nav class="stage-pills" aria-label="업무 위임 6단계">${pills}</nav><div class="board-title">${html}</div>${headArt(art)}</div>`;
 }
 // 직무기술서 양식. 영상 2편의 판과 같다. 원 8개(바깥 점선 원, 가운데 LLM, 여섯 요소)와 사각형 2개(시작 조건, 종료 규칙)다.
 const cells = [["context", "Context", "목표·배경"], ["role", "Role", "역할"], ["rubric", "Rubric", "평가 기준"], ["tools", "Tools", "도구"], ["flow", "Workflow", "작업 순서"], ["guardrail", "Guardrail", "금지선"], ["loopStart", "Trigger", "시작 조건", "무엇이 루프를 시작하는지 정합니다"], ["stop", "Stop", "종료 규칙", "성공 조건, 최대 반복 수, 실패 시 출구를 정합니다"]];
@@ -1165,7 +1187,7 @@ const cellAsk = {
   loopStart: "에이전트가 언제 시작하면 됩니까? 시각이나 사건을 적습니다.",
   stop: "에이전트가 언제 멈추면 됩니까? 최대 몇 번 고칠지, 안 되면 무엇을 할지도 적습니다.",
 };
-// 예시를 그대로 쓴 칸은 주황 띠에 줄인 말을 보여 준다. 순서는 cells와 같다. 첫 줄은 견본 페이지의 판에도 쓴다.
+// 예시를 그대로 쓴 칸은 파란 띠에 줄인 말을 보여 준다. 순서는 cells와 같다. 첫 줄은 견본 페이지의 판에도 쓴다.
 const jobStrips = [
   ["24시간 업계 동향", "뉴스 3건, 1쪽", "링크, 중복, 수치", "승인된 웹 검색", "검색 후 대조", "자동 발송 금지", "매일 오전 9시", "원문과 일치하면 종료, 최대 2회 수정"],
   ["합의를 빠짐없이", "결정, 담당자, 기한", "없는 약속 0건", "가상 회의록", "추출 후 대조", "메일 발송 금지", "회의록이 올라오면 한 번", "회의록과 대조를 마치면 종료"],
@@ -1178,17 +1200,17 @@ const stripOf = (k) => {
   return j < 0 ? "" : jobStrips[j][cells.findIndex((c) => c[0] === k)];
 };
 const cellArt = {
-  context: '<path fill="#8d6c3c" d="M10 28h44v26H10z"/><path fill="#e9e1cd" d="M16 14h27v18H16z"/><path fill="#d8cdb2" d="M20 9h28v22H20z"/><path stroke="#24443c" stroke-width="2" d="M25 15h17M25 20h12"/><path fill="#c49a58" d="M8 30h48l-3 25H11z"/><path fill="#f3ead6" d="M25 38h14v7H25z"/>',
-  role: '<path fill="none" stroke="#b5431c" stroke-width="3" d="M18 4l13 17L46 4"/><path fill="#24443c" d="M8 21h48v36H8z"/><path fill="#e6ddc6" d="M12 27h40v26H12z"/><circle cx="23" cy="36" r="4.5" fill="#24443c"/><path fill="#24443c" d="M15 49c0-9 16-9 16 0z"/><path stroke="#24443c" stroke-width="3" d="M36 35h12M36 42h12M36 48h8"/><path fill="#8d8371" d="M27 18h9v6h-9z"/>',
-  rubric: '<g transform="rotate(-15 32 22)"><path fill="#d0a548" d="M4 14h56v15H4z"/><path stroke="#5b4417" stroke-width="2" d="M10 14v7M17 14v5M24 14v7M31 14v5M38 14v7M45 14v5M52 14v7"/></g><path fill="none" stroke="#b5431c" stroke-width="5" d="M27 46l8 9 16-19"/>',
-  tools: '<path fill="#3b3b32" d="M57 18a15 15 0 0 1-20 16L18 56a7 7 0 0 1-10-10l22-19A15 15 0 0 1 46 7l-8 9 2 8 8 2z"/><circle cx="13" cy="51" r="2.6" fill="#e6ddc6"/>',
-  flow: '<path fill="#8a6238" d="M11 9h40v50H11z"/><path fill="#efe7d4" d="M16 15h30v39H16z"/><path fill="#3b3b32" d="M23 5h16v9H23z"/><path fill="none" stroke="#b5431c" stroke-width="2.6" d="M19 24l2 2 4-5M19 34l2 2 4-5M19 44l2 2 4-5"/><path stroke="#24443c" stroke-width="2.6" d="M29 24h13M29 34h13M29 44h7"/><path fill="#b5431c" d="M55 32l5 3-14 23-6 4 1-7z"/>',
-  guardrail: '<path fill="#24443c" d="M32 3c8 6 16 8 24 8 1 24-6 42-24 51C14 53 7 35 8 11c8 0 16-2 24-8z"/><path fill="#8f9c78" d="M32 10c6 4 12 6 18 6 0 19-5 32-18 39-13-7-18-20-18-39 6 0 12-2 18-6z"/><path fill="none" stroke="#b5431c" stroke-width="6" d="M22 32l8 9 13-18"/>',
-  loopStart: '<path stroke="#24443c" stroke-width="4" d="M17 54l-5 7M47 54l5 7"/><path fill="none" stroke="#24443c" stroke-width="3" d="M26 5q6-5 12 0"/><path fill="#b5431c" d="M6 18A12 12 0 0 1 24 8zM58 18A12 12 0 0 0 40 8z"/><circle cx="32" cy="35" r="24" fill="#24443c"/><circle cx="32" cy="35" r="19" fill="#d9d2b4"/><path stroke="#24443c" stroke-width="2" d="M32 18v4M32 48v4M15 35h4M45 35h4"/><path fill="none" stroke="#24443c" stroke-width="3" d="M32 35H21"/><path stroke="#b5431c" stroke-width="2.6" d="M32 36V21"/>',
-  stop: '<path fill="#5a6b50" d="M30 36h5v24h-5z"/><path fill="#24443c" d="M19 58h27v4H19z"/><path fill="#8f9c78" d="M22 2h20l14 14v16L42 46H22L8 32V16z"/><path fill="#b5431c" d="M23.500 5h17L53 17.500v13L40.500 43h-17L11 30.500v-13z"/><path fill="#fbf6e9" d="M20 20h24v7H20z"/>',
+  context: '<path fill="#7f96a8" d="M10 28h44v26H10z"/><path fill="#cddde9" d="M16 14h27v18H16z"/><path fill="#b1c8d9" d="M20 9h28v22H20z"/><path stroke="#1d313f" stroke-width="2" d="M25 15h17M25 20h12"/><path fill="#b3cadb" d="M8 30h48l-3 25H11z"/><path fill="#d9e6f0" d="M25 38h14v7H25z"/>',
+  role: '<path fill="none" stroke="#266698" stroke-width="3" d="M18 4l13 17L46 4"/><path fill="#1d313f" d="M8 21h48v36H8z"/><path fill="#c7d8e5" d="M12 27h40v26H12z"/><circle cx="23" cy="36" r="4.5" fill="#1d313f"/><path fill="#1d313f" d="M15 49c0-9 16-9 16 0z"/><path stroke="#1d313f" stroke-width="3" d="M36 35h12M36 42h12M36 48h8"/><path fill="#688296" d="M27 18h9v6h-9z"/>',
+  rubric: '<g transform="rotate(-15 32 22)"><path fill="#86acc9" d="M4 14h56v15H4z"/><path stroke="#193d59" stroke-width="2" d="M10 14v7M17 14v5M24 14v7M31 14v5M38 14v7M45 14v5M52 14v7"/></g><path fill="none" stroke="#266698" stroke-width="5" d="M27 46l8 9 16-19"/>',
+  tools: '<path fill="#223a4b" d="M57 18a15 15 0 0 1-20 16L18 56a7 7 0 0 1-10-10l22-19A15 15 0 0 1 46 7l-8 9 2 8 8 2z"/><circle cx="13" cy="51" r="2.6" fill="#c7d8e5"/>',
+  flow: '<path fill="#7f96a8" d="M11 9h40v50H11z"/><path fill="#d5e3ee" d="M16 15h30v39H16z"/><path fill="#223a4b" d="M23 5h16v9H23z"/><path fill="none" stroke="#266698" stroke-width="2.6" d="M19 24l2 2 4-5M19 34l2 2 4-5M19 44l2 2 4-5"/><path stroke="#1d313f" stroke-width="2.6" d="M29 24h13M29 34h13M29 44h7"/><path fill="#266698" d="M55 32l5 3-14 23-6 4 1-7z"/>',
+  guardrail: '<path fill="#1d313f" d="M32 3c8 6 16 8 24 8 1 24-6 42-24 51C14 53 7 35 8 11c8 0 16-2 24-8z"/><path fill="#758d9f" d="M32 10c6 4 12 6 18 6 0 19-5 32-18 39-13-7-18-20-18-39 6 0 12-2 18-6z"/><path fill="none" stroke="#266698" stroke-width="6" d="M22 32l8 9 13-18"/>',
+  loopStart: '<path stroke="#1d313f" stroke-width="4" d="M17 54l-5 7M47 54l5 7"/><path fill="none" stroke="#1d313f" stroke-width="3" d="M26 5q6-5 12 0"/><path fill="#266698" d="M6 18A12 12 0 0 1 24 8zM58 18A12 12 0 0 0 40 8z"/><circle cx="32" cy="35" r="24" fill="#1d313f"/><circle cx="32" cy="35" r="19" fill="#b3c9da"/><path stroke="#1d313f" stroke-width="2" d="M32 18v4M32 48v4M15 35h4M45 35h4"/><path fill="none" stroke="#1d313f" stroke-width="3" d="M32 35H21"/><path stroke="#266698" stroke-width="2.6" d="M32 36V21"/>',
+  stop: '<path fill="#4d606e" d="M30 36h5v24h-5z"/><path fill="#1d313f" d="M19 58h27v4H19z"/><path fill="#758d9f" d="M22 2h20l14 14v16L42 46H22L8 32V16z"/><path fill="#266698" d="M23.500 5h17L53 17.500v13L40.500 43h-17L11 30.500v-13z"/><path fill="#edf3f7" d="M20 20h24v7H20z"/>',
 };
 const oneLine = (v) => String(v ?? "").trim().replace(/^1\.\s*/, "").replace(/\n\d+\.\s*/g, " ").replace(/\s+/g, " ");
-// value(k)는 주황 띠에 적을 말이다. edit이면 원과 사각형이 그 칸을 여는 단추가 된다.
+// value(k)는 파란 띠에 적을 말이다. edit이면 원과 사각형이 그 칸을 여는 단추가 된다.
 function jdBoard({ value = () => "", edit = false, task = "" } = {}) {
   const el = edit ? "button" : "div";
   const attrs = (k) => (edit ? `type="button" data-action="cell-${k}" data-cell="${k}" aria-pressed="false"` : "");
@@ -1397,16 +1419,9 @@ function plan() {
   ];
 }
 
-const conditions = [
-  "업무 선정 기준과 직무기술서의 모든 칸을 확인합니다.",
-  "두 번의 실행 결과를 적고 2차 평가에서 합격합니다.",
-  "첫날부터 7일 동안 기록합니다. 쉬는 날은 ‘실행 예정 없음’을 선택합니다.",
-  "시험 결과를 적고 불합격 사례를 잡아냈는지 확인합니다.",
-  "결정과 다음 업무, 돌아갈 단계, 90일 계획을 채웁니다.",
-];
 // 내 업무의 첫 상자. 무엇을 맡길지, 첫 업무로 알맞은지, 지금 얼마나 걸리는지를 먼저 묻는다.
 function startBox() {
-  return `<div class="start-box"><img src="assets/forest/mallang-face.webp" width="160" height="160" alt="말랑이"><div class="start-ask">
+  return `<div class="start-box"><div class="start-ask">
   <p>지난 일주일 동안 되풀이하신 일을 떠올려 보세요. 업무 이름만 적어도 시작할 수 있습니다. 처음 일주일은 이름과 숫자를 바꾼 자료로 연습하고, 실제 자료는 회사의 승인을 받은 뒤에 씁니다.</p>
   <label>맡길 일<input data-key="task" type="text" maxlength="32" placeholder="예시 · 거래처 미팅 회의록 정리" value="${escapeText(d.task)}"></label>
   <label class="start-min">지금 한 번에 걸리는 시간(분)<input data-key="minutes" type="number" min="1" max="1440" step="1" placeholder="예시 · 30" value="${escapeText(d.minutes)}"></label></div>
@@ -1430,8 +1445,8 @@ function stagePage({ scene, tag, lead, chips, parts, end = "" }) {
   const [, name, output] = stages[index];
   const pager = stagePager[index].map((id, i) => `<a href="#p/${id}" class="${i ? "next" : ""}"><small>${i ? "다음 →" : "← 이전"}</small>${window.AX_PAGES[id].title}</a>`).join("");
   const hero = boardHero(scene, `<div class="file-links"><a href="#materials-${index}">← ${name} 단계로 돌아가기</a>${button("files", "업무 전환")}</div>
-  <small>${name}　 /　 ${tag}</small><h1 tabindex="-1">${output}</h1><p>${lead}</p>
-  <ul class="doc-chips">${chips.map((c) => `<li>${c}</li>`).join("")}</ul>`);
+  <small>${tag}</small><h1 tabindex="-1">${output}</h1><p>${lead}</p>
+  <ul class="doc-chips">${chips.map((c) => `<li>${c}</li>`).join("")}</ul>`, index + 1, stageFiles[index]);
   return `${hero}
   <div class="doc-layout">
     <nav class="doc-toc" aria-label="이 페이지의 목차"><small>목차</small>${parts.map(([toc], i) => `<button type="button" data-jump="doc-sec-${i}"><i>${serial(i)}</i><span>${toc}</span></button>`).join("")}</nav>
@@ -1529,13 +1544,13 @@ function todoBox() {
   // 개선에서 이 단계로 돌아왔으면 적어 둔 고칠 점을 먼저 보인다.
   const fix = index < 4 && present("decision") && present("fixPlan") && String(d.returnTo || "").startsWith(stages[index][1])
     ? `<div class="todo-first"><p>개선에서 적은 고칠 점입니다. 「${escapeText(d.fixPlan)}」</p></div>` : "";
-  return `<div class="greet"><img src="assets/forest/mallang-face.webp" width="160" height="160" alt="말랑이"><p>${stageSay[index]}</p></div>${fix}${first || open}<ol class="todo" aria-label="이 단계에서 할 일">${stageTodo[index]().map(([text, tools = ""]) => `<li><span>${text}</span>${tools}</li>`).join("")}</ol>`;
+  return `<div class="greet"><p>${stageSay[index]}</p></div>${fix}${first || open}<ol class="todo" aria-label="이 단계에서 할 일">${stageTodo[index]().map(([text, tools = ""]) => `<li><span>${text}</span>${tools}</li>`).join("")}</ol>`;
 }
 // 내 업무로 끝까지 왔을 때. 예시의 마지막 장면에 본인의 숫자를 넣는다.
 function ownEnd() {
   const { ran, pass, time } = tally();
   const saved = pass * Number(d.minutes) - time;
-  return `<section class="finale" aria-labelledby="end-title"><img src="assets/forest/plan.webp" width="1920" height="1080" alt="사람과 말랑이가 함께 탄 캠핑카가 숲길을 떠난다."><div><h2 id="end-title">끝까지 오셨습니다</h2><p>「${escapeText(d.task)}」 업무를 일주일 동안 ${ran}번 맡겨 ${pass}번 합격했습니다. ${d.decision === "중단" ? "이번에는 멈추기로 하셨습니다. 무엇이 맞지 않았는지 알게 된 것도 성과입니다." : `${saved > 0 ? `${saved}분을 아끼셨습니다.` : "아직 아낀 시간은 없지만, 고칠 곳을 찾았습니다."} 90일 뒤에 다시 뵙겠습니다.`}</p></div></section><div class="tools end-tools">${button("print", "운영 계획서 저장", "cta")}${button("newTask", "다음 업무 시작")}</div>`;
+  return `<section class="finale" aria-labelledby="end-title"><div><h2 id="end-title">끝까지 오셨습니다</h2><p>「${escapeText(d.task)}」 업무를 일주일 동안 ${ran}번 맡겨 ${pass}번 합격했습니다. ${d.decision === "중단" ? "이번에는 멈추기로 하셨습니다. 무엇이 맞지 않았는지 알게 된 것도 성과입니다." : `${saved > 0 ? `${saved}분을 아끼셨습니다.` : "아직 아낀 시간은 없지만, 고칠 곳을 찾았습니다."} 90일 뒤에 다시 뵙겠습니다.`}</p></div></section><div class="tools end-tools">${button("print", "운영 계획서 저장", "cta")}${button("newTask", "다음 업무 시작")}</div>`;
 }
 function workspace() {
   const s = stages[index];
@@ -1674,16 +1689,10 @@ function refresh() {
     next?.classList.toggle("quiet", (index === 2 && issues(2).length > 0) || (index === 3 && d.detected === "불합격 건을 놓쳤습니다.") || (index === 4 && issues(4).length === 0));
   }
   $("#open").href = "#" + stages[progress()][0];
-  document.querySelectorAll("[data-finish]").forEach((el) => {
-    const ok = Boolean(done[el.dataset.finish]);
-    el.classList.toggle("done", ok);
-    el.querySelector("b").textContent = ok ? "완료했습니다" : "완료 조건";
-  });
   statusText();
 }
 // 인덱스의 현재 위치와 인사 파일의 완료 상태를 따로 표시합니다.
 let topicFrame = 0;
-let vanY = scrollY;
 function trackTopic() {
   if (index !== -1 || topicFrame) return;
   topicFrame = requestAnimationFrame(() => {
@@ -1695,23 +1704,10 @@ function trackTopic() {
     const line = bar.offsetHeight + Math.min(160, innerHeight * 0.2);
     const tops = sections.map((el) => el.getBoundingClientRect().top - line);
     const active = tops.findLastIndex((top) => top <= 0);
-    // 캠핑카는 한 단계를 읽는 동안 그대로 서 있다가 끝날 무렵 다음 단계로 간다.
-    const ends = [...tops.slice(1), tops.at(-1) + sections.at(-1).offsetHeight];
-    const start = main.querySelector(".forest-hero").getBoundingClientRect().top - line;
-    const from = active < 0 ? start : tops[active];
-    const to = active < 0 ? tops[0] : ends[active];
-    const run = calm.matches ? 0 : Math.min(1, Math.max(0, (-from / (to - from) - 0.7) / 0.3));
-    const spot = Math.min(stops.length - 1, Math.max(0, active + run * run * (3 - 2 * run)));
-    // 휴대폰에서는 칸의 폭이 달라 정류장 점의 실제 위치 사이를 잇는다
-    const dots = [...stops].map((btn) => btn.offsetLeft + btn.firstElementChild.offsetLeft);
-    const at = Math.floor(spot);
-    bar.style.setProperty("--van", dots[at] + ((dots[at + 1] ?? dots[at]) - dots[at]) * (spot - at) + "px");
-    // 캠핑카는 스크롤하는 쪽을 본다. 손떨림과 화면 끝의 튕김에는 돌아서지 않는다.
-    const y = Math.min(document.documentElement.scrollHeight - innerHeight, Math.max(0, scrollY));
-    if (Math.abs(y - vanY) > 5) {
-      bar.classList.toggle("back", y < vanY);
-      vanY = y;
-    }
+    // 휴대폰에서는 메뉴가 옆으로 밀리므로 지금 단계가 보이게 따라간다
+    const row = bar.firstElementChild;
+    if (row.scrollWidth > row.clientWidth && !stops[Math.max(active, 0)].classList.contains("active"))
+      row.scrollTo({ left: active < 1 ? 0 : stops[active].offsetLeft - row.clientWidth / 3, behavior: calm.matches ? "instant" : "smooth" });
     stops.forEach((btn, i) => {
       btn.classList.toggle("active", i === active);
       btn.classList.toggle("passed", i < active);
@@ -1774,6 +1770,9 @@ function rewriteLinks(root = document) {
     if (r) a.setAttribute("href", r[0] === ownFile && !r[1] ? "#" : r[0] === ownFile ? r[1] : r[0] + r[1]);
   });
 }
+// 첫 화면 로고에 마우스를 올리면 한 번 움직인다. 마지막 글자가 멈추면 다시 움직일 수 있게 돌려놓는다
+document.addEventListener("mouseover", (e) => e.target.closest?.(".signature .mark")?.classList.add("play"));
+document.addEventListener("animationend", (e) => e.target.matches?.(".mark i:last-child") && e.target.closest(".mark").classList.remove("play"));
 document.addEventListener("click", (e) => {
   const a = e.target.closest?.('a[href^="#"]');
   if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
@@ -1829,10 +1828,10 @@ function render() {
     dayPicked = true;
   }
   main.innerHTML = index < 0 ? home() : workspace();
-  if (index < 0) playHero();
   refresh();
   if (index < 0) {
     coverObserver.observe($(".trail"));
+    window.startStreet?.();
   }
   window.scrollTo(0, 0);
   if (index >= 0) {
