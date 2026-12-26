@@ -3827,12 +3827,6 @@ main :is(figcaption, figcaption span, .prompt-copy, article > small, .dg-en, .ax
 .axm-grain { fill: none; stroke: #c4945a; stroke-width: 3; opacity: 0.7; }
 .axm-hole { fill: #f5ead3; }
 .axm-hole-in { fill: #8a5c2c; }
-.axm-handle { fill: #7a2f14; stroke: #4c1b0a; stroke-width: 2; }
-.axm-ferrule { fill: #d8cdb8; stroke: #8b7d63; stroke-width: 2; }
-.axm-bristle.r0 { fill: var(--m-blue); }
-.axm-bristle.r1 { fill: var(--m-terra); }
-.axm-bristle.r2 { fill: #3a7350; }
-.axm-bristle.r3 { fill: #7b4a80; }
 .axm-cell path.axm-glint { fill: none !important; stroke: #fff !important; stroke-width: 7 !important; stroke-dasharray: none !important; stroke-linecap: round; opacity: 0.32; }
 .axm-ivory { fill: var(--m-ivory); stroke: var(--m-ink); stroke-width: 2.5; }
 .axm-pink { fill: var(--m-pink); stroke: var(--m-ink); stroke-width: 2.5; }

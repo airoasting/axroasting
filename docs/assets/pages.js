@@ -253,7 +253,7 @@ function axArc(r1, r2, a1, a2) {
   return `M${p(r2, a1)} A${r2} ${r2} 0 0 1 ${p(r2, a2)} L${p(r1, a2)} A${r1} ${r1} 0 0 0 ${p(r1, a1)} Z`;
 }
 const axCell = (i) => [-90 + i * 22.5, -67.5 + i * 22.5];
-// 팔레트의 나무 테두리. 왼쪽 위를 부풀려 엄지 구멍을 낸다. 구멍은 비워 두고 붓은 판 뒤 오른쪽 위에 둔다.
+// 팔레트의 나무 테두리. 왼쪽 위를 부풀려 엄지 구멍을 낸다. 구멍은 비워 두고 붓은 두지 않는다.
 const axSmooth = (pts) => {
   const f = (p) => p.map((v) => v.toFixed(1)).join(" "), at = (k) => pts[Math.max(0, Math.min(pts.length - 1, k))];
   return pts.slice(1).map((b, i) => {
@@ -272,8 +272,6 @@ const axHole = (() => {
   const [x, y] = axPolar(834, -47).map((v) => +v.toFixed(1));
   return `<g transform="translate(${x} ${y}) rotate(43)"><ellipse class="axm-hole-in" rx="50" ry="78"/><ellipse class="axm-hole" cx="4" cy="5" rx="43" ry="70"/></g>`;
 })();
-// 붓 네 자루는 왼쪽부터 의제 순서(블루, 테라코타, 초록, 자주)다.
-const axBrush = (at, cls, r = 690, s = 1) => `<g transform="translate(${axPolar(r, at).map((v) => v.toFixed(1)).join(" ")}) rotate(${(at + (at - 47) * 0.7).toFixed(1)}) scale(${s})"><path class="axm-handle" d="M-6 14 L-9 -120 C-9 -140 9 -140 9 -120 L6 14 Z"/><rect class="axm-ferrule" x="-11" y="-170" width="22" height="40" rx="2"/><path class="axm-bristle ${cls}" d="M-11 -169 C-20 -196 -9 -216 2 -236 C10 -214 20 -194 11 -169 Z"/></g>`;
 // 질문 칸 하나. 바깥 끝을 짜 놓은 물감처럼 둥글고 고르지 않게 맺는다.
 function axDaub(r1, a1, a2, i) {
   const w = a2 - a1, wave = (k) => 4 * Math.sin(i * 1.9 + k * 2.3);
@@ -378,15 +376,14 @@ const axWide = (() => {
   return `M2 881 ${axSmooth(pts)} C2540 950 2500 996 2400 1004 C2100 1016 1800 1014 1560 1006 C1500 1004 1480 982 1430 982 C1380 982 1360 1004 1300 1006 C900 1016 500 1014 190 1002 C60 996 2 960 2 881 Z`;
 })();
 const axWood = (d) => `<path class="axm-edge" d="${d}" transform="translate(0 9)"/><path class="axm-rim" d="${d}"/>`;
-const axBrushes = (r, s) => [39.5, 44.5, 49.5, 54.5].map((at, i) => axBrush(at, "r" + i, r, s)).join("");
 function axWheel() {
   const F = window.AX_FRAMEWORK;
   if (!F) return "";
   const grain = `<path class="axm-grain" d="M36 800 A766 766 0 0 1 150 470 M420 214 A766 766 0 0 1 640 142"/>`;
   const svg = (cls, box, inner) => `<svg class="${cls}" viewBox="${box}" role="group" aria-label="4대 의제와 16가지 질문, 가운데에 전략 의도">${inner}</svg>`;
-  const web = svg("axm-web", "0 62 1600 1252", axBrushes(690, 1) + axWood(`${axRimPath} ${axFoot(1298)}`) + grain + axHole + axHalf(27) + axGroup(2, 44, 742, 944, 27) + axGroup(3, 814, 742, 944, 27));
+  const web = svg("axm-web", "0 62 1600 1252", axWood(`${axRimPath} ${axFoot(1298)}`) + grain + axHole + axHalf(27) + axGroup(2, 44, 742, 944, 27) + axGroup(3, 814, 742, 944, 27));
   const deck = svg("axm-wide", "0 62 2544 968", axWood(axWide) + grain + axHole + axHalf(31) + axGroup(2, 1672, 824, 166, 31) + axGroup(3, 1672, 824, 592, 31));
-  const phone = svg("axm-small", "0 62 1600 1196", axBrushes(690, 1) + axWood(`${axRimPath} ${axFoot(1242)}`) + grain + axHole + axHalf(27, true) + axGroup(2, 44, 742, 976, 27, true) + axGroup(3, 814, 742, 976, 27, true));
+  const phone = svg("axm-small", "0 62 1600 1196", axWood(`${axRimPath} ${axFoot(1242)}`) + grain + axHole + axHalf(27, true) + axGroup(2, 44, 742, 976, 27, true) + axGroup(3, 814, 742, 976, 27, true));
   let n = 0;
   const list = F.roles.map(([name, , pairs]) => `<section class="${axTone(name)}"><h4>${axRole(name)}</h4><div>${pairs.map(([area, ...qs]) => `<div><h5>${pageText(area)}</h5>${qs.map((q) => `<p><b>${axNum(n++)}</b><span>${pageText(q)}</span></p>`).join("")}</div>`).join("")}</div></section>`).join("");
   const key = `<span class="axm-key"><i></i>워크숍 범위: 질문 05~08</span>`;
