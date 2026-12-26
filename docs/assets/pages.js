@@ -561,6 +561,11 @@ function axRest() {
   F.questions.forEach((q, i) => { if (!F.courseScope[i]) (groups[q.role] = groups[q.role] || []).push([i, q]); });
   return `<div class="ax-rest">${Object.entries(groups).map(([role, list]) => `<section><h3>${axRole(role)}</h3><p class="ax-when">${axWhen[role]}</p><ul>${list.map(([i, q]) => `${i % 2 ? "" : `<li class="area">${pageText(q.area)}</li>`}<li><b>${axNum(i)}</b><span>${pageText(q.title)}</span></li>`).join("")}</ul></section>`).join("")}</div>`;
 }
+// 팔레트 앞 장: 회사의 질문, 경영진의 고민, 그 고민이 이어지는 네 의제. 슬라이드도 같은 조각을 쓴다.
+const axVoices = (w) => `<ul class="aw-voices">${w.voices.map((t) => `<li>${pageText(t)}</li>`).join("")}</ul>`;
+const axCxo = (w) => `<dl class="aw-cxo">${w.cxo.map(([who, q]) => `<div><dt>${pageText(who)}</dt><dd>${pageText(q)}</dd></div>`).join("")}</dl>`;
+const axBridge = (w) => `<div class="aw-bridge"><p>${pageText(w.bridge)}</p><p class="aw-answer">${pageText(w.answer)}</p><ul>${w.map.map(([role, who, no]) => `<li><b>${axRole(role)}</b><span>${pageText(who)}</span><small>${pageText(no)}</small></li>`).join("")}</ul></div>`;
+const axWhy = (w) => `${axVoices(w)}<h3 class="aw-h">${pageText(w.cxoTitle)}</h3>${axCxo(w)}${axBridge(w)}`;
 function layersDiagram(l) {
   const box = (b, cls) => `<div class="${cls}"><small>${pageText(b.who)}</small><b>${pageText(b.t)}</b><span>${pageText(b.d)}</span><em>${pageText(b.when)}</em></div>`;
   return `<figure class="dg-layers">${box(l.source, "dg-src")}<p class="dg-arrow">${pageText(l.arrow)}</p><div class="dg-outer"><div class="dg-outer-head"><small>${pageText(l.outer.who)}</small><b>${pageText(l.outer.t)}</b><em>${pageText(l.outer.when)}</em></div>${box(l.inner, "dg-inner")}<ul>${l.outer.chips.map((t) => `<li>${pageText(t)}</li>`).join("")}</ul></div></figure>`;
@@ -851,6 +856,7 @@ function docBlock(s) {
   if (s.flow) html += flowDiagram(s.flow);
   if (s.compare) html += compareDiagram(s.compare);
   if (s.loop) html += loopDiagram(s.loop);
+  if (s.axwhy) html += axWhy(s.axwhy);
   if (s.axwheel) html += axWheel();
   if (s.axscope) html += axScope();
   if (s.axloops) html += axCanvas();
@@ -1139,7 +1145,7 @@ let deck = null;
 const pdBlob = (tone, text) => `<svg class="pd-blob ${tone}" viewBox="0 0 100 100" aria-hidden="true"><path class="pd-shade" d="${axBlob(52, 55, 43, 41, text.length + 3)}"/><path class="pd-fill" d="${axBlob(50, 49, 43, 41, text.length + 3)}"/><path class="pd-shine" d="M15 34 Q18 16 35 14"/><text x="50" y="62" text-anchor="middle">${text}</text></svg>`;
 const pdWood = "M40 70 C44 22 96 10 190 12 C480 4 820 14 1080 8 C1150 8 1176 40 1178 110 C1184 240 1174 330 1180 430 C1180 492 1144 514 1070 514 C930 518 800 512 700 512 C670 512 660 496 630 496 C600 496 590 512 560 512 C400 520 260 512 130 516 C50 516 14 484 12 420 C6 330 4 260 14 200 C18 150 36 120 40 70 Z";
 function deckPalette(p) {
-  const F = window.AX_FRAMEWORK, [wheel, intent, agenda, course, rest] = p.sections;
+  const F = window.AX_FRAMEWORK, [why, wheel, intent, agenda, course, rest] = p.sections;
   const slide = (cls, html) => {
     const sec = document.createElement("section");
     sec.className = "pd " + cls;
@@ -1152,6 +1158,9 @@ function deckPalette(p) {
   board.innerHTML = axWheel();
   const cover = slide("pd-cover", `<div class="pd-cover-t"><small>오리엔테이션　/　${pageText(p.tag)}</small><h2>${pageText(p.title)}</h2><p class="en">${pageText(p.en)}</p><p>${pageText(p.subtitle)}</p></div>
     <ul>${F.roles.map(([name], i) => `<li>${pdBlob(tones[i], axRoman[name])}<b>${pageText(name)}</b></li>`).join("")}</ul>`);
+  const voices = page("pd-voices", why.h, "", axVoices(why.axwhy));
+  const cxo = page("pd-cxo", why.axwhy.cxoTitle, "", axCxo(why.axwhy));
+  const bridge = page("pd-bridge", "고민은 4대 의제로 이어집니다", "", axBridge(why.axwhy));
   const map = page("pd-map", wheel.h, "", `<figure class="axm">${board.querySelector(".axm-wide").outerHTML}<figcaption>${board.querySelector(".axm-key").outerHTML}</figcaption></figure>`);
   const core = page("pd-core", intent.h, intent.axmini, `<div class="pd-ask"><small>${pageText(intent.cards2.label)}</small><p>우리 조직은 AI로 <b>누구의</b> <b>어떤 문제를</b> 풀고, <b>무엇을 얼마나</b> 개선할까?</p></div>
     <div class="pd-cols">${intent.cards2.items.map(([tag, h, t]) => `<article><small>${pageText(tag)}</small><h3>${pageText(h)}</h3><p>${pageText(t)}</p></article>`).join("")}</div>
@@ -1167,7 +1176,7 @@ function deckPalette(p) {
   }).join("");
   const more = page("pd-rest", rest.h, rest.axmini, `<div class="pd-cols">${cols}</div>`);
   const check = page("pd-check", "실행 점검표", "", `<div class="pd-cols">${p.checklist.map((t, k) => `<article>${pdBlob("r1", String(k + 1))}<label><input type="checkbox" data-doc-check="${p.id}-${k}" ${docChecks[p.id + "-" + k] ? "checked" : ""}><span>${pageText(t)}</span></label><ul>${p.checkLines[k].map((x) => `<li>${pageText(x)}</li>`).join("")}</ul></article>`).join("")}</div>`);
-  return [cover, map, core, roles, work, more, check];
+  return [cover, voices, cxo, bridge, map, core, roles, work, more, check];
 }
 // 「혼동하기 쉬운 세 가지 상황」의 표를 슬라이드에서는 캔버스 띠 세 줄로 그린다(섹션 데이터의 deckMix).
 function deckMix(t) {
