@@ -20,7 +20,7 @@ const stages = [
     "hire",
     "채용",
     "스킬",
-    "1일차 · 02–04강",
+    "1일차 · 01–04강",
     "직무기술서를 스킬로 만들어 Claude에서 두 번 시험합니다. 두 번째 결과가 기준을 통과하면 사원증이 나옵니다.",
   ],
   [
@@ -525,7 +525,7 @@ const resources = [
     [
       "06강",
       "심화 과제 리뷰",
-      "일주일간 반복된 오류와 사람이 고친 부분을 돌아봅니다.",
+      "일주일 동안 반복된 오류와 사람이 고친 부분을 돌아봅니다.",
       "summary",
       "일지에서 불합격 건과 사람이 가장 오래 고친 건을 고릅니다.",
       "목표가 모호했다면 직무기술서를, 작업 순서가 빠졌다면 스킬을 수정합니다.",
@@ -598,7 +598,7 @@ const preparation = [
       "첫 업무만큼은 대표가 직접 해 보세요. 그 업무를 잘 아는 실무자 한 명에게 도움을 받으면 됩니다. 두 번째 업무부터는 직원에게 맡겨도 괜찮습니다.",
     body: [
       ["경영자가 직접 할 일", "맡길 업무와 합격 기준을 정하고, 본인 계정으로 에이전트를 실행합니다. 합격 기준은 “원문 링크가 모두 열린다”처럼 예, 아니요로 답할 수 있는 문장으로 적습니다."],
-      ["실무자에게 맡길 일", "실무자는 연습 자료를 모으고, 매일 나오는 결과가 맞는지 대표와 함께 확인합니다. AI를 잘 아는 사람보다 그 업무를 오래 해 온 사람이 좋습니다. 결과가 잘됐는지 판단할 수 있는 사람이어야 하기 때문입니다."],
+      ["실무자에게 맡길 일", "실무자는 연습 자료를 모으고, 첫 결과물이 맞는지 대표와 함께 확인합니다. AI를 잘 아는 사람보다 그 업무를 오래 해 온 사람이 좋습니다. 결과가 잘됐는지 판단할 수 있는 사람이어야 하기 때문입니다."],
       ["직원들에게 미리 할 말", "에이전트를 왜 쓰는지, 어떤 업무까지 맡길지, 아낀 시간은 어디에 쓸지 먼저 설명합니다. 인력 계획을 아직 정하지 않았다면 그대로 말하고, 지킬 수 없는 약속은 하지 않습니다."],
     ],
     note: ["실무자에게 이렇게 부탁해 보세요", "“이 업무를 처음 맡는 신입에게 꼭 알려 줄 것 세 가지를 적어 주세요.” 실무자의 답은 에이전트에게 줄 업무 지시서(직무기술서)의 첫 재료가 됩니다. 아직 업무를 정하지 못했다면 <a href=\"#p/find\">「업무 후보 찾기」에서 후보를 찾고</a> <a href=\"#p/criteria\">「에이전트 업무 선정 기준」의 채점표로 하나를 고릅니다</a>."],
@@ -703,10 +703,10 @@ const preparation = [
     toc: "비용과 시간",
     title: "한번 해 보는 데 비용과 시간은 얼마나 들까요?",
     summary:
-      "계정 하나로 시작하면 한 달에 22달러가 듭니다. 준비에는 한 시간쯤 걸립니다. 실행하는 일주일 동안에는 매일 기록에 10분을 쓰고, 결과물을 검토하는 시간이 따로 필요합니다.",
+      "계정 하나로 시작하면 한 달에 22달러가 듭니다. 준비에는 두 시간쯤 걸립니다. 실행하는 일주일 동안에는 매일 기록에 10분을 쓰고, 결과물을 검토하는 시간이 따로 필요합니다.",
     body: [
       ["구독료", "Claude Pro를 월별로 결제하면 부가세 10%를 포함해 한 달에 22달러입니다. Team 기본 좌석은 미국 기준으로 1인당 월 25달러이고, 세금은 별도입니다. Team은 두 명부터 가입할 수 있습니다. 2026년 12월 25일에 확인한 금액이므로 결제하기 전에 다시 확인하세요."],
-      ["준비와 실행에 드는 시간", "업무를 고르는 데 20분, 업무 지시서(직무기술서)를 쓰는 데 30분, 이 지시서를 에이전트가 매번 따를 작업 지침(스킬)으로 바꾸는 데 10분쯤 걸립니다. 가입하고 자료를 모으는 시간은 여기에 넣지 않았습니다. 첫 주에는 아끼는 시간보다 들이는 시간이 더 많을 수 있습니다."],
+      ["준비와 실행에 드는 시간", "업무 후보를 찾고 채점하는 데 35분, 담당자의 노하우를 정리하는 데 40분, 업무 지시서(직무기술서)를 쓰는 데 30분, 이 지시서를 에이전트가 매번 따를 작업 지침(스킬)으로 바꾸는 데 10분쯤 걸립니다. 가입하고 자료를 모으는 시간은 여기에 넣지 않았습니다. 첫 주에는 아끼는 시간보다 들이는 시간이 더 많을 수 있습니다."],
       ["미리 정할 상한", "한 달에 최대 얼마를 쓸지, 하루에 최대 몇 분을 검토에 쓸지 정합니다. 유료 요금제에도 사용 한도가 있어서, 한도를 넘기면 추가 비용이 생길 수 있습니다. 첫 업무는 월별 결제로 시작하는 편이 안전합니다."],
     ],
     note: ["시작하기 전에 꼭 재 둘 숫자", "사람이 그 업무를 한 번 하는 데 몇 분이 걸리는지 재서, 직무기술서의 1회 소요 시간 칸에 적으세요. 이 숫자가 없으면 나중에 시간이 얼마나 줄었는지 비교할 수 없습니다."],
@@ -1149,7 +1149,7 @@ function home() {
  <footer><span>© 강정구 · Jayden Kang</span>${button("prep", "실습 준비와 선행 과정 복습")}</footer></section>`;
 }
 const privacy =
-  '<p class="notice">공개 자료나, 이름과 숫자를 바꾼 가상 자료로 연습합니다. 회사 자료는 그대로 넣지 않습니다.</p>';
+  '<p class="notice">공개 자료나 새로 만든 가상 자료로 연습합니다. 회사 자료는 그대로 넣지 않습니다.</p>';
 const verdicts = ["합격", "불합격", "확인 불가"];
 // 페이지 종류의 이름이다. 제목 크기, 중간 단추, 영상 위치를 고르는 데 쓴다. 모양은 design.css
 const boardPages = { curriculum: "plan", l00: "axmap", loops: "hire", l01: "loop", find: "dusk", criteria: "criteria", distill: "ready", sample: "sample" };
@@ -1435,7 +1435,7 @@ function plan() {
 // 내 업무의 첫 상자. 무엇을 맡길지, 첫 업무로 알맞은지, 지금 얼마나 걸리는지를 먼저 묻는다.
 function startBox() {
   return `<div class="start-box"><div class="start-ask">
-  <p>지난 일주일 동안 되풀이하신 일을 떠올려 보세요. 업무 이름만 적어도 시작할 수 있습니다. 처음 일주일은 이름과 숫자를 바꾼 자료로 연습하고, 실제 자료는 회사의 승인을 받은 뒤에 씁니다.</p>
+  <p>지난 일주일 동안 되풀이하신 일을 떠올려 보세요. 업무 이름만 적어도 시작할 수 있습니다. 처음 일주일은 공개 자료나 새로 만든 가상 자료로 연습하고, 실제 자료는 회사의 승인을 받은 뒤에 씁니다.</p>
   <label>맡길 일<input data-key="task" type="text" maxlength="32" placeholder="예시 · 거래처 미팅 회의록 정리" value="${escapeText(d.task)}"></label>
   <label class="start-min">지금 한 번에 걸리는 시간(분)<input data-key="minutes" type="number" min="1" max="1440" step="1" placeholder="예시 · 30" value="${escapeText(d.minutes)}"></label></div>
   <div class="start-fit"><h3>첫 업무로 알맞은지 확인합니다</h3><a class="fit-link" href="#p/criteria">채점표로 점수 매기기 →</a>${criteria.map((c, i) => check(fitKey(i), c)).join("")}<p class="fit-tip">세 번째는 누가 해도 판단이 같은지, 자료가 준비됐는지, 오류를 잡아낼 수 있는지를 묻습니다. 첫 번째가 7점 미만인 업무도 첫 연습으로는 괜찮습니다.</p><div id="practice" hidden>${check("practice", "연습으로 계속하기")}</div><p id="fit-note" role="status"></p><div id="fit-next" hidden>${button("firstCell", "첫 칸 쓰러 가기 ↓")}</div></div>
@@ -1517,7 +1517,7 @@ const stageSay = [
 const stageTodo = {
   1: () => [
     ["Claude를 엽니다. Claude는 글로 일을 시키는 AI입니다. 처음이면 먼저 가입합니다.", claudeLink],
-    ["연습용 자료를 준비합니다. 공개 자료나, 이름과 숫자를 바꾼 가상 자료를 씁니다." + (meeting() ? "" : " Claude가 파일 대신 글로 답하면, 그 글을 복사해 두었다가 다음 대화에 붙여 넣으면 됩니다."), meeting() ? button("sampleMinutes", "가상 회의록 받기") : button("copySample", "연습 자료 만드는 지시문 복사")],
+    ["연습용 자료를 준비합니다. 공개 자료나 새로 만든 가상 자료를 씁니다." + (meeting() ? "" : " Claude가 파일 대신 글로 답하면, 그 글을 복사해 두었다가 다음 대화에 붙여 넣으면 됩니다."), meeting() ? button("sampleMinutes", "가상 회의록 받기") : button("copySample", "연습 자료 만드는 지시문 복사")],
     present("second") && d.verdict === "합격"
       ? ["전에 합격한 스킬 파일을 씁니다. 여기서 새로 받는 파일에는 Claude에서 고친 내용이 들어 있지 않습니다.", button("skill", "처음 파일 다시 받기")]
       : ["직무기술서를 스킬 파일로 받습니다.", button("skill", "스킬 파일 받기")],
@@ -1786,8 +1786,15 @@ function rewriteLinks(root = document) {
   });
 }
 // 첫 화면 로고에 마우스를 올리면 한 번 움직인다. 마지막 글자가 멈추면 다시 움직일 수 있게 돌려놓는다
-document.addEventListener("mouseover", (e) => e.target.closest?.(".signature .mark")?.classList.add("play"));
-document.addEventListener("animationend", (e) => e.target.matches?.(".mark i:last-child") && e.target.closest(".mark").classList.remove("play"));
+// 세부 페이지 왼쪽 위 로고도 첫 화면의 로고처럼 움직이도록 글자를 하나씩 나눈다.
+if (ownRoute) {
+  const brand = document.querySelector("body > header .brand");
+  brand.setAttribute("aria-label", "AX Roasting 처음 화면으로");
+  brand.innerHTML = `<b aria-hidden="true">${[..."AX ROASTING"].map((c, i) => `<i style="--i:${i}">${c === " " ? "&nbsp;" : c}</i>`).join("")}</b>`;
+}
+const markOf = (e) => e.target.closest?.(".signature .mark, .board > header .brand");
+document.addEventListener("mouseover", (e) => markOf(e)?.classList.add("play"));
+document.addEventListener("animationend", (e) => e.target.matches?.("i:last-child") && markOf(e)?.classList.remove("play"));
 document.addEventListener("click", (e) => {
   const a = e.target.closest?.('a[href^="#"]');
   if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
@@ -2342,7 +2349,7 @@ const actions = {
     }
     return copyText("시험용 결과물 지시문", `첨부한 결과물에 「${d.bad}」에 해당하는 오류를 하나만 넣어 다시 써 주십시오. 다른 부분은 바꾸지 않습니다. 바꾼 곳은 결과물 아래에 따로 한 줄로 알려 주십시오.`);
   },
-  copyCheck: () => copyText("검수 지시문", `첨부한 검수 지침 파일의 기준대로 결과물을 판정해 주십시오.\n원문과 결과물을 한 문장씩 대조하고, 합격인지 불합격인지와 근거가 된 원문 문장을 그대로 적어 주십시오. 결과물은 고치지 않습니다.`),
+  copyCheck: () => copyText("검수 지시문", `첨부한 검수 지침 파일의 기준대로 결과물을 판정해 주십시오.\n원문과 결과물을 한 문장씩 대조하고, 기준마다 합격, 불합격, 확인 불가 가운데 하나와 근거가 된 원문 문장을 그대로 적어 주십시오. 결과물은 고치지 않습니다.`),
   copyRun: () => copyText("실행 지시문", `첨부한 SKILL.md의 지시대로 「${d.task || "맡길 업무"}」 업무를 한 번 실행해 주십시오.\n함께 첨부한 자료만 사용합니다. 첨부한 자료가 없으면 공개 자료만 찾아 씁니다.\n끝나면 평가 기준마다 지켰는지, 어겼는지, 확인하지 못했는지와 그 근거를 표로 덧붙여 주십시오.`),
   copyJD: async () => {
     try {

@@ -977,7 +977,7 @@ function docPage(id) {
       }
       ${
         p.sources
-          ? `<section class="doc-sec doc-sources" id="doc-sources" tabindex="-1"><h2>근거 자료</h2><ol>${p.sources
+          ? `<section class="doc-sec doc-sources" id="doc-sources" tabindex="-1"><h2>${id === "references" ? "원문 목록" : "근거 자료"}</h2><ol>${p.sources
               .map(
                 (s, k) =>
                   `<li id="doc-src-${k + 1}" tabindex="-1"><span class="doc-src-num">${k + 1}</span><div><a href="${pageText(s.url)}" target="_blank" rel="noopener">${pageText(s.t)} ↗</a><small>${pageText([s.by, s.date].filter(Boolean).join(" · "))}</small>${s.note ? `<p>${pageText(s.note)}</p>` : ""}</div></li>`,
