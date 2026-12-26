@@ -14,7 +14,7 @@ const pageOrder = [
   ["glossary", "references"],
 ];
 // resources[i][n] 카드가 여는 페이지. 작성기 카드는 작업 화면으로 바로 간다.
-// 샘플(sample)은 카드가 없고 업무 선정 기준(criteria) 안에서 연다. 데이터의 parent가 돌아갈 곳이다.
+// 샘플(sample)은 카드가 없고 업무 선정 기준(criteria) 안에서 연다.
 const cardPages = [
   ["find", "criteria", "distill", null],
   ["l01", "l02", "l03", "l04", "convert"],
@@ -887,15 +887,6 @@ function docBlock(s) {
     html += `<p class="doc-cite-line">근거 ${citeMarks(s.cite)}</p>`;
   return html;
 }
-// 머리에 두는 다음 행동 단추. 숫자는 그 페이지의 구역 번호이고 문자열은 옮겨 갈 주소다(2026-12-26 평가 반영). 실습 준비의 단추는 site.js의 prepPage()에 있다.
-const heroActs = {
-  curriculum: ["실습 준비로 가기", "#prep"], l00: ["팔레트 펼쳐 보기", 1], loops: ["단계별 할 일 보기", 1], find: ["업무 지도에서 찾기", 0], criteria: ["내 업무 채점하기", 3],
-  distill: ["증류 순서 보기", 3], sample: ["샘플 보기", 0], l01: ["강의 시작하기", 0], l02: ["빈칸 채우기", 1], l03: ["한 번 실행하기", 0], l04: ["안정화 판정하기", 1],
-  convert: ["초안 확인하기", 2], l05: ["시작 조건 정하기", 0], runcheck: ["날마다 확인할 것 보기", 1], rubric: ["평가 기준 쓰기", 1], troubleshoot: ["증상 찾기", 0],
-  l06: ["사례 고르기", 1], l07: ["검수 기준 고치기", 1], l08: ["두 에이전트 연결하기", 0], reviewer: ["검수 에이전트 만들기", "#review"],
-  glossary: ["용어 찾기", 0], references: ["먼저 읽을 글 보기", 0],
-  l09: ["계속 맡길지 정하기", 0], l10: ["발표 순서 보기", 0], reassess: ["다시 리뷰하기", 0],
-};
 function docPage(id) {
   const p = window.AX_PAGES[id];
   const stage = p.stage;
@@ -904,13 +895,8 @@ function docPage(id) {
   const stop = (x) => x && (x === "prep" ? ["#prep", "실습 준비"] : ["#p/" + x, window.AX_PAGES[x].title]);
   const prev = stop(walk[walk.indexOf(id) - 1]),
     next = stop(walk[walk.indexOf(id) + 1]);
-  const parent = p.parent && window.AX_PAGES[p.parent];
   // 업무 후보 찾기와 업무 선정 기준은 증류 데이터에 들어 있지만 화면에서는 1단계 선정이다
-  const pick = id === "find" || id === "criteria", stageName = pick ? "선정" : pageStageName(stage);
-  const back = parent ? `#p/${p.parent}` : pick ? "#materials-pick" : stage < 5 ? `#materials-${stage < 0 ? "prep" : stage}` : "#materials-5";
-  const backLabel = parent
-    ? `← ${parent.title}${[0, 8].includes((parent.title.charCodeAt(parent.title.length - 1) - 44032) % 28) ? "로" : "으로"} 돌아가기`
-    : stage < 5 ? `← ${stageName}${stage < 0 ? "으로" : " 단계로"} 돌아가기` : "← 처음 화면으로 돌아가기";
+  const pick = id === "find" || id === "criteria";
   const sections = p.sections || [];
   const toc = [
     p.summary ? ["doc-summary", "핵심 요약"] : null,
@@ -919,25 +905,18 @@ function docPage(id) {
     p.mistakes ? ["doc-mistakes", "흔한 실수"] : null,
     p.sources ? ["doc-sources", id === "references" ? "원문 목록" : "근거 자료"] : null,
   ].filter(Boolean);
-  const chips = [
-    p.schedule && p.schedule !== p.tag ? "워크숍 " + p.schedule : "",
-    p.minutes ? p.minutes + "분" : "",
-  ].filter(Boolean);
   const board = boardOf(id);
-  const head = `<small>${stage < 0 ? "시작 전　·　" : ""}${pageText(p.tag)}</small>
-  <h1 tabindex="-1">${p.title.length > 17 ? `<span class="long">${pageText(p.title)}</span>` : pageText(p.title)}${p.en ? ` <span class="title-en" lang="en">${pageText(p.en)}</span>` : ""}</h1>${p.subtitle && !["l00", "loops"].includes(id) ? `<p class="doc-subtitle">${pageText(p.subtitle)}</p>` : ""}
-  ${p.lead ? `<p>${pageText(p.lead)}</p>` : ""}
-  ${heroRow(heroActs[id], chips, p.filmLink ? filmLink(p.filmLink) : "")}`;
+  // 머리에는 제목과 한 줄 설명만 둔다(2026-12-27 사용자 요청)
+  const head = `<h1 tabindex="-1">${p.title.length > 17 ? `<span class="long">${pageText(p.title)}</span>` : pageText(p.title)}</h1>
+  ${p.lead ? `<p>${pageText(p.lead)}</p>` : ""}`;
   // 긴 기준 페이지는 중간에서도 바로 쓰러 갈 수 있게 한다.
   // 업무 선정 기준은 직무기술서로 건너뛰지 않고 채점부터 시작하게 한다.
   const midCta = board === "criteria" ? `<div class="mid-cta"><span>맡기고 싶은 업무 하나를 정해 채점합니다.</span><button type="button" class="cta" data-jump="doc-sec-2">채점 시작하기 ↓</button></div>` : board === "sample" && p.cta ? `<div class="mid-cta"><span>빈 판에 내 업무를 적습니다.</span><a class="cta" href="${pageText(p.cta.href)}">${pageText(p.cta.label)} →</a></div>` : "";
-  const backLink = `<a class="back-design" href="${back}">${backLabel}</a>`;
-  // 영상이 있는 강의(지금은 01강)는 영상을 머리에 올리고 제목을 그 옆에 둔다. 좁은 화면에서는 머리 아래에 놓인다. 00강은 제목 아래에 영상 단추(filmLink)만 둔다.
+  // 영상이 있는 페이지(팔레트, 캔버스, 01강)는 머리의 오른쪽에 영상을, 왼쪽에 제목을 둔다. 좁은 화면에서는 머리 아래에 놓인다.
   const film = p.film ? filmFigure(p.film) : "";
   const at = pick ? 0 : stage >= 0 && stage < 5 ? stage + 1 : -1;
-  const onMap = ["axmap", "loop"].includes(board) && film;
-  return `${onMap ? `<div class="film-on-map${board === "loop" ? " film-left" : ""}">${boardHero(board, backLink + head, at)}${film}</div>` : boardHero(board, backLink + head, at, routeFiles[id])}
-  ${onMap ? "" : film}
+  return `${film ? `<div class="film-on-map film-left">${boardHero(board, head, at)}${film}</div>` : boardHero(board, head, at, routeFiles[id])}
+  ${stageMenu(id)}
   <div class="doc-layout">
     <nav class="doc-toc" aria-label="이 페이지의 목차"><small>목차</small>${tocAll}${toc
       .map(([anchor, label, full], k) => `<button type="button" data-jump="${anchor}"${full && full !== label ? ` title="${pageText(full)}"` : ""}><i>${String(k + 1).padStart(2, "0")}</i><span>${pageText(label)}</span></button>`)
@@ -965,7 +944,7 @@ function docPage(id) {
                 (t, k) =>
                   `<li><label><input type="checkbox" data-doc-check="${id}-${k}" ${docChecks[id + "-" + k] ? "checked" : ""}><span>${pageText(t)}</span></label></li>`,
               )
-              .join("")}</ul>${p.cta?.inCheck ? `<a class="cta check-cta" href="${pageText(p.cta.href)}">${pageText(p.cta.label)} →</a>` : ""}</section>`
+              .join("")}</ul></section>`
           : ""
       }
       ${
@@ -989,9 +968,6 @@ function docPage(id) {
         ${prev ? `<a href="${prev[0]}"><small>← 이전</small>${pageText(prev[1])}</a>` : "<span></span>"}
         ${next ? `<a href="${next[0]}" class="next"><small>다음 →</small>${pageText(next[1])}</a>` : "<span></span>"}
       </div>
-      <div class="bottom"><a href="${back}">${parent ? "← " + parent.title : stage < 5 ? "← " + stageName + " 단계" : "← 처음 화면"}</a>${
-        p.cta && !p.cta.inCheck ? `<a class="cta" href="${pageText(p.cta.href)}">${pageText(p.cta.label)} →</a>` : ""
-      }</div>
     </div>
   </div>`;
 }
@@ -1226,7 +1202,7 @@ function deckPrepSlides() {
     const four = own(".guide-columns.four"), note = own(".guide-note");
     if (four) return [
       make(own("summary").querySelector("strong").innerHTML, own(".answer-lead").innerHTML, [four]),
-      make(note.querySelector("h3").innerHTML, note.querySelector("p").innerHTML, [own(".references")]),
+      make(note.querySelector("h3").innerHTML, "", [note.querySelector(".prep-list"), own(".references")]),
       more && make(more.querySelector("summary").innerHTML, more.querySelector(".more-lead").innerHTML,
         [more.querySelector(".security-guide"), more.querySelector(".guide-note"), more.querySelector(".references")]),
     ].filter(Boolean);

@@ -57,10 +57,6 @@ body.board.board > header :is(.brand, button, a) { color: inherit; }
 .board-title > small { display: block; margin-top: 8px; font: 700 16px/1.4 Pretendard, sans-serif; letter-spacing: 0; color: #d0e0ec; }
 .board-title h1 { margin: 8px 0 12px; font-size: clamp(38px, 4.2vw, 60px); font-weight: 800; line-height: 1.14; letter-spacing: -0.05em; color: #fff; text-wrap: balance; word-break: keep-all; }
 .board-title p { font-size: 17px; line-height: 1.65; color: #fff; text-wrap: pretty; }
-.board-title .back-design, .board-title .file-links :is(a, button) { min-height: 44px; display: inline-flex; align-items: center; padding: 0; font-size: 15px; font-weight: 600; color: #fff; }
-.board-title .file-links { display: flex; justify-content: flex-start; gap: 26px; margin: 0; }
-.board-title .doc-chips { gap: 6px 18px; }
-.board-title .doc-chips li { padding: 0; border: 0; border-radius: 0; background: none; font-size: 15px; font-weight: 600; color: #d2e1ec; }
 
 /* 강의형 두 페이지 */
 .board .doc-layout, .board .board-body { position: relative; margin: 0 var(--gutter); }
@@ -299,7 +295,7 @@ dialog.board-modal .jd-board { margin: 16px 0 22px; }
 .board .mid-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin: 0 0 34px; color: var(--ink); font-size: 17px; }
 .board .mid-cta .cta { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; text-decoration: none; }
 /* 손가락으로 누르기 쉬운 크기 */
-.board .sheet .tools button, .board .back-design { min-height: 44px; }
+.board .sheet .tools button { min-height: 44px; }
 .board .sheet label.check { min-height: 44px; display: flex; align-items: center; }
 .board .prompt-copy { min-height: 44px; padding-inline: 16px; }
 @media (max-width: 760px) {
@@ -400,7 +396,6 @@ dialog.board-modal .jd-board { margin: 16px 0 22px; }
 
 
 /* 준비 단계 세 페이지 */
-.board .doc-subtitle { margin: 0 0 10px; font-size: 20px; font-weight: 700; color: #d0e0ec !important; }
 .board > main .film-figure { width: calc(100% - 2 * var(--gutter)); margin-bottom: 52px; border: 1px solid; border-color: var(--wood); border-radius: 3px; background: var(--grid), var(--paper); box-shadow: 0 34px 50px -26px rgba(1, 4, 6, 0.85); }
 
 /* 큰 도표: 영상 1편의 지도. 주황 칸은 이 과정에서 다루는 부분 한 가지 뜻으로만 쓴다 */
@@ -465,12 +460,6 @@ dialog.board-modal .jd-board { margin: 16px 0 22px; }
 .board > main .guide-note { border: 0; border-radius: 0; background: #dce8f1; color: var(--ink); }
 .board > main .guide-note h3 { color: #1c4f76; }
 
-/* 팔레트의 머리 장면에는 영상 단추만 제목 아래에 둔다 */
-.board-title .film-link { display: flex; align-items: center; gap: 12px; min-height: 44px; margin-top: 8px; padding: 0; font-size: 17px; font-weight: 700; line-height: 1.45; text-align: left; color: #fff; }
-.board-title .film-link i { flex: none; width: 13px; height: 16px; background: #d0e0ec; clip-path: polygon(0 0, 100% 50%, 0 100%); }
-.board-title .film-link small { font: 500 16px/1.4 Pretendard, sans-serif; letter-spacing: 0; color: #d2e1ec; white-space: nowrap; }
-.board-title .film-link:hover { opacity: 1; }
-.board-title .film-link:hover span { text-decoration: underline; text-underline-offset: 5px; }
 /* 영상이 있는 강의(01강)는 머리의 왼쪽에 영상을, 오른쪽에 제목을 둔다 */
 .film-on-map { position: relative; display: flow-root; background: #174161; }
 @media (min-width: 1001px) {
@@ -540,7 +529,6 @@ body:is([data-route="p/l00"], [data-route="p/loops"]) main .doc-checklist { disp
 body:is([data-route="p/l00"], [data-route="p/loops"]) main .doc-checklist li { margin: 0; }
 body:is([data-route="p/l00"], [data-route="p/loops"]) main .doc-checklist label { font-size: 17px; line-height: 1.6; }
 body:is([data-route="p/l00"], [data-route="p/loops"]) main .doc-checklist li:first-child label { border: 2px solid #12324c; background: #f9fbfc; font-size: 19px; }
-body:is([data-route="p/l00"], [data-route="p/loops"]) main .check-cta { display: inline-flex; margin-top: 20px; font-size: 18px; }
 body:is([data-route="p/l00"], [data-route="p/loops"]) main .doc-sec.has-mini { display: block; position: relative; }
 body:is([data-route="p/l00"], [data-route="p/loops"]) main .doc-sec.has-mini > h2 { margin-right: 140px; }
 body:is([data-route="p/l00"], [data-route="p/loops"]) main .doc-sec.has-mini > .ax-mini { position: absolute; top: 24px; right: 32px; width: 112px; margin: 0; }
@@ -589,7 +577,6 @@ body:is([data-route="p/l00"], [data-route="p/loops"]) main .doc-checklist label 
 body:is([data-route="p/l00"], [data-route="p/loops"]) main .doc-link { border-radius: 3px; }
 .board .doc-pager a small { font-size: 15px; }
 .board .doc-pager a { font-size: 18px; }
-body:is([data-route="p/l00"], [data-route="p/loops"]) main .check-cta { word-break: keep-all; }
 body:is([data-route="p/l00"], [data-route="p/loops"]) main .ax-scope .again .ax-stage { visibility: hidden; }
 @media (max-width: 760px) {
   body:is([data-route="p/l00"], [data-route="p/loops"]) main .ax-scope .again .ax-stage { display: none; }
@@ -896,8 +883,6 @@ main .score-fig.frame-fig td.on button::before { content: ""; position: absolute
 @media (max-width: 340px) { main .sc-live strong { font-size: 15px; } }
 /* 팔레트 아래쪽. 왼쪽에 조직 재설계, 오른쪽에 전환 재설계를 두고 이름과 핵심 과제 밑에 질문을 물감 네 칸으로 놓는다 */
 /* 두 프레임워크 페이지의 영문 이름. 제목 오른쪽에 작게 붙이고 좁은 화면에서는 제목 아래로 내린다 */
-.board-title h1 .title-en { margin-left: 10px; font-size: 21px; font-weight: 700; letter-spacing: -0.01em; color: #d0e0ec; white-space: nowrap;  }
-@media (max-width: 760px) { .board-title h1 .title-en { display: block; margin: 6px 0 0; font-size: 17px; line-height: 1.4; } }
 /* 나무 팔레트에 올린 표(노하우 증류하기, 2026-12-25 사용자 결정). 첫 칸의 물감 색은 증류로 얻는 세 가지를 뜻하고, 결과표와 직무기술서로 옮기는 표가 같은 색을 쓴다. */
 .doc-table.wood.wood { --fm-ink: #182936; position: relative; overflow: visible; margin: 20px 0 6px; padding: 22px 142px 28px 26px; border: 2px solid #9fb7c9; border-radius: 4px; background: #d0dee9; box-shadow: none; }
 .doc-table.wood.wood table { width: 100%; min-width: 0; border-collapse: separate; border-spacing: 6px; }
@@ -1400,7 +1385,6 @@ main :is(.course-fig, .doc-table.wood.wood, .prep-wood, .guide-columns.wood):is(
   background: linear-gradient(rgba(214, 232, 245, 0.075) 1px, transparent 1px) 0 0 / 120px 120px, linear-gradient(90deg, rgba(214, 232, 245, 0.075) 1px, transparent 1px) 0 0 / 120px 120px, linear-gradient(rgba(214, 232, 245, 0.035) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, rgba(214, 232, 245, 0.035) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(168deg, #194c72 0%, #143c5b 60%, #11314b 100%);
 }
 .board .board-title > small { color: #e4ca94; }
-.board .board-title .doc-chips li { color: #c6d9e5; }
 body.board.board > header .brand { font: 700 15px/1 Pretendard, sans-serif; letter-spacing: 0.2em; }
 body.board.board > header .outline { border-color: rgba(255, 255, 255, 0.42); border-radius: 10px; }
 /* 목차 */
@@ -1443,38 +1427,38 @@ body[data-route="prep"].board main details.answer > summary small::before { padd
 body[data-route="prep"].board main .guide-note, .board > main .guide-note { border-radius: 10px; }
 /* 좁은 화면에서는 칸마다 점수 조건이 적혀 있으므로 축과 축 이름을 감춘다 */
 @media (max-width: 760px) { main .fit-matrix > :is(.fm-ay, .fm-ax, .fm-hi, .fm-lo, .fm-xhi, .fm-xlo) { display: none; } }
-/* 머리의 단계 필버튼은 맨 위 가운데에 둔다. 오른쪽 책날개와 오른쪽 위 메뉴는 없앴다(2026-12-26 사용자 요청) */
+/* 머리의 단계 필버튼은 오른쪽 위에 둔다(2026-12-27 사용자 요청). 오른쪽 책날개와 오른쪽 위 메뉴는 없앴다(2026-12-26 사용자 요청) */
 body.board.board > header { pointer-events: none; }
 body.board.board > header .brand { pointer-events: auto; }
 body.board.board > header nav { display: none; }
 @media (min-width: 761px) {
   .board :not(.film-left) > .board-hero .board-title { width: min(860px, 100%); }
-  .board .board-title > :is(p, .doc-chips) { max-width: 620px; }
+  .board .board-title > p { max-width: none; }
 }
-.stage-pills { position: absolute; top: 20px; left: 50%; display: flex; gap: 8px; transform: translateX(-50%); }
-.board .stage-pills a { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 18px; border: 1px solid rgba(214, 232, 245, 0.4); border-radius: 100px; color: #fff; font-size: 15px; font-weight: 700; line-height: 1; white-space: nowrap; text-decoration: none; }
+/* 단추 일곱 개의 너비는 가장 긴 단추에 맞춰 모두 같게 하고, 위는 밝고 아래는 두껍게 그려 입체로 보이게 한다. 누르면 두께만큼 내려간다(2026-12-27 사용자 요청) */
+.stage-pills { position: absolute; top: 20px; right: var(--gutter); display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
+.board .stage-pills a { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 18px; border: 1px solid #5b7fa0; border-radius: 100px; background: linear-gradient(#3d6890, #264b6e); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 3px 0 #10283f, 0 7px 12px rgba(5, 18, 32, 0.38); color: #fff; font-size: 15px; font-weight: 700; line-height: 1; white-space: nowrap; text-decoration: none; transition: transform 0.12s, box-shadow 0.12s; }
 .stage-pills small { font: 600 13px/1 Pretendard, sans-serif; letter-spacing: 0; color: #c6d9e5; }
-.board .stage-pills a:hover { opacity: 1; border-color: #fff; background: rgba(255, 255, 255, 0.1); }
-.board .stage-pills a[aria-current] { border-color: #e4ca94; background: #e4ca94; color: #13232f; }
+.board .stage-pills a:hover { opacity: 1; border-color: #a9c3d8; background: linear-gradient(#4a789f, #2f587e); }
+.board .stage-pills a:active { transform: translateY(3px); box-shadow: inset 0 2px 4px rgba(5, 18, 32, 0.35), 0 0 0 #10283f; }
+.board .stage-pills a[aria-current] { border-color: #f0dcae; background: linear-gradient(#f3e0b4, #dcbd7d); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 3px 0 #8d7436, 0 7px 12px rgba(5, 18, 32, 0.38); color: #13232f; }
 .stage-pills a[aria-current] small { color: #3d4a4f; }
 /* 로고와 겹치지 않게 좁아지면 단계 숫자를 빼고, 더 좁으면 로고 아래 한 줄로 놓는다 */
 @media (max-width: 1240px) { .stage-pills small { display: none; } }
 @media (max-width: 1000px) {
-  .stage-pills { position: static; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin: 0 0 14px; transform: none; }
+  .stage-pills { position: static; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; margin: 0 0 14px; }
   .board .stage-pills a { padding: 0; }
   body.board .board-hero.board-hero { display: block; }
   body.board .board-hero.board-hero { padding-top: 72px; }
 }
-/* 머리 오른쪽의 라인아트 세밀화. 머리 높이를 맞춰 페이지를 넘겨도 제목과 그림이 같은 곳에 있게 한다. 휴대폰에서는 돌아가기 링크 오른쪽에 작게 놓아 본문을 밀지 않는다 */
+/* 머리 오른쪽의 라인아트 세밀화. 머리 높이를 맞춰 페이지를 넘겨도 제목과 그림이 같은 곳에 있게 한다. 휴대폰에서는 제목을 가리므로 감춘다 */
 .head-art { display: none; }
-@media (min-width: 380px) and (max-width: 760px) { .head-art { display: block; position: absolute; top: 124px; right: calc(var(--gutter) - 4px); width: 118px; height: auto; pointer-events: none; } }
 @media (min-width: 761px) {
   .board { --art: clamp(270px, 33vw, 460px); }
   .head-art { display: block; position: absolute; right: var(--gutter); bottom: 20px; width: var(--art); height: auto; pointer-events: none; }
   body.board .board-hero:has(.head-art) { align-items: flex-start; min-height: 406px; }
   body.board .board-hero:has(.head-art) .board-title.board-title { width: calc(100% - var(--art) - 48px); max-width: 700px; }
   body.board .board-hero:has(.head-art) .board-title h1 { font-size: clamp(32px, 3.7vw, 54px); white-space: normal; }
-  body.board .board-hero:has(.head-art) .title-en { display: block; margin: 8px 0 0; font-size: 19px; }
 }
 /* 준비 페이지도 다른 페이지와 제목 높이를 맞춘다 */
 @media (min-width: 1000px) {
@@ -1488,18 +1472,12 @@ body.board:not([data-route="p/l00"], [data-route="p/loops"], [data-route="prep"]
 @media (max-width: 760px) { body.board main .deck-open-bar.deck-open-bar { top: 6px; right: 10px; } }
 /* 단추가 놓이는 첫 카드에서는 오른쪽 위 작은 그림을 뺀다 */
 .board .deck-open-bar + .has-art > :is(.doc-art, .sec-art, .art, figure):first-child, .board .deck-open-bar + .has-art > svg:first-child { display: none; }
-/* 머리의 다음 행동 단추와 시간 정보 한 줄 */
-.hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 18px; }
-.board .hero-row .doc-chips { margin: 0; }
-.board .hero-go { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border: 0; border-radius: 8px; background: #fff; color: #123a58; font-size: 16px; font-weight: 700; text-decoration: none; }
-.board .hero-go:hover { opacity: 1; background: #dce8f1; }
 /* 01강 영상 표지는 _ops/film-cover.mjs가 그린 청사진 선화다 */
 .film-on-map .film-play { background: none; }
 .film-on-map .film-play::before { width: 64px; height: 64px; margin: -32px; box-shadow: none; }
 .film-on-map .film-play::after { margin: -13px 0 0 -7px; border-width: 13px 0 13px 22px; }
 /* 좁은 화면에서 목차가 오른쪽으로 더 있다는 표시 */
 .board .doc-toc::after { content: ""; position: sticky; right: 0; flex: none; align-self: stretch; width: 30px; background: linear-gradient(90deg, rgba(238, 244, 248, 0), #eef4f8); pointer-events: none; }
-.board .hero-row .film-link { margin: 0; font-size: 16px; }
 /* 요약이 홀수 개면 마지막 상자를 한 줄로 넓힌다 */
 @media (min-width: 761px) { .board .doc-summary-cards li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 @media (min-width: 1001px) { body.board .board-hero:has(.head-art), .board .film-left .board-hero { min-height: 424px; } }
@@ -1558,7 +1536,8 @@ body.board:not([data-route="p/l00"], [data-route="p/loops"], [data-route="prep"]
   .deck-open-bar .deck-open::after { inset: -7px 0; }
 }
 /* 본문 바탕은 옅은 블루 하나로 통일하고 콘텐츠만 흰 박스에 담는다(2026-12-27 사용자 요청). 슬라이드(.deck-body)에는 걸지 않는다 */
-.board > main { --page: #e6eef5; --box-line: #bccfde; background: var(--page); }
+/* 바탕의 색과 모눈은 첫 화면(home.css의 .forest main)과 같은 값이다(2026-12-27 사용자 요청) */
+.board > main { --page: #e6eef5; --box-line: #c9d8e5; --box-shadow: 0 1px 2px rgba(20, 58, 88, 0.05); background: linear-gradient(rgba(31, 81, 118, 0.055) 1px, transparent 1px) 50% 0 / 120px 120px, linear-gradient(90deg, rgba(31, 81, 118, 0.055) 1px, transparent 1px) 50% 0 / 120px 120px, var(--page); }
 .board > main .doc-body > :is(section.doc-sec, section.doc-summary, section.guide-review, details.answer) { margin: 0 0 60px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
 .board > main .doc-body > section > h2, body[data-route="prep"].board main details.answer[open] > summary { border-color: #b4c8d8; }
 .board > main .doc-body > section.doc-sec > :is(.course-fig, .doc-table.wood.wood, .prep-wood, .guide-columns, .find-fig, .wm-fig, .score-fig, .debate, .axl), .board > main .doc-body details.answer :is(.course-fig, .prep-wood, .guide-columns.wood), .board > main .axm { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
@@ -1654,7 +1633,6 @@ body.board { background: #e6eef5; }
 .board > main .save-row .badge { border-radius: 12px; }
 .board > main .save-row .portrait { margin-bottom: 44px; }
 .badge .spread:first-child b { font-family: Pretendard, sans-serif; font-weight: 800; }
-body:is([data-route="p/l00"], [data-route="p/loops"]).board main .check-cta { display: flex; width: fit-content; margin-left: auto; }
 @media (max-width: 760px) {
   .board .bottom:has(> #condition) { flex-wrap: wrap; justify-content: flex-end; }
   .board #condition { flex: 1 1 100%; }
@@ -1677,3 +1655,57 @@ body.board.board > header .brand i { display: inline-block; font-style: normal; 
 }
 @keyframes seal-turn { to { transform: rotate(1turn); } }
 @keyframes letter-wave { 35% { transform: translateY(-5px); } 70% { transform: translateY(2px); } }
+/* 팔레트와 캔버스의 머리 오른쪽에는 선화 대신 영상을 둔다(2026-12-27 사용자 요청). 제목의 크기와 높이는 선화가 있는 다른 페이지와 맞춘다 */
+.film-on-map .film-figure { overflow: hidden; }
+@media (min-width: 1001px) {
+  body.board:is([data-route="p/l00"], [data-route="p/loops"]) .film-left .board-hero { padding: 96px var(--gutter) 34px; }
+  body.board:is([data-route="p/l00"], [data-route="p/loops"]) .film-left .board-hero .board-title h1 { margin: 8px 0 12px; font-size: clamp(32px, 3.7vw, 54px); }
+}
+/* 영상 제목의 마지막 한 글자가 혼자 떨어지지 않게 한다 */
+.film-on-map .film-figure figcaption strong { text-wrap: balance; word-break: keep-all; }
+/* 콘텐츠 박스는 첫 화면의 카드와 같은 모서리, 선, 그림자로 맞춘다(2026-12-27 사용자 요청) */
+.board > main .doc-body > section > :is(.doc-table:not(.wood), ol:not(.ax-scope, .doc-steps), ul.doc-list, .doc-mistakes, .doc-box, .ink-flow, .ink-loop, .harness-fig, .dg-flow, .dg-layers, .dg-pairs, .dg-stack, .sheet, .start-box, .jd-lead, .ax-rest > section),
+.board > main :is(.doc-steps > li, .dg-cards article, .ax-rest > section, .dg-file-box, .aw-cxo, .axs-band, .axr-band, .doc-summary-cards > li),
+.board > main .jd-editor .sheet.sheet,
+.board > main .doc-body > details.answer:not([open]) > summary { border-color: var(--box-line); border-radius: 14px !important; background: #fbfdfe; box-shadow: var(--box-shadow); }
+/* 머리에는 제목과 한 줄 설명만 두고 그림이나 영상의 가운데 높이에 맞춘다(2026-12-27 사용자 요청) */
+@media (min-width: 1001px) {
+  body.board.board .board-hero.board-hero { align-items: center; padding: 76px var(--gutter) 6px; }
+  body.board.board .board-hero.board-hero .board-title h1 { margin: 0 0 14px; }
+  body.board.board .board-hero.board-hero .board-title h1:has(.long) { font-size: clamp(25px, 2.5vw, 37px); }
+  .board .board-title > p { white-space: nowrap; }
+}
+/* 머리 아래의 단계별 메뉴 */
+.board .stage-menu { position: relative; z-index: 6; display: flex; align-items: center; gap: 22px; padding: 12px var(--gutter); border-bottom: 1px solid #c9d8e5; background: #fbfdfe; }
+.board .stage-menu > b { flex: none; padding: 9px 22px 9px 0; border-right: 1px solid #a9bfd0; color: #174466; font-size: 17px; font-weight: 800; line-height: 1.3; }
+.board .stage-menu > b small { margin-right: 3px; font: inherit; font-weight: 600; color: #1f5c88; }
+.board .stage-menu > div { display: flex; flex: 1; gap: 6px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.board .stage-menu > div::-webkit-scrollbar { display: none; }
+.board .stage-menu a { flex: none; display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 10px; color: var(--ink); font-size: 16px; font-weight: 700; letter-spacing: -0.02em; text-decoration: none; white-space: nowrap; }
+.board .stage-menu a:hover { opacity: 1; background: #dce8f1; }
+.board .stage-menu a[aria-current], .board .stage-menu a[aria-current]:hover { background: #174466; color: #fff; }
+.board .stage-menu a:focus-visible { outline-offset: -3px; }
+/* 목차는 단계별 메뉴와 헷갈리지 않게 채우지 않고 밑줄로 표시한다 */
+.board .doc-toc button[aria-current="true"], .board .doc-toc button[aria-current="true"]:hover { border-radius: 0 !important; background: none; color: #174466; font-weight: 800; box-shadow: inset 0 -2px #174466; }
+.board .doc-toc button[aria-current="true"] i { color: #1f5c88; }
+@media (max-width: 760px) {
+  .board .stage-menu { gap: 10px; padding-block: 8px; padding-right: 0; }
+  .board .stage-menu > b { padding-right: 12px; font-size: 16px; }
+  .board .stage-menu > b small { display: none; }
+  .board .stage-menu a { min-height: 44px; padding: 0 14px; }
+}
+/* 문단만 있는 구역은 그 문단을 박스에 담는다 */
+.board > main .doc-body > section.doc-sec:not(:has(> :not(h2, p, .sec-art, .deck-open-bar))) > p:not(.doc-cite-line) { max-width: none; padding: 20px 24px; border: 1px solid var(--box-line); border-radius: 14px; background: #fbfdfe; box-shadow: var(--box-shadow); }
+@media (max-width: 760px) { .board > main .doc-body > section.doc-sec:not(:has(> :not(h2, p, .sec-art, .deck-open-bar))) > p:not(.doc-cite-line) { padding: 16px; } }
+/* 머리 그림의 가운데를 제목의 가운데와 맞춘다 */
+@media (min-width: 1001px) { .head-art { top: calc(50% + 35px); bottom: auto; transform: translateY(-50%); } }
+
+/* 실습 준비의 설명 불릿(site.js의 prepList). 카드, 안내 상자, 보안 안내, 슬라이드가 함께 쓴다. */
+main .prep-list.prep-list, .deck-body .prep-list.prep-list { display: grid; align-content: start; gap: 8px; margin: 0; padding: 0; list-style: none; word-break: keep-all; }
+.prep-list.prep-list > li { position: relative; margin: 0; padding: 0 0 0 16px; border: 0; background: none; font-size: 16px; line-height: 1.55; color: var(--ink); }
+.prep-list.prep-list > li::before { content: ""; position: absolute; top: .68em; left: 2px; width: 5px; height: 5px; border-radius: 50%; background: #3a6a9a; }
+main .prep-wood.prep-wood .prep-list.prep-list, .deck-body .prep-wood.prep-wood .prep-list.prep-list { padding: 18px 20px; border: 1px solid var(--box-line, #bcd0df); border-radius: 8px; background: #fff; }
+.guide-note > .prep-list.prep-list { margin-top: 8px; }
+.deck-body .prep-list.prep-list { gap: 4px; }
+.deck-body .prep-list.prep-list > li { font-size: 15px; line-height: 1.42; }
+.deck-body .prep-wood.prep-wood .prep-list.prep-list { padding: 10px 14px; }

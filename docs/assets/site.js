@@ -594,27 +594,25 @@ const preparation = [
     type: "사람",
     toc: "누가 하나",
     title: "제가 직접 해 보는 게 좋을까요, 직원에게 맡겨도 될까요?",
-    summary:
-      "첫 업무만큼은 대표가 직접 해 보세요. 그 업무를 잘 아는 실무자 한 명에게 도움을 받으면 됩니다. 두 번째 업무부터는 직원에게 맡겨도 괜찮습니다.",
+    summary: "첫 업무는 대표가 직접 하고, 두 번째 업무부터 직원에게 맡기세요.",
     body: [
-      ["경영자가 직접 할 일", "맡길 업무와 합격 기준을 정하고, 본인 계정으로 에이전트를 실행합니다. 합격 기준은 “원문 링크가 모두 열린다”처럼 예, 아니요로 답할 수 있는 문장으로 적습니다."],
-      ["실무자에게 맡길 일", "실무자는 연습 자료를 모으고, 첫 결과물이 맞는지 대표와 함께 확인합니다. AI를 잘 아는 사람보다 그 업무를 오래 해 온 사람이 좋습니다. 결과가 잘됐는지 판단할 수 있는 사람이어야 하기 때문입니다."],
-      ["직원들에게 미리 할 말", "에이전트를 왜 쓰는지, 어떤 업무까지 맡길지, 아낀 시간은 어디에 쓸지 먼저 설명합니다. 인력 계획을 아직 정하지 않았다면 그대로 말하고, 지킬 수 없는 약속은 하지 않습니다."],
+      ["경영자가 직접 할 일", ["맡길 업무와 합격 기준을 정합니다.", "기준은 예, 아니요로 답할 수 있게 씁니다. 예: “원문 링크가 모두 열린다”", "본인 계정으로 에이전트를 실행합니다."]],
+      ["실무자에게 맡길 일", ["연습 자료를 모읍니다.", "첫 결과물을 대표와 함께 확인합니다.", "AI 전문가보다 그 업무를 오래 한 사람이 좋습니다."]],
+      ["직원들에게 미리 할 말", ["에이전트를 쓰는 이유와 맡길 범위를 알립니다.", "아낀 시간을 어디에 쓸지 설명합니다.", "인력 계획이 미정이면 미정이라고 말합니다."]],
     ],
-    note: ["실무자에게 이렇게 부탁해 보세요", "“이 업무를 처음 맡는 신입에게 꼭 알려 줄 것 세 가지를 적어 주세요.” 실무자의 답은 에이전트에게 줄 업무 지시서(직무기술서)의 첫 재료가 됩니다. 아직 업무를 정하지 못했다면 <a href=\"#p/find\">「업무 후보 찾기」에서 후보를 찾고</a> <a href=\"#p/criteria\">「에이전트 업무 선정 기준」의 채점표로 하나를 고릅니다</a>."],
+    note: ["실무자에게 이렇게 부탁해 보세요", ["“이 업무를 처음 맡는 신입에게 꼭 알려 줄 것 세 가지를 적어 주세요.”", "실무자의 답은 업무 지시서(직무기술서)의 첫 재료가 됩니다.", "아직 업무를 못 정했다면 <a href='#p/find'>업무 후보를 찾고</a> <a href='#p/criteria'>채점표로 하나를 고릅니다</a>."]],
   },
   {
     type: "도구",
     toc: "계정과 모델",
     title: "어떤 요금제와 모델로 시작하면 좋을까요?",
-    summary:
-      "혼자 연습할 때는 Claude Pro 하나면 충분합니다. 모델은 처음에 선택된 것을 그대로 쓰면 됩니다.",
+    summary: "Claude Pro 하나와 처음에 선택된 모델이면 충분합니다.",
     body: [
-      ["혼자 연습할 때", "날마다 직접 실행할 때는 대화에 파일을 붙여 넣으면 됩니다. 정해진 시각에 스스로 실행되게 예약하는 기능은 Pro부터 쓸 수 있습니다. 첫 업무에는 대표 계정 하나만 있으면 됩니다. 실무자는 결과물만 받아 확인하면 되므로 계정이 따로 필요하지 않습니다."],
-      ["직원들과 함께 쓸 때", "여러 명이 함께 쓴다면 접근 권한과 결제를 한곳에서 관리하는 Team이 알맞습니다. 누가 언제 무엇을 했는지 남는 기록(감사 로그)까지 필요하다면 Enterprise를 선택합니다. 요금제는 첫 업무의 효과를 확인한 뒤에 정해도 늦지 않습니다."],
-      ["모델이 여러 개 보일 때", "모델은 답을 만드는 AI의 두뇌이고, Claude에서는 Sonnet이나 Opus 같은 이름으로 표시됩니다. 처음에는 바꾸지 말고 그대로 쓰세요. 첫 결과가 나온 뒤에 같은 자료와 지시문을 다른 모델에 넣어 비교하면 됩니다."],
+      ["혼자 연습할 때", ["대표 계정 하나면 됩니다.", "직접 실행할 때는 대화에 파일을 붙여 넣습니다.", "정해진 시각에 실행하는 예약 기능은 Pro부터 쓸 수 있습니다."]],
+      ["직원들과 함께 쓸 때", ["Team은 접근 권한과 결제를 한곳에서 관리합니다.", "Enterprise는 사용 기록(감사 로그)까지 남깁니다.", "첫 업무의 효과를 확인한 뒤에 골라도 됩니다."]],
+      ["모델이 여러 개 보일 때", ["모델은 답을 만드는 AI의 두뇌입니다. 예: Sonnet, Opus", "처음에는 바꾸지 말고 그대로 씁니다.", "첫 결과가 나오면 같은 자료와 지시문으로 다른 모델과 비교합니다."]],
     ],
-    note: ["회사 계정을 만들기 전에 정할 것", "회사 계정에서 어떤 자료까지 다룰지 정합니다. 담당자가 퇴사했을 때 예약 작업을 끄고 접근 권한을 회수할 사람도 정합니다. 전산 담당자가 없다면 대표가 직접 정합니다."],
+    note: ["회사 계정을 만들기 전에 정할 것", ["회사 계정에서 다룰 자료의 범위", "담당자가 퇴사하면 예약 작업을 끄고 권한을 회수할 사람", "전산 담당자가 없다면 대표가 직접 정합니다."]],
     sources: [
       ["요금제 비교", "https://claude.com/ko/pricing"],
       ["Team", "9266767-what-is-the-team-plan"],
@@ -626,15 +624,14 @@ const preparation = [
     type: "자료",
     toc: "회사 자료",
     title: "우리 회사 자료를 넣어도 괜찮을까요?",
-    summary:
-      "첫 실습에는 회사 자료를 넣지 마세요. 공개 자료나 가상 자료로 일주일 동안 연습한 뒤, 그 결과에 따라 회사 자료를 쓸지 정합니다.",
+    summary: "첫 실습에는 넣지 마세요. 공개 자료나 가상 자료로 일주일 연습한 뒤에 정합니다.",
     body: [
-      ["바로 써도 되는 자료", "외부에 공개된 기사, 공시, 법령, 가격표는 바로 써도 됩니다. 가상 자료도 괜찮지만, 실제 자료를 고치지 말고 처음부터 새로 만들어야 합니다. 고객 자료는 이름을 지웠더라도 첫 실습에 쓰지 않습니다."],
-      ["아직 넣지 않을 자료", "고객 명단, 계약서, 미공개 실적은 아직 넣지 않습니다. 경쟁사의 공개 요금표를 찾아 달라는 요청은 괜찮습니다. 하지만 곧 출시할 우리 제품의 가격과 비교해 달라고 하면 회사 정보를 입력하게 됩니다. 뮤즈나 피클처럼 개인이 가입해 쓰는 다른 AI 서비스에도 넣지 않습니다."],
-      ["회사 자료로 옮기기 전에", "고객과 맺은 비밀 유지 약속에 어긋나지 않는지, 입력한 내용이 AI 학습에 쓰이는지, 얼마나 오래 보관되는지 확인합니다. 하나라도 확인하지 못했다면 넣지 않습니다. 모두 확인했더라도 회사 자료는 연습용 개인 계정이 아니라 회사가 승인한 업무용 계정에서만 다룹니다."],
-      ["실수로 넣었다면", "입력과 공유를 바로 멈추고, 어느 서비스에 언제 무엇을 넣었는지 적습니다. 보안 담당자나 대표에게 곧바로 알리고, 확인을 받은 뒤 그 대화를 지웁니다. 알릴 때 민감한 원문을 메신저로 다시 보내지 않습니다."],
+      ["바로 써도 되는 자료", ["공개된 기사, 공시, 법령, 가격표", "처음부터 새로 만든 가상 자료", "고객 자료는 이름을 지웠더라도 쓰지 않습니다."]],
+      ["아직 넣지 않을 자료", ["고객 명단, 계약서, 미공개 실적", "출시 전 제품의 가격처럼 질문에 섞이는 회사 정보", "개인이 가입한 다른 AI 서비스에도 넣지 않습니다."]],
+      ["회사 자료로 옮기기 전에", ["고객과 맺은 비밀 유지 약속, AI 학습 여부, 보관 기간을 확인합니다.", "하나라도 확인하지 못했다면 넣지 않습니다.", "회사가 승인한 업무용 계정에서만 다룹니다."]],
+      ["실수로 넣었다면", ["입력과 공유를 바로 멈춥니다.", "어느 서비스에 언제 무엇을 넣었는지 적어 보안 담당자나 대표에게 알립니다. 원문은 다시 보내지 않습니다.", "확인을 받은 뒤 대화를 지웁니다."]],
     ],
-    note: ["Claude는 입력한 내용을 학습에 쓰나요?", "Team과 Enterprise에서 입력한 내용은 기본적으로 학습에 쓰이지 않습니다. Pro 같은 개인 요금제에서는 설정에 따라 다르므로, 시작하기 전에 개인정보 설정에서 모델 학습 허용이 꺼져 있는지 확인하세요. 이 설정을 켜 두면 입력한 내용이 학습용으로 최대 5년 동안 보관될 수 있습니다. 어느 요금제든 지운 대화는 30일 안에 서버에서 삭제됩니다. 다만 좋아요나 싫어요 버튼으로 의견을 보낸 대화와 이용 정책 위반으로 분류된 대화는 더 오래 보관됩니다(2026년 12월 25일 확인)."],
+    note: ["Claude는 입력한 내용을 학습에 쓰나요?", ["Team과 Enterprise는 기본적으로 학습에 쓰지 않습니다.", "Pro 같은 개인 요금제는 개인정보 설정에서 모델 학습 허용을 끄세요. 켜 두면 최대 5년 동안 보관될 수 있습니다.", "지운 대화는 30일 안에 서버에서 삭제됩니다. 의견을 보낸 대화와 정책 위반으로 분류된 대화는 더 오래 보관됩니다.", "2026년 12월 25일에 확인한 내용입니다."]],
     sources: [
       ["개인 요금제의 학습 사용", "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training"],
       ["개인 요금제의 보관 기간", "https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data"],
@@ -643,18 +640,18 @@ const preparation = [
     ],
     more: {
       title: "보안 담당자에게 전달할 내용",
-      lead: "대표님은 읽지 않아도 됩니다. 전산이나 보안 담당자가 기밀이 AI로 새어 나가지 않게 막고, 새어 나갔을 때 추적하는 방법을 정리했습니다. 담당자가 없는 작은 회사라면 건너뛰어도 됩니다.",
+      lead: "전산이나 보안 담당자를 위한 내용입니다. 담당자가 없는 작은 회사라면 건너뛰어도 됩니다.",
       controls: [
         {
           title: "사전 차단",
           goal: "기밀 자료가 밖으로 나가지 않게 어떻게 막나요?",
           steps: [
-            ["업무용 계정만 허용합니다", "직원마다 회사 계정을 주고 통합 로그인(SSO)으로 접속하게 합니다. 회사 네트워크에 Claude Enterprise의 Tenant Restrictions를 설정하면 회사가 승인한 조직 계정으로만 접속할 수 있습니다. 다만 회사망 밖에서 쓰는 개인 기기까지 통제하지는 못합니다."],
-            ["외부 전송 전에 막습니다", "회사 밖으로 나가면 안 되는 문서는 회사가 관리하는 기기나 브라우저에 정보 유출 방지(DLP) 정책을 걸어 보호합니다. 승인하지 않은 AI 사이트에 시험용 문서를 첨부하거나 내용을 붙여 넣어, 실제로 차단되는지 확인하세요."],
-            ["모델이 처리하기 전에 검사합니다", "Claude Enterprise의 Inference Hooks를 회사 검사 서버에 연결하면, 모델이 처리하기 전에 프롬프트를 허용하거나 거부할 수 있습니다. 다만 검사는 요청이 Claude 서비스에 도착한 뒤에 이뤄집니다. 파일을 검사하는 기능과 검사 서버가 멈췄을 때 요청을 차단하는 기능은 따로 설정해야 합니다."],
+            ["업무용 계정만 허용합니다", ["직원마다 회사 계정을 주고 통합 로그인(SSO)으로 접속하게 합니다.", "Claude Enterprise의 Tenant Restrictions로 회사 네트워크에서는 승인한 조직 계정만 접속하게 합니다.", "회사망 밖의 개인 기기는 통제하지 못합니다."]],
+            ["외부 전송 전에 막습니다", ["회사가 관리하는 기기나 브라우저에 정보 유출 방지(DLP) 정책을 겁니다.", "승인하지 않은 AI 사이트에 시험용 문서를 넣어 실제로 차단되는지 확인합니다."]],
+            ["모델이 처리하기 전에 검사합니다", ["Claude Enterprise의 Inference Hooks를 회사 검사 서버에 연결해 프롬프트를 허용하거나 거부합니다.", "검사는 요청이 Claude 서비스에 도착한 뒤에 이뤄집니다.", "파일 검사와 검사 서버가 멈췄을 때의 차단은 따로 설정합니다."]],
           ],
           example: "글로벌 제조사의 문서 업로드 차단",
-          story: "보안 업체 Proofpoint가 회사 이름을 밝히지 않고 공개한 고객 사례입니다. 이 제조사는 생성형 AI 보안 체계를 구축하는 동안, 직원이 승인받지 않은 생성형 AI 앱에 문서를 올리지 못하도록 기존 DLP로 막았습니다.",
+          story: ["보안 업체 Proofpoint가 회사 이름을 밝히지 않고 공개한 고객 사례입니다.", "승인받지 않은 생성형 AI 앱에 문서를 올리지 못하도록 기존 DLP로 막았습니다."],
           source: "Proofpoint 고객 사례",
           url: "https://www.proofpoint.com/us/customer-stories/global-manufacturer",
         },
@@ -662,17 +659,17 @@ const preparation = [
           title: "사후 추적",
           goal: "누가 언제 어떤 내용을 주고받았나요?",
           steps: [
-            ["계정과 시각을 확인합니다", "Claude Enterprise의 조직 소유자는 조직 설정 → Data and privacy → Export logs에서 감사 로그를 받습니다. 파일 업로드 같은 이벤트에 남은 사용자 정보와 시각을 사내 로그인 기록과 대조합니다. 대화 ID가 있으면 그 대화만 조사할 수 있습니다."],
-            ["필요한 대화만 조사합니다", "Enterprise에서는 Compliance API가 지원하는 대화와 파일을 조회할 수 있습니다. Team과 Enterprise의 조직 대표 소유자는 Export Data로 조직 데이터를 내려받을 수도 있습니다. 이 데이터에는 조직 전체의 대화가 포함될 수 있지만, 내보내기 전에 삭제한 메시지는 들어 있지 않습니다."],
-            ["노출 범위와 후속 조치를 기록합니다", "보안 담당자는 어떤 정보를 입력했는지, 어떤 파일을 첨부했는지, 외부에 공유했는지를 나눠 기록합니다. 더 공유되지 않게 막고, 노출된 인증키는 교체합니다. 계속 점검해야 한다면 사내 보안 관제 시스템(SIEM)과 연동해 의심스러운 활동이 있을 때 알림을 받습니다."],
+            ["계정과 시각을 확인합니다", ["Claude Enterprise의 조직 소유자가 조직 설정의 Data and privacy에서 Export logs로 감사 로그를 받습니다.", "사용자 정보와 시각을 사내 로그인 기록과 대조합니다.", "대화 ID가 있으면 그 대화만 조사할 수 있습니다."]],
+            ["필요한 대화만 조사합니다", ["Enterprise는 Compliance API가 지원하는 대화와 파일을 조회합니다.", "Team과 Enterprise의 조직 대표 소유자는 Export Data로 조직 데이터를 내려받습니다.", "조직 전체의 대화가 포함될 수 있고, 내보내기 전에 삭제한 메시지는 빠집니다."]],
+            ["노출 범위와 후속 조치를 기록합니다", ["입력한 정보, 첨부한 파일, 외부 공유 여부를 나눠 기록합니다.", "추가 공유를 막고 노출된 인증키를 교체합니다.", "계속 점검하려면 보안 관제 시스템(SIEM)과 연동해 알림을 받습니다."]],
           ],
           example: "삼성전자의 소스 코드 입력 사건",
-          story: "2023년 블룸버그 보도에 따르면, 삼성전자는 직원들이 민감한 소스 코드를 ChatGPT에 올린 사실을 확인하고 일부 부문에서 생성형 AI 사용을 제한했습니다. 회사가 어떤 로그로 이 사실을 확인했는지는 보도에 나오지 않습니다.",
+          story: ["직원들이 민감한 소스 코드를 ChatGPT에 올린 사실을 확인하고, 일부 부문에서 생성형 AI 사용을 제한했습니다.", "어떤 로그로 확인했는지는 보도에 나오지 않습니다."],
           source: "블룸버그 보도 · 2023년 5월",
           url: "https://news.bloomberglaw.com/ip-law/samsung-bans-staffs-ai-use-after-spotting-chatgpt-data-leak-2",
         },
       ],
-      note: ["대화 원문은 누가 열람하나요?", "승인받은 담당자만 조사에 필요한 원문을 열람하게 하세요. 기록은 회사 조직 계정에서만 수집하고, 수집 목적과 열람 승인자, 보관 기한, 삭제 절차를 정해 직원에게 미리 알립니다. 경보에는 사건 번호와 위반 유형만 표시합니다. 직원이 따로 쓰는 개인 계정의 대화는 조직 데이터를 내보내도 포함되지 않습니다."],
+      note: ["대화 원문은 누가 열람하나요?", ["승인받은 담당자만 조사에 필요한 원문을 열람합니다.", "수집 목적, 열람 승인자, 보관 기한, 삭제 절차를 정해 직원에게 미리 알립니다.", "경보에는 사건 번호와 위반 유형만 표시합니다.", "기록은 회사 조직 계정에서만 수집합니다. 직원의 개인 계정 대화는 포함되지 않습니다."]],
       sources: [
         ["조직 계정 접속 제한", "13198485-enforce-network-level-access-control-with-tenant-restrictions"],
         ["Inference Hooks", "16059458-inference-hooks-overview"],
@@ -689,27 +686,25 @@ const preparation = [
   {
     type: "권한과 책임",
     title: "AI가 실수로 메일을 보내면 책임은 누구에게 있을까요?",
-    summary:
-      "일을 맡긴 대표와 회사가 책임집니다. 그래서 첫 업무에서는 에이전트에게 자료 읽기와 초안 작성까지만 허용하고, 밖으로 내보내는 일은 사람이 합니다.",
+    summary: "맡긴 대표와 회사가 책임집니다. 그래서 첫 업무에서는 읽기와 초안 작성까지만 허용합니다.",
     body: [
-      ["보내는 도구를 연결하지 않습니다", "메일 발송, 파일 삭제, 결제에 쓰는 도구는 에이전트에 연결하지 않습니다. 지침에 “보내지 마세요”라고 적는 것만으로는 부족합니다. 메일 도구를 연결하지 않으면 에이전트가 실수로도 메일을 보낼 수 없습니다."],
-      ["확인할 사람을 이름으로 정합니다", "첫 결과물은 대표와 실무자가 함께 검토하고, 그다음부터는 한 사람이 맡아 매일 검토합니다. 결과물을 외부에 공유해도 되는지 승인할 사람도 정합니다. 담당자는 부서가 아니라 사람 이름으로 적습니다."],
-      ["멈추는 방법을 미리 정합니다", "누가 예약 작업을 끄고 어떻게 수작업으로 돌아갈지, 시작하기 전에 적어 둡니다. 잘못된 결과물이 밖으로 나갔다면 먼저 작업을 멈추고, 받은 사람에게 바로잡은 내용을 알립니다."],
+      ["보내는 도구를 연결하지 않습니다", ["메일 발송, 파일 삭제, 결제 도구는 연결하지 않습니다.", "“보내지 마세요”라는 지침만으로는 부족합니다.", "도구가 없으면 실수로도 보낼 수 없습니다."]],
+      ["확인할 사람을 이름으로 정합니다", ["첫 결과물은 대표와 실무자가 함께 검토합니다.", "그다음부터는 한 사람이 매일 검토합니다.", "외부 공유를 승인할 사람도 부서가 아닌 이름으로 적습니다."]],
+      ["멈추는 방법을 미리 정합니다", ["예약 작업을 끌 사람과 수작업으로 돌아갈 방법을 적어 둡니다.", "잘못된 결과물이 나갔다면 작업부터 멈춥니다.", "받은 사람에게 바로잡은 내용을 알립니다."]],
     ],
-    note: ["직무기술서에는 이렇게 적습니다", "하면 안 되는 일(금지선) 칸에는 “자동으로 발송하지 않는다. 원문에서 확인하지 못한 수치는 뺀다”라고 적습니다. 언제 멈출지(종료 규칙) 칸에는 “원문이 열리지 않으면 멈추고 결과에 이유를 남긴다”라고 적습니다."],
+    note: ["직무기술서에는 이렇게 적습니다", ["금지선(하면 안 되는 일): “자동으로 발송하지 않는다. 원문에서 확인하지 못한 수치는 뺀다.”", "종료 규칙(언제 멈출지): “원문이 열리지 않으면 멈추고 결과에 이유를 남긴다.”"]],
   },
   {
     type: "비용",
     toc: "비용과 시간",
     title: "한번 해 보는 데 비용과 시간은 얼마나 들까요?",
-    summary:
-      "계정 하나로 시작하면 한 달에 22달러가 듭니다. 준비에는 두 시간쯤 걸립니다. 실행하는 일주일 동안에는 매일 기록에 10분을 쓰고, 결과물을 검토하는 시간이 따로 필요합니다.",
+    summary: "한 달에 22달러, 준비에 두 시간쯤 듭니다.",
     body: [
-      ["구독료", "Claude Pro를 월별로 결제하면 부가세 10%를 포함해 한 달에 22달러입니다. Team 기본 좌석은 미국 기준으로 1인당 월 25달러이고, 세금은 별도입니다. Team은 두 명부터 가입할 수 있습니다. 2026년 12월 25일에 확인한 금액이므로 결제하기 전에 다시 확인하세요."],
-      ["준비와 실행에 드는 시간", "업무 후보를 찾고 채점하는 데 35분, 담당자의 노하우를 정리하는 데 40분, 업무 지시서(직무기술서)를 쓰는 데 30분, 이 지시서를 에이전트가 매번 따를 작업 지침(스킬)으로 바꾸는 데 10분쯤 걸립니다. 가입하고 자료를 모으는 시간은 여기에 넣지 않았습니다. 첫 주에는 아끼는 시간보다 들이는 시간이 더 많을 수 있습니다."],
-      ["미리 정할 상한", "한 달에 최대 얼마를 쓸지, 하루에 최대 몇 분을 검토에 쓸지 정합니다. 유료 요금제에도 사용 한도가 있어서, 한도를 넘기면 추가 비용이 생길 수 있습니다. 첫 업무는 월별 결제로 시작하는 편이 안전합니다."],
+      ["구독료", ["Claude Pro: 월 22달러(월별 결제, 부가세 10% 포함)", "Team 기본 좌석: 미국 기준 1인당 월 25달러(세금 별도, 두 명부터)", "2026년 12월 25일에 확인한 금액입니다. 결제 전에 다시 확인하세요."]],
+      ["준비와 실행에 드는 시간", ["업무 후보 찾기와 채점 35분, 노하우 정리 40분", "직무기술서 쓰기 30분, 작업 지침(스킬)으로 바꾸기 10분", "실행하는 일주일은 매일 기록 10분과 검토 시간이 듭니다.", "가입과 자료 수집 시간은 따로 듭니다."]],
+      ["미리 정할 상한", ["한 달에 쓸 최대 금액을 정합니다.", "하루에 검토할 최대 시간을 정합니다.", "사용 한도를 넘기면 추가 비용이 생길 수 있으니 월별 결제로 시작합니다."]],
     ],
-    note: ["시작하기 전에 꼭 재 둘 숫자", "사람이 그 업무를 한 번 하는 데 몇 분이 걸리는지 재서, 직무기술서의 1회 소요 시간 칸에 적으세요. 이 숫자가 없으면 나중에 시간이 얼마나 줄었는지 비교할 수 없습니다."],
+    note: ["시작하기 전에 꼭 재 둘 숫자", ["사람이 그 업무를 한 번 하는 데 걸리는 시간을 잽니다.", "직무기술서의 1회 소요 시간 칸에 적습니다. 나중에 줄어든 시간을 비교할 기준입니다."]],
     sources: [
       ["요금제와 가격", "https://claude.com/ko/pricing"],
       ["Team 가격", "9266767-what-is-the-team-plan"],
@@ -720,23 +715,24 @@ const preparation = [
     toc: "효과와 중단",
     tones: ["t3", "t2", "t4"],
     title: "효과는 어떻게 확인할까요? 기대에 못 미치면 멈춰도 될까요?",
-    summary:
-      "기대에 못 미치면 멈춰도 됩니다. 쉬는 날을 빼고 일주일 동안 실행하세요. 그런 다음 합격한 날이 며칠인지, 사람이 쓴 시간이 줄었는지, 에이전트가 하면 안 되는 일(금지선)을 하지 않았는지 확인하고 정합니다.",
+    summary: "멈춰도 됩니다. 평일 5일 동안 실행한 뒤 합격한 날, 줄어든 시간, 금지선(하면 안 되는 일)을 확인하고 정합니다.",
     body: [
-      ["더 맡길 때", "실행한 날마다 합격했고, 사람이 쓴 시간이 절반 이하로 줄었고, 금지선을 한 번도 어기지 않았다면 더 맡깁니다. 그 전에 결과를 대신 검사하는 에이전트(검수 에이전트)도 시험해야 합니다. 검수 에이전트는 검증 단계에서 만드니 지금은 몰라도 됩니다."],
-      ["고쳐서 다시 할 때", "더 맡기기에는 부족하지만 멈출 정도는 아니라면 원인을 고치고 일주일 더 실행합니다. 다섯 번 가운데 네 번만 합격했거나, 모두 합격했지만 시간이 절반까지 줄지 않은 경우가 그렇습니다."],
-      ["멈출 때", "합격한 날이 절반 이하이거나 사람이 쓴 시간이 줄지 않았다면 멈춥니다. 금지선을 한 번이라도 어겼다면 숫자가 좋아도 일단 멈춥니다. 같은 일이 다시 생기지 않게 원인을 고친 뒤, 다시 시작할지 정합니다."],
+      ["더 맡길 때", ["실행한 날마다 합격했습니다.", "사람이 쓴 시간이 절반 이하로 줄었습니다.", "금지선을 한 번도 어기지 않았습니다.", "검증 단계에서 만들 검수 에이전트의 시험도 마쳐야 합니다."]],
+      ["고쳐서 다시 할 때", ["절반 넘게 합격했지만 불합격한 날이 있습니다. 예: 5일 가운데 4일", "또는 모두 합격했지만 시간이 절반까지 줄지 않았습니다.", "원인을 고치고 일주일 더 실행합니다."]],
+      ["멈출 때", ["합격한 날이 절반 이하입니다.", "또는 사람이 쓴 시간이 줄지 않았습니다.", "금지선을 한 번이라도 어겼다면 숫자가 좋아도 멈춥니다.", "원인을 고친 뒤 다시 시작할지 정합니다."]],
     ],
-    note: ["계산 예시 · 가상 수치", "직접 하면 30분이 걸리지만, 에이전트에게 맡기면 검토하고 고치는 데 12분만 쓰는 업무가 있다고 가정합니다. 합격한 날에는 18분을 아끼므로, 평일 5일 모두 합격하면 90분을 아낍니다. 네 번만 합격하면 아낀 시간은 72분이고, 여기서 불합격한 날 검토에 쓴 12분을 빼면 60분이 남습니다. 매일 기록에 쓰는 10분은 실습할 때만 필요한 시간이라 계산에 넣지 않습니다."],
+    note: ["계산 예시 · 가상 수치", ["직접 하면 30분, 에이전트에게 맡기면 검토와 수정에 12분이 듭니다. 합격한 날마다 18분을 아낍니다.", "5일 모두 합격하면 90분을 아낍니다.", "4일만 합격하면 72분에서 불합격한 날의 검토 12분을 빼고 60분을 아낍니다.", "실습할 때만 쓰는 기록 시간 10분은 넣지 않았습니다."]],
   },
 ];
+// 실습 준비의 설명은 문단 대신 짧은 불릿으로 쓴다(2026-12-27 사용자 요청).
+const prepList = (items) => `<ul class="prep-list">${items.map((t) => `<li>${t}</li>`).join("")}</ul>`;
 function securityGuide(controls) {
   return `<div class="security-guide">${controls.map(c => `
     <section>
       <h3>${c.title}</h3><p class="control-goal">${c.goal}</p>
-      <ol>${c.steps.map(([heading, text]) => `<li><h4>${heading}</h4><p>${text}</p></li>`).join("")}</ol>
+      <ol>${c.steps.map(([heading, text]) => `<li><h4>${heading}</h4>${prepList(text)}</li>`).join("")}</ol>
       <div class="control-case">
-        <h4>실제 사례 · ${c.example}</h4><p>${c.story}</p>
+        <h4>실제 사례 · ${c.example}</h4>${prepList(c.story)}
         <a href="${c.url}" target="_blank" rel="noopener noreferrer">${c.source} ↗</a>
       </div>
     </section>`).join("")}</div>`;
@@ -755,8 +751,8 @@ function references(sources) {
 }
 // 답변 카드는 강의 커리큘럼과 같은 나무 팔레트에 올린다. 색에 뜻이 있는 질문만 tones로 물감을 정한다(판단: 강철색은 확대, 금색은 유지, 짙은 남색은 중단).
 const prepPalette = (cards, tones = ["t1", "t2", "t3", "t4"]) =>
-  `<div class="guide-columns prep-wood wood${cards.length === 4 ? " four" : ""}">${cards.map(([h, t], i) => `<div><h3 class="${tones[i]}">${fmDaub(i)}<span>${h}</span></h3><p>${t}</p></div>`).join("")}</div>`;
-const guideNote = ([h, t]) => `<div class="guide-note"><h3>${h}</h3><p>${t}</p></div>`;
+  `<div class="guide-columns prep-wood wood${cards.length === 4 ? " four" : ""}">${cards.map(([h, t], i) => `<div><h3 class="${tones[i]}">${fmDaub(i)}<span>${h}</span></h3>${prepList(t)}</div>`).join("")}</div>`;
+const guideNote = ([h, t]) => `<div class="guide-note"><h3>${h}</h3>${prepList(t)}</div>`;
 function question(i) {
   const q = preparation[i];
   return `<details class="answer" id="doc-sec-${i}" ${i === 0 ? "open" : ""}>
@@ -800,11 +796,9 @@ const questions = roles.flatMap(([role, en, pairs]) =>
 const serial = (n) => String(n + 1).padStart(2, "0");
 window.AX_FRAMEWORK = { roles, questions, courseScope };
 function prepPage() {
-  return `${boardHero("ready", `<a class="back-design" href="#materials-prep">← 오리엔테이션으로 돌아가기</a>
-  <small>시작 전　·　실습 점검</small><h1 tabindex="-1">실습 준비</h1>
-  <p class="doc-subtitle">시작하기 전에 CEO가 궁금해하는 점</p>
-  <p>에이전트에게 일을 맡기기 전에 담당자, 계정, 자료, 권한, 비용을 정합니다.</p>
-  ${heroRow(["누가 할지 정하기", 0])}`, -1, "practice-prep")}
+  return `${boardHero("ready", `<h1 tabindex="-1">실습 준비</h1>
+  <p>에이전트에게 일을 맡기기 전에 담당자, 계정, 자료, 권한, 비용을 정합니다.</p>`, -1, "practice-prep")}
+  ${stageMenu("prep")}
   <div class="doc-layout prep-layout">
     <nav class="doc-toc" aria-label="이 페이지의 목차"><small>목차</small>${tocAll}${preparation
       .map((q, i) => `<button type="button" data-jump="doc-sec-${i}"><i>${serial(i)}</i><span>${q.toc || q.type}</span></button>`)
@@ -814,14 +808,13 @@ function prepPage() {
       ${preparation.map((_, i) => question(i)).join("")}
       <section class="doc-sec guide-review" id="doc-sec-${preparation.length}" tabindex="-1">
         <h2>앞에서 배운 내용을 실제 업무에는 어떻게 쓸까요?</h2>
-        <p>매일 아침 산업 뉴스 브리핑을 에이전트에게 맡긴다면, 선행 과정에서 배운 세 가지는 이렇게 씁니다.</p>
+        <p>매일 아침 산업 뉴스 브리핑을 맡긴다면 이렇게 씁니다.</p>
         ${prepPalette([
-          ["어디까지 허용할까 <small>하네스</small>", "공개 기사와 공시만 읽게 합니다. 메일 도구는 연결하지 않고, 발송은 사람이 합니다."],
-          ["어떤 순서와 기준으로 할까 <small>스킬</small>", "겹치는 기사를 빼고 세 건을 골라 요약하게 합니다. 요약에는 발행일과 원문 링크를 붙이고, 숫자는 원문과 대조하게 합니다."],
-          ["언제 시작하고 멈출까 <small>루프</small>", "매일 오전 9시에 시작하게 합니다. 원문이 열리지 않으면 작업을 멈추고 결과에 이유를 적게 합니다. 사람이 고친 내용은 다음 지침에 반영합니다."],
+          ["어디까지 허용할까 <small>하네스</small>", ["공개 기사와 공시만 읽게 합니다.", "메일 도구는 연결하지 않습니다.", "발송은 사람이 합니다."]],
+          ["어떤 순서와 기준으로 할까 <small>스킬</small>", ["겹치는 기사를 빼고 세 건을 요약하게 합니다.", "발행일과 원문 링크를 붙이게 합니다.", "숫자는 원문과 대조하게 합니다."]],
+          ["언제 시작하고 멈출까 <small>루프</small>", ["매일 오전 9시에 시작하게 합니다.", "원문이 열리지 않으면 멈추고 이유를 적게 합니다.", "사람이 고친 내용은 다음 지침에 반영합니다."]],
         ])}
       </section>
-      <div class="bottom"><a href="#materials-prep">← 오리엔테이션 단계</a><a class="cta" href="#p/l00">다음, 에이전트 경영 팔레트 →</a></div>
     </div>
   </div>`;
 }
@@ -849,15 +842,16 @@ const cardMinutes = {
   "근거 자료": 10,
 };
 // 90일 뒤 다시 평가하기는 과정이 끝난 뒤의 일이라 과정 밖 약 3시간에 넣지 않는다.
-// 영상 두 편. 1편은 에이전트 경영 팔레트의 제목 아래와 첫 화면의 오리엔테이션 단계에, 2편은 01강 맨 위와 직무기술서 쓰기, 첫 화면의 증류 단계에 둔다.
+// 영상 세 편. 3편(업무 캔버스)은 에이전트 업무 캔버스의 머리 오른쪽에 둔다. 1편은 에이전트 경영 팔레트의 머리 오른쪽과 첫 화면의 오리엔테이션 단계에, 2편은 01강 맨 위와 직무기술서 쓰기, 첫 화면의 증류 단계에 둔다.
 // 1편은 2026-12-26에 팔레트(4대 의제, 16가지 질문)를 설명하는 새 판으로 바꿨다.
 const films = {
   1: { id: "VmIvbHvCPrE", title: "조직이 답할 열여섯 가지 질문", time: "2분 16초", about: "사업, 업무, 조직, 전환 재설계를 숲길에서 차례로 만나고, 업무 재설계의 네 가지 질문에서 시작합니다." },
   2: { id: "apoOakRLyjs", title: "에이전트 직무기술서", time: "2분 28초", about: "AI 산업 뉴스 브리핑을 예로 들어 직무기술서를 한 칸씩 채웁니다." },
+  3: { id: "qB_JOqHQOQw", title: "AI에게 일을 맡기기 전에 채우는 한 장", time: "1분 23초", about: "뉴스 브리핑을 예로 들어 에이전트 업무 캔버스를 한 칸씩 채우고, 결과가 어긋났을 때 돌아갈 단계를 정합니다." },
 };
 // 영상은 유튜브에서 재생한다. 누르기 전에는 포스터만 보이고 유튜브에 접속하지 않는다.
 const filmPlayer = (n) =>
-  `<iframe class="film-player" src="https://www.youtube-nocookie.com/embed/${films[n].id}?autoplay=1&playsinline=1&rel=0&hl=ko&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" title="영상 ${n}편, ${films[n].title}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  `<iframe class="film-player" src="https://www.youtube-nocookie.com/embed/${films[n].id}?autoplay=1&playsinline=1&rel=0&hl=ko&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" title="영상, ${films[n].title}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
 // 자막이 영상에 새겨져 있어 유튜브 자동 자막이 켜지면 글자가 겹친다. 재생을 시작할 때 한 번만 끄고, 그 뒤에는 보는 사람이 자막 단추로 켤 수 있다.
 const filmHost = "https://www.youtube-nocookie.com";
 document.addEventListener("load", (e) => {
@@ -883,11 +877,11 @@ function filmOutside(n) {
 }
 function filmFigure(n) {
   const f = films[n];
-  return `<figure class="film-figure"><div class="film-frame"><img src="assets/film/film-${n}${n === 2 ? "-line.svg" : ".webp"}" width="1600" height="900" alt=""><button type="button" class="film-play" data-film="${n}" aria-label="영상 ${n}편 재생, ${f.title}"></button></div><figcaption><b>${n === 2 ? "두" : "첫"} 번째 영상</b><strong>${f.title}</strong><span>${f.about}</span><em>${f.time}</em></figcaption></figure>`;
+  return `<figure class="film-figure"><div class="film-frame"><img src="assets/film/film-${n}${n === 2 ? "-line.svg" : ".webp"}" width="1600" height="900" alt=""><button type="button" class="film-play" data-film="${n}" aria-label="영상 재생, ${f.title}"></button></div><figcaption><b>영상</b><strong>${f.title}</strong><span>${f.about}</span><em>${f.time}</em></figcaption></figure>`;
 }
 function filmTicket(n) {
   const f = films[n];
-  return `<button type="button" class="film-ticket" data-action="film${n}"><span class="film-still"><img src="assets/film/film-${n}${n === 2 ? "-line.svg" : ".webp"}" width="1280" height="720" alt="" loading="lazy" decoding="async"></span><span class="film-name"><small>${n === 2 ? "두" : "첫"} 번째 영상, ${f.time}</small><strong>${f.title}</strong></span></button>`;
+  return `<button type="button" class="film-ticket" data-action="film${n}"><span class="film-still"><img src="assets/film/film-${n}${n === 2 ? "-line.svg" : ".webp"}" width="1280" height="720" alt="" loading="lazy" decoding="async"></span><span class="film-name"><small>영상, ${f.time}</small><strong>${f.title}</strong></span></button>`;
 }
 function openFilm(n) {
   if (filmOutside(n)) return;
@@ -1164,9 +1158,9 @@ const heroActions = (task) => nextAction(task) + button("sample", "샘플 보기
 // 상세 페이지의 머리. 왼쪽 종이에 제목, 오른쪽 책날개에 이 단계의 산출물과 다음 페이지를 둔다.
 // 산출물을 직접 만드는 작업 화면은 제목이 곧 산출물이라 done(이 단계를 마치는 조건)을 적는다.
 // 머리의 단계 필버튼. at은 지금 페이지의 단계(0 선정 ~ 5 개선)이고, 준비와 참고 페이지는 켜진 단추가 없다(2026-12-26 사용자 요청).
-const stagePills = [["pick", "선정"], ["0", "증류"], ["1", "채용"], ["2", "실행"], ["3", "검증"], ["4", "개선"]];
+const stagePills = [["prep", "준비"], ["pick", "선정"], ["0", "증류"], ["1", "채용"], ["2", "실행"], ["3", "검증"], ["4", "개선"]];
 // 머리 오른쪽의 라인아트 세밀화. 페이지마다 한 장이고 _ops/heads.mjs가 만든다. 01강은 그 자리에 영상이 있어 그림이 없다.
-const headArt = (file) => (file ? `<img class="head-art" src="assets/heads/${file}.svg" alt="" width="520" height="320" />` : "");
+const headArt = (file) => (file ? `<img class="head-art" src="assets/heads/${file}.svg?v=3" alt="" width="520" height="320" />` : "");
 const stageFiles = ["job-description", "skill", "trial-log", "reviewer-agent", "operating-plan"];
 // 좁은 화면에서 목차를 모두 펼치는 단추
 const tocAll = '<button type="button" class="toc-all" aria-expanded="false">목차</button>';
@@ -1174,14 +1168,28 @@ document.addEventListener("click", (e) => {
   const toc = e.target.closest?.(".doc-toc"), all = toc?.querySelector(".toc-all");
   if (all) all.setAttribute("aria-expanded", String(toc.classList.toggle("open", e.target.closest(".toc-all") ? !toc.classList.contains("open") : false)));
 });
-// 머리의 다음 행동 단추와 시간 정보 한 줄
-function heroRow(act, chips = [], extra = "") {
-  const go = !act ? "" : typeof act[1] === "number" ? `<button type="button" class="hero-go" data-jump="doc-sec-${act[1]}">${act[0]} ↓</button>` : `<a class="hero-go" href="${act[1]}">${act[0]} →</a>`;
-  return go || chips.length ? `<div class="hero-row">${go}${chips.length ? `<ul class="doc-chips">${chips.map((c) => `<li>${c}</li>`).join("")}</ul>` : ""}${extra}</div>` : "";
+// 머리 아래의 메뉴. 지금 단계에 속한 페이지를 첫 화면의 카드 순서대로 잇고 보고 있는 페이지를 채워서 표시한다(2026-12-27 사용자 요청)
+const stageMenus = [
+  ["준비", ["curriculum", "강의 커리큘럼"], ["prep", "실습 준비"], ["l00", "경영 팔레트"], ["loops", "업무 캔버스"]],
+  ["선정", ["find", "업무 후보 찾기"], ["criteria", "업무 선정 기준"]],
+  ["증류", ["distill", "노하우 증류하기"], ["design", "직무기술서"], ["sample", "직무기술서 샘플"]],
+  ["채용", ["l01", "루프의 요건"], ["l02", "스킬 생성"], ["l03", "첫 실행"], ["l04", "2차 실행"], ["convert", "스킬로 변환"], ["hire", "내 스킬"]],
+  ["실행", ["l05", "루프 설정"], ["runcheck", "작동 여부 확인"], ["rubric", "결과물 평가 기준"], ["trial", "수습 일지"], ["troubleshoot", "루프가 멈췄을 때"]],
+  ["검증", ["l06", "심화 과제 리뷰"], ["l07", "검수 에이전트 구성"], ["l08", "연결과 시험 실행"], ["reviewer", "검수 에이전트 만들기"], ["review", "검수 기준과 결과"]],
+  ["개선", ["l09", "위임 범위 결정"], ["l10", "발표와 마무리"], ["plan", "운영 계획서"], ["reassess", "90일 뒤 다시 평가"]],
+  ["참고", ["glossary", "위임 용어"], ["references", "근거 자료"]],
+];
+function stageMenu(id) {
+  const i = stageMenus.findIndex(([, ...list]) => list.some(([x]) => x === id));
+  if (i < 0) return "";
+  const [name, ...list] = stageMenus[i];
+  return `<nav class="stage-menu" aria-label="${name} 단계의 페이지"><b>${i && i < 7 ? `<small>${i}단계</small> ` : ""}${name}</b><div>${list.map(([x, label]) => `<a href="${window.AX_PAGES[x] ? "#p/" : "#"}${x}"${x === id ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</div></nav>`;
 }
 function boardHero(name, html, at = -1, art = "") {
-  const pills = stagePills.map(([id, label], i) => `<a href="#materials-${id}"${i === at ? ' aria-current="step"' : ""}><small>${i + 1}단계</small>${label}</a>`).join("");
-  return `<div class="board-hero hero-${name}"><nav class="stage-pills" aria-label="업무 위임 6단계">${pills}</nav><div class="board-title">${html}</div>${headArt(art)}</div>`;
+  // 준비(오리엔테이션) 네 쪽은 준비를 켠다. 위임 용어와 근거 자료는 어느 단계도 아니라 켜지 않는다.
+  const ready = ["curriculum", "prep", "l00", "loops"].includes(ownRoute.replace("p/", ""));
+  const pills = stagePills.map(([id, label], i) => `<a href="#materials-${id}"${i === at + 1 && (at >= 0 || ready) ? ' aria-current="step"' : ""}>${i ? `<small>${i}단계</small>` : ""}${label}</a>`).join("");
+  return `<div class="board-hero hero-${name}"><nav class="stage-pills" aria-label="준비와 업무 위임 6단계">${pills}</nav><div class="board-title">${html}</div>${headArt(art)}</div>`;
 }
 // 직무기술서 양식. 영상 2편의 판과 같다. 원 8개(바깥 점선 원, 가운데 LLM, 여섯 요소)와 사각형 2개(시작 조건, 종료 규칙)다.
 const cells = [["context", "Context", "목표·배경"], ["role", "Role", "역할"], ["rubric", "Rubric", "평가 기준"], ["tools", "Tools", "도구"], ["flow", "Workflow", "작업 순서"], ["guardrail", "Guardrail", "금지선"], ["loopStart", "Trigger", "시작 조건", "무엇이 루프를 시작하는지 정합니다"], ["stop", "Stop", "종료 규칙", "성공 조건, 최대 반복 수, 실패 시 출구를 정합니다"]];
@@ -1448,19 +1456,20 @@ function designPage(bottom) {
     ["직무기술서 살펴보기", "직무기술서에는 이런 내용이 들어갑니다", `<div class="jd-lead"><p>판의 원이나 사각형을 누르면 아래 문서에서 해당하는 칸으로 이동합니다. 지금 정하기 어려운 칸은 「아직 못 정함」을 표시하고 넘어갑니다.</p><div class="tools">${button("sample", "샘플 보기")}${button("jumpJD", "문서에 쓰기 ↓")}</div></div>
  ${jdBoard({ value: cellValue, edit: true })}${filmTicket(2)}`],
     ["직접 쓰기", "내 업무로 직접 써 보세요", jdForm()],
-    ["저장하기", "다 쓰셨으면 저장하세요", `<div class="sheet"><div class="tools">${button("markdown", "파일로 받기")}${button("print", "인쇄 · PDF 저장")}${button("skill", "스킬 파일 받기")}</div>${bottom}</div>`],
+    ["저장하기", "다 쓰셨으면 저장하세요", `<div class="sheet"><div class="tools">${button("markdown", "파일로 받기")}${button("print", "인쇄 · PDF 저장")}${button("skill", "스킬 파일 받기")}${present("task") || d.files?.length ? button("files", "다른 업무로 바꾸기") : ""}</div>${bottom}</div>`],
   ];
-  return stagePage({ scene: "write", tag: "사전 과제", lead: "에이전트에게 맡길 일과 목표, 평가 기준을 직무기술서에 적습니다.", chips: [cardMinutes["직무기술서 쓰기"] + "분"], parts });
+  return stagePage({ scene: "write", lead: "에이전트에게 맡길 일과 목표, 평가 기준을 직무기술서에 적습니다.", parts });
 }
+// 작업 화면의 머리에 두는 한 줄 설명. 첫 화면의 단계 설명(stages의 다섯째 칸)보다 짧다
+const stageLeads = ["", "직무기술서를 스킬로 만들어 Claude에서 두 번 시험합니다.", "에이전트의 실행 기록을 날마다 붙여 넣고 판정을 적습니다.", "되풀이된 오류로 검수 기준을 만들고 검수 에이전트를 시험합니다.", "어디까지 맡길지 정하고 다음 90일 동안 할 일을 적습니다."];
 // 작업 화면마다 앞뒤로 이어지는 상세 페이지
 const stagePager = [["distill", "l01"], ["convert", "l05"], ["rubric", "troubleshoot"], ["reviewer", "l09"], ["l10", "reassess"]];
-function stagePage({ scene, tag, lead, chips, parts, end = "" }) {
-  const [, name, output] = stages[index];
+function stagePage({ scene, lead, parts, end = "" }) {
+  const [, , output] = stages[index];
   const pager = stagePager[index].map((id, i) => `<a href="#p/${id}" class="${i ? "next" : ""}"><small>${i ? "다음 →" : "← 이전"}</small>${window.AX_PAGES[id].title}</a>`).join("");
-  const hero = boardHero(scene, `<div class="file-links"><a href="#materials-${index}">← ${name} 단계로 돌아가기</a>${present("task") || d.files?.length ? button("files", "업무 바꾸기") : ""}</div>
-  <small>${tag}</small><h1 tabindex="-1">${output}</h1><p>${lead}</p>
-  ${heroRow(index && !present("task") ? ["직무기술서 먼저 쓰기", "#design"] : index ? [parts[1][0], 1] : ["직접 쓰기", 2], chips)}`, index + 1, stageFiles[index]);
+  const hero = boardHero(scene, `<h1 tabindex="-1">${output}</h1><p>${lead}</p>`, index + 1, stageFiles[index]);
   return `${hero}
+  ${stageMenu(stages[index][0])}
   <div class="doc-layout">
     <nav class="doc-toc" aria-label="이 페이지의 목차"><small>목차</small>${tocAll}${parts.map(([toc], i) => `<button type="button" data-jump="doc-sec-${i}"><i>${serial(i)}</i><span>${toc}</span></button>`).join("")}</nav>
     <div class="doc-body" style="--slides: '${serial(parts.length - 1)}'">
@@ -1549,7 +1558,7 @@ const stageTodo = {
 function todoBox() {
   const back = requirements().slice(0, index).indexOf(false);
   const first = !present("task")
-    ? `<div class="todo-first"><p>아직 맡길 업무가 없습니다. 직무기술서를 먼저 쓰시면 됩니다. 비슷한 예시를 골라 채울 수도 있습니다.</p></div><h3 class="todo-next">직무기술서를 쓴 뒤에 할 일</h3>`
+    ? `<div class="todo-first"><p>아직 맡길 업무가 없습니다. 직무기술서를 먼저 쓰시면 됩니다. 비슷한 예시를 골라 채울 수도 있습니다.</p>${button("go0", "직무기술서 쓰기")}</div><h3 class="todo-next">직무기술서를 쓴 뒤에 할 일</h3>`
     : back >= 0
       ? `<div class="todo-first"><p>앞 단계인 ${stages[back][1]}에 남은 항목이 있습니다. 먼저 마치면 이 단계가 쉬워집니다.</p>${button("go" + back, stages[back][1] + " 단계로 가기")}</div>`
       : "";
@@ -1571,13 +1580,12 @@ function workspace() {
   const bottom = `<div class="bottom"><div id="condition"></div>${button("continue", index === 4 ? "선택한 단계로 돌아가기 ↩" : stages[index + 1][1] + " 단계로 →", index && !present("task") ? "" : "cta")}</div>`;
   if (index === 0) return designPage(bottom);
   const paper = (html, cls = "") => `<div class="sheet ${cls}">${html}</div>`;
-  const minutes = { 2: cardMinutes["수습 일지 쓰기"], 4: cardMinutes["운영 계획서 쓰기"] }[index];
   const parts = [
     ["따라 하기", todoTitles[index], paper(todoBox())],
     ...stageForms[index]().map(([toc, h, html]) => [toc, h, paper(html, "stage-form")]),
     ["저장하기", "다 적으셨으면 저장하세요", paper(`<div class="save-row"><div><small id="status"></small><div class="tools out-tools">${button("preview", "미리보기")}${button("print", "인쇄 · PDF 저장")}${button("markdown", "파일로 받기")}</div>${index === 4 ? `<div class="tools">${button("present", "발표문 보기")}${button("archive", "이번 계획 보관")}${button("history", "이전 계획과 비교")}</div>` : ""}</div>${badge()}</div>${bottom}`)],
   ];
-  return stagePage({ scene: s[0], tag: "내 업무", lead: s[4], chips: ["워크숍 " + s[3], minutes ? minutes + "분" : ""].filter(Boolean), parts, end: index === 4 ? '<div class="own-end"></div>' : "" });
+  return stagePage({ scene: s[0], lead: stageLeads[index], parts, end: index === 4 ? '<div class="own-end"></div>' : "" });
 }
 const finishWords = [
   "직무기술서를 다 쓰셨습니다. 말랑이에게 첫 직무가 생겼습니다.",
@@ -1804,6 +1812,11 @@ document.addEventListener("click", (e) => {
     location.href = r[0] + r[1];
   }
 }, true);
+// 메뉴가 화면보다 길면 보고 있는 페이지가 보이게 밀어 둔다
+function showMenuItem() {
+  const now = $(".stage-menu [aria-current]");
+  if (now) now.parentElement.scrollLeft = now.offsetLeft - now.parentElement.offsetLeft - 60;
+}
 function render() {
   coverObserver.disconnect();
   modal.close();
@@ -1823,6 +1836,7 @@ function render() {
     paintFind();
     refresh();
     window.scrollTo(0, 0);
+    showMenuItem();
     $("main h1").focus({ preventScroll: true });
     return;
   }
@@ -1834,6 +1848,7 @@ function render() {
     main.innerHTML = prepPage();
     refresh();
     window.scrollTo(0, 0);
+    showMenuItem();
     $("main h1").focus({ preventScroll: true });
     return;
   }
@@ -1856,6 +1871,7 @@ function render() {
     window.startStreet?.();
   }
   window.scrollTo(0, 0);
+  showMenuItem();
   if (index >= 0) {
     const target =
       focusKey && main.querySelector('[data-key="' + focusKey + '"]');
