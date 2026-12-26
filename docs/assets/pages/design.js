@@ -251,6 +251,7 @@ window.AX_PAGES.curriculum = {
 };
 
 window.AX_PAGES.l00 = {
+  "filmLink": 1,
   "id": "l00",
   "slides": true,
   "deck": "palette",

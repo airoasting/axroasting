@@ -925,12 +925,12 @@ function docPage(id) {
   const head = `<small>${stageName}　 /　 ${pageText(p.tag)}</small>
   <h1 tabindex="-1">${pageText(p.title)}${p.en ? ` <span class="title-en" lang="en">${pageText(p.en)}</span>` : ""}</h1>${p.subtitle ? `<p class="doc-subtitle">${pageText(p.subtitle)}</p>` : ""}
   ${p.lead ? `<p>${pageText(p.lead)}</p>` : ""}
-  ${chips.length ? `<ul class="doc-chips">${chips.map((c) => `<li>${pageText(c)}</li>`).join("")}</ul>` : ""}`;
+  ${chips.length ? `<ul class="doc-chips">${chips.map((c) => `<li>${pageText(c)}</li>`).join("")}</ul>` : ""}${p.filmLink ? filmLink(p.filmLink) : ""}`;
   // 긴 기준 페이지는 중간에서도 바로 쓰러 갈 수 있게 한다.
   // 업무 선정 기준은 직무기술서로 건너뛰지 않고 채점부터 시작하게 한다.
   const midCta = board === "criteria" ? `<div class="mid-cta"><span>맡기고 싶은 업무 하나를 정해 채점합니다.</span><button type="button" class="cta" data-jump="doc-sec-2">채점 시작하기 ↓</button></div>` : board === "sample" && p.cta ? `<div class="mid-cta"><span>빈 판에 내 업무를 적습니다.</span><a class="cta" href="${pageText(p.cta.href)}">${pageText(p.cta.label)} →</a></div>` : "";
   const backLink = `<a class="back-design" href="${back}">${backLabel}</a>`;
-  // 영상이 있는 강의(지금은 01강)는 영상을 머리 장면에 올리고 제목을 그 옆에 둔다. 좁은 화면에서는 머리 장면 아래에 놓인다. 00강은 영상을 내려 제목만 둔다.
+  // 영상이 있는 강의(지금은 01강)는 영상을 머리 장면에 올리고 제목을 그 옆에 둔다. 좁은 화면에서는 머리 장면 아래에 놓인다. 00강은 제목 아래에 영상 단추(filmLink)만 둔다.
   const film = p.film ? filmFigure(p.film) : "";
   const onMap = ["axmap", "loop"].includes(board) && film;
   return `${onMap ? `<div class="film-on-map${board === "loop" ? " film-left" : ""}">${boardHero(board, backLink + head)}${film}</div>` : boardHero(board, backLink + head)}

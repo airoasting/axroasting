@@ -857,10 +857,10 @@ const scenes = {
   review: ["left", "‘지난달’, ‘출처 없음’ 꼬리표가 붙은 신문 앞에서 손을 든 말랑이."],
   plan: ["right", "말랑이와 리더를 태우고 숲길을 떠나는 캠핑카의 뒷모습."],
 };
-// 영상 두 편. 2편은 01강 맨 위와 직무기술서 쓰기에 두고, 첫 화면의 증류 단계에서도 연다.
-// 1편은 옛 프레임워크(질문 12개)를 설명해 2026-12-25부터 어느 화면에도 걸지 않는다. 새 판으로 다시 만들면 00강의 film과 prepSection()에 되돌린다.
+// 영상 두 편. 1편은 에이전트 경영 팔레트의 제목 아래와 첫 화면의 오리엔테이션 단계에, 2편은 01강 맨 위와 직무기술서 쓰기, 첫 화면의 증류 단계에 둔다.
+// 1편은 2026-12-26에 팔레트(4대 의제, 16가지 질문)를 설명하는 새 판으로 바꿨다.
 const films = {
-  1: { id: "tdyVn5ooC8E", title: "열두 개의 질문", time: "1분 39초", about: "숲길에서 지도를 펴고, 에이전트를 도입하기 전에 조직이 답할 열두 질문을 살펴봅니다." },
+  1: { id: "VmIvbHvCPrE", title: "조직이 답할 열여섯 가지 질문", time: "2분 16초", about: "사업, 업무, 조직, 전환 재설계를 숲길에서 차례로 만나고, 업무 재설계의 네 가지 질문에서 시작합니다." },
   2: { id: "apoOakRLyjs", title: "에이전트 직무기술서", time: "2분 28초", about: "AI 산업 뉴스 브리핑을 예로 들어 직무기술서를 한 칸씩 채웁니다." },
 };
 // 영상은 유튜브에서 재생한다. 누르기 전에는 포스터만 보이고 유튜브에 접속하지 않는다.
@@ -932,7 +932,7 @@ function prepSection() {
   const link = (href, ...rest) => ledgerItem(`<a class="item" href="${href}">`, "</a>", ...rest);
   return stopSection({
     key: "prep", id: "topic-prep", name: prepStage.name, output: prepStage.output,
-    description: prepStage.description, finish: prepStage.condition,
+    description: prepStage.description, film: 1, finish: prepStage.condition,
     items: [
       // 과정 안내라서 번호를 붙이지 않는다. 01은 팔레트부터 센다.
       link("#p/curriculum", "강의 커리큘럼", "사전 과제부터 1일차, 심화 과제, 2일차까지 10강의 시간표와 산출물을 살펴봅니다.", cardMinutes["강의 커리큘럼"], "cal"),

@@ -497,6 +497,12 @@ dialog.board-modal .jd-board { margin: 16px 0 22px; }
 .board > main .guide-note { border: 0; border-radius: 0; background: #ffe9a8; color: var(--ink); }
 .board > main .guide-note h3 { color: #8c3212; }
 
+/* 팔레트의 머리 장면에는 영상 단추만 제목 아래에 둔다 */
+.board-title .film-link { display: flex; align-items: center; gap: 12px; min-height: 44px; margin-top: 8px; padding: 0; font-size: 17px; font-weight: 700; line-height: 1.45; text-align: left; color: #fdf8ec; }
+.board-title .film-link i { flex: none; width: 13px; height: 16px; background: #f79f7a; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.board-title .film-link small { font: 500 16px/1.4 Pretendard, sans-serif; letter-spacing: 0; color: #e9dfc9; white-space: nowrap; }
+.board-title .film-link:hover { opacity: 1; }
+.board-title .film-link:hover span { text-decoration: underline; text-underline-offset: 5px; }
 /* 영상 1편을 머리 장면의 빈 숲길 위에 올린다. 오른쪽 끝의 말랑이는 가리지 않는다 */
 .film-on-map { position: relative; display: flow-root; background: var(--soil); }
 @media (min-width: 1001px) {
