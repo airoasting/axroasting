@@ -1,0 +1,287 @@
+/* 보리스 체르니의 에이전트 운영법. 이 페이지만 부른다. 크기를 em으로 두어 슬라이드(.chd)에서는 바탕 글자만 키운다. */
+.ch, .chd { --s1: #8f6316; --s2: #1f7590; --s3: #6a5a9c; --s4: #17477a; --s5: #8e4468; --s6: #47689b; --s0: #5d6b78; --navy: #143c5b; --text: #15242f; --soft: #435666; --line: #c6d5e0; }
+.s0 { --c: var(--s0); } .s1 { --c: var(--s1); } .s2 { --c: var(--s2); } .s3 { --c: var(--s3); } .s4 { --c: var(--s4); } .s5 { --c: var(--s5); } .s6 { --c: var(--s6); }
+
+.ch { color: var(--text); font-size: 16px; line-height: 1.6; letter-spacing: -0.02em; word-break: keep-all; }
+.ch.ch :is(p, h3, ol, ul, dl, dd, dt, li, figure, small, em, article, section) { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; list-style: none; font-family: inherit; font-style: normal; max-width: none; min-width: 0; color: inherit; letter-spacing: inherit; }
+.ch.ch li::before { content: none; }
+.ch.ch a { color: inherit; }
+
+/* 요약: 결론 한 문장과 네 묶음을 한 판에 */
+.ch.ch-sum { border: 1px solid var(--line); border-radius: 14px; background: #fff; overflow: hidden; }
+.ch-sum.ch .ch-take { padding: 1.2em 0.914em 1.1em; border-bottom: 1px solid var(--line); font-size: 1.75em; font-weight: 800; line-height: 1.4; letter-spacing: -0.04em; }
+.ch-sum.ch ol { display: grid; grid-template-columns: repeat(4, 1fr); }
+.ch-sum.ch li + li { border-left: 1px solid var(--line); }
+.ch-sum ol > li > div { display: flex; flex-direction: column; gap: 0.35em; width: 100%; height: 100%; padding: 1.6em 1.6em 1.8em; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
+.ch-sum.ch small { color: var(--ink-acc, #215e8d); font-size: 0.94em; font-weight: 700; }
+.ch-sum b { font-size: 1.38em; font-weight: 800; line-height: 1.35; letter-spacing: -0.035em; }
+.ch-sum ol > li > div span { color: var(--soft); font-size: 1em; line-height: 1.6; }
+
+/* 인물 */
+.ch.ch-who { display: grid; grid-template-columns: 21.5em 1fr; border: 1px solid var(--line); border-radius: 14px; background: #fff; overflow: hidden; }
+.ch-who.ch figure { position: relative; min-height: 26em; background: #d5dde3; }
+.ch-who img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 58% 30%; filter: grayscale(1) contrast(1.05); }
+.ch-who.ch figcaption { position: absolute; left: 0; bottom: 0; margin: 0; padding: 0.35em 0.9em; border-radius: 0 8px 0 0; background: rgba(15, 32, 46, 0.78); color: #fff; font-size: 0.82em; }
+.ch-who figcaption a { text-decoration: none; }
+.ch-who.ch .ch-bio { padding: 2.2em 2.5em 2em; }
+.ch-who.ch .ch-name { display: flex; align-items: baseline; gap: 0.7em; color: var(--soft); }
+.ch-name b { color: var(--text); font-size: 1.25em; font-weight: 800; }
+.ch-who.ch .ch-line { margin: 0.35em 0 0.45em; font-size: 2em; font-weight: 800; line-height: 1.35; letter-spacing: -0.045em; }
+.ch-who.ch .ch-say { font-size: 1.06em; line-height: 1.7; color: #2b3e4d; }
+.ch-who.ch dl { margin-top: 1.4em; border-top: 1px solid var(--line); }
+.ch-who.ch dl > div { display: grid; grid-template-columns: 6em 1fr; padding: 0.68em 0; border-bottom: 1px solid #dfe8ee; }
+.ch-who.ch dl > div:last-child { border-bottom: 0; padding-bottom: 0; }
+.ch-who.ch dt { color: var(--ink-acc, #215e8d); font-weight: 700; }
+.ch-who.ch .ch-career { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, 1fr); padding: 1.7em 2.2em 1.8em; background: var(--navy); color: #fff; }
+.ch-who.ch .ch-career li { position: relative; padding: 1.5em 1.2em 0 0; }
+.ch-career li::after { content: ""; position: absolute; top: 0.35em; left: 0; right: 0; border-top: 1px solid rgba(214, 232, 245, 0.45); }
+.ch-career li:last-child::after { right: auto; width: 0.7em; }
+.ch-who.ch .ch-career li::before { content: ""; position: absolute; z-index: 1; top: 0; left: 0; width: 0.7em; height: 0.7em; border-radius: 50%; background: #e6cf98; }
+.ch-who.ch .ch-career small { display: block; color: #e6cf98; font-size: 0.94em; font-weight: 700; }
+.ch-career b { display: block; margin-top: 0.1em; font-size: 1.06em; font-weight: 700; line-height: 1.45; }
+
+/* 단계 필버튼 */
+.ch.ch .ch-pill { display: inline-flex; flex: none; align-items: center; gap: 0.35em; min-height: 2.25em; padding: 0 0.95em; border: 1.5px solid color-mix(in srgb, var(--c) 55%, #fff); border-radius: 100px; background: #fff; color: var(--c); font-size: 0.9em; font-weight: 700; line-height: 1; text-decoration: none; white-space: nowrap; }
+.ch.ch .ch-pill small { font-size: 0.93em; font-weight: 600; }
+.ch-pill i { width: 0.42em; height: 0.42em; border: solid currentColor; border-width: 1.6px 1.6px 0 0; transform: rotate(45deg); }
+.ch.ch a.ch-pill:hover { background: var(--c); border-color: var(--c); color: #fff; }
+
+/* 조언 상자. 체르니가 따로 강조한 4번과 12번은 남색으로 크게 놓는다 */
+.ch-tips { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto auto 1fr auto; gap: 0 1.15em; }
+.ch-tips.ch article { display: grid; grid-row: span 5; grid-template-rows: subgrid; padding: 1.5em 1.6em 1.6em; border: 1px solid var(--line); border-radius: 14px; background: #fff; scroll-margin-top: 90px; }
+.ch-tips article > .ch-top { grid-row: 1; } .ch-tips article > .ch-note { grid-row: 2; } .ch-tips article > h3 { grid-row: 3; } .ch-tips article > h3 + p { grid-row: 4; } .ch-tips article > .ch-use { grid-row: 5; }
+.ch-top { display: flex; align-items: center; justify-content: space-between; gap: 0.6em; }
+.ch-no { color: var(--ink-acc, #215e8d); font-size: 2.6em; font-weight: 800; line-height: 1; letter-spacing: -0.05em; margin-left: -0.05em; }
+.ch-tips.ch h3 { margin: 0.75em 0 0.45em; font-size: 1.3em; font-weight: 800; line-height: 1.38; letter-spacing: -0.04em; }
+.ch-tips.ch h3 small { display: block; margin-top: 0.15em; color: var(--soft); font-size: 0.74em; font-weight: 600; letter-spacing: -0.02em; }
+.ch-tips.ch article > p { font-size: 1.03em; line-height: 1.7; color: #2b3e4d; }
+.ch-tips.ch .ch-use { margin-top: 1.2em; padding-top: 1.05em; border-top: 1px dashed #aabdcb; }
+.ch-use > b { color: var(--ink-acc, #215e8d); font-size: 0.94em; font-weight: 700; }
+.ch-tips.ch .ch-use p { margin-top: 0.15em; color: var(--ink, #14232f); font-size: 1.1em; font-weight: 600; line-height: 1.6; }
+.ch-tips.lead-l, .ch-tips.lead-r { grid-template-rows: auto auto; gap: 1.15em; }
+.ch-tips.lead-l { grid-template-columns: 1.08fr 1fr; } .ch-tips.lead-r { grid-template-columns: 1fr 1.08fr; }
+.ch-tips.ch:is(.lead-l, .lead-r) article { display: flex; flex-direction: column; grid-row: auto; }
+.ch-tips.ch:is(.lead-l, .lead-r) article .ch-use { margin-top: auto; }
+.ch-tips.ch:is(.lead-l, .lead-r) article:not(.big) > p { margin-bottom: 1.1em; }
+.ch-tips.lead-l.ch .big { grid-area: 1 / 1 / 3 / 2; } .ch-tips.lead-r.ch .big { grid-area: 1 / 2 / 3 / 3; }
+.ch-tips.ch .big { padding: 2.2em 2.4em 2.3em; border-color: var(--navy); background: linear-gradient(rgba(214, 232, 245, 0.05) 1px, transparent 1px) 0 0 / 40px 40px, linear-gradient(90deg, rgba(214, 232, 245, 0.05) 1px, transparent 1px) 0 0 / 40px 40px, linear-gradient(168deg, #194c72, #12324c); color: #fff; }
+.big .ch-no { color: #e6cf98; font-size: 4.6em; }
+.ch-tips.ch .big .ch-note { margin-top: 1.5em; color: #e6cf98; font-size: 1.06em; font-weight: 700; }
+.ch-tips.ch .big h3 { margin: 0.3em 0 0.6em; font-size: 2em; }
+.ch-tips.ch .big h3 small { font-size: 0.52em; color: #c3d8e7; }
+.ch-tips.ch .big > p:not(.ch-note) { font-size: 1.14em; line-height: 1.75; color: #e8f0f6; }
+.ch-tips.ch .ch-pair { display: grid; flex: 1; grid-auto-rows: 1fr; margin: 1.5em 0 0; font-size: 1.06em; }
+.ch-tips.ch .ch-pair > div { display: grid; grid-template-columns: 5.4em 1fr; align-items: center; padding: 0.85em 0; border-top: 1px solid rgba(214, 232, 245, 0.28); }
+.ch-pair dt { color: #c3d8e7; font-weight: 600; } .ch-pair dd { color: #c3d8e7; }
+.ch-pair > div:last-child dt { color: #e6cf98; font-weight: 700; } .ch-pair > div:last-child dd { color: #fff; font-size: 1.08em; font-weight: 700; }
+.ch-tips.ch.ch .big .ch-use { margin-top: 0; }
+.ch-tips.ch .big .ch-use { border-color: rgba(214, 232, 245, 0.4); }
+.big .ch-use > b { color: #e6cf98; }
+.ch-tips.ch .big .ch-use p { color: #fff; font-size: 1.14em; }
+.ch.ch .big .ch-pill { border-color: rgba(255, 255, 255, 0.55); background: none; color: #fff; }
+
+/* 매핑 */
+.ch.ch-map { --row: 2.75em; padding: 1.5em 2em 1.7em; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.ch-cap, .ch-link { display: grid; grid-template-columns: 24em 1fr 23em; }
+.ch-cap { margin-bottom: 0.7em; padding-bottom: 0.8em; border-bottom: 1px solid var(--line); color: var(--soft); }
+.ch-cap b { font-size: 0.98em; font-weight: 700; } .ch-cap b + b { grid-column: 3; }
+.ch-link { height: calc(var(--row) * 12); }
+.ch-map.ch :is(ol, ul) { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.ch-map.ch li { display: flex; flex: 1 1 0; align-items: center; gap: 0.75em; min-height: 0; line-height: 1.35; }
+.ch-link ol li > b { display: grid; flex: none; place-items: center; width: 1.95em; height: 1.95em; border-radius: 50%; background: var(--c); color: #fff; font-size: 0.92em; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ch-link li > span:not(.ch-pill) { font-size: 1.06em; font-weight: 700; letter-spacing: -0.03em; }
+.ch-map.ch .ch-pill em { display: none; }
+.ch-map.ch ul li > span:not(.ch-pill) em { margin-left: 0.55em; color: var(--soft); font-size: 0.86em; font-weight: 600; white-space: nowrap; }
+.ch-map.ch ul li > span:not(.ch-pill) small { display: block; color: var(--soft); font-size: 0.86em; font-weight: 600; }
+.ch-map.ch ol li small { margin-left: 0.6em; color: var(--soft); font-size: 0.86em; font-weight: 500; }
+.ch-link ol li::after { content: ""; flex: 1; min-width: 0.5em; margin-right: -1px; border-top: 2px solid var(--c); opacity: 0.8; }
+.ch-link ol li.s4::after { border-top-width: 3px; opacity: 1; }
+.ch-link svg { display: block; width: 100%; height: 100%; min-height: 0; overflow: visible; }
+.ch-link .ln { fill: none; stroke: var(--c); stroke-width: 2; vector-effect: non-scaling-stroke; opacity: 0.8; }
+.ch-link .ln.s4 { stroke-width: 3; opacity: 1; }
+.ch-link .ln, .ch-link ol li::after { transition: opacity 0.15s; }
+.ch.ch-map .ch-pill { min-width: 7.4em; justify-content: center; border-color: var(--c); background: var(--c); color: #fff; font-size: 1em; }
+.ch.ch-map a.ch-pill:hover { filter: brightness(1.14); }
+.ch-map:has(.s1:hover) :is(.ln, ol li):not(.s1), .ch-map:has(.s2:hover) :is(.ln, ol li):not(.s2), .ch-map:has(.s3:hover) :is(.ln, ol li):not(.s3), .ch-map:has(.s4:hover) :is(.ln, ol li):not(.s4), .ch-map:has(.s5:hover) :is(.ln, ol li):not(.s5), .ch-map:has(.s6:hover) :is(.ln, ol li):not(.s6), .ch-map:has(.s0:hover) :is(.ln, ol li):not(.s0) { opacity: 0.18; }
+
+/* 시작하기 */
+.ch-start.ch .ch-flow { display: grid; grid-template-columns: 1.25fr repeat(4, 1fr); border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.ch-start.ch .ch-flow { grid-template-rows: auto auto 1fr; }
+.ch-start.ch .ch-flow li { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+.ch-start.ch .ch-flow .first { border-radius: 13px 0 0 13px; background: var(--navy); color: #fff; }
+.ch-start.ch .ch-flow .first small { color: #e6cf98; } .ch-start.ch .ch-flow .first p { color: #d6e5f0; }
+.ch-start.ch .ch-flow small i { margin-left: 0.6em; color: var(--soft); font-style: normal; font-weight: 500; }
+.ch-start.ch .ch-flow li { position: relative; padding: 1.5em 1.1em 1.6em 1.6em; }
+.ch-start.ch .ch-flow li + li { padding-left: 1.7em; }
+.ch-start.ch .ch-flow li + li::before { content: ""; position: absolute; top: 50%; left: 0; width: 0.75em; height: 0.75em; border: solid #7f9db4; border-width: 2px 2px 0 0; transform: translateY(-50%) rotate(45deg); }
+.ch-start.ch .ch-flow small { color: var(--ink-acc, #215e8d); font-size: 0.94em; font-weight: 700; }
+.ch-flow b { display: block; margin: 0.15em 0 0.4em; font-size: 1.14em; font-weight: 800; line-height: 1.4; letter-spacing: -0.035em; }
+.ch-start.ch .ch-flow p { color: #2b3e4d; line-height: 1.6; }
+.ch-start.ch dt { font-size: 1.06em; font-weight: 700; }
+.ch-start.ch dd { margin-top: 0.1em; color: #33475a; }
+/* 좁은 화면 규칙은 main에만 건다. 슬라이드는 창 폭과 상관없이 1280×720 판이다. */
+@media (max-width: 1100px) {
+  main .ch.ch-who { grid-template-columns: 16em 1fr; }
+  main .ch-tips, main .ch-tips.lead-l, main .ch-tips.lead-r { grid-template-columns: 1fr; grid-template-rows: none; gap: 1em; }
+  main .ch-tips.ch article { display: flex; flex-direction: column; grid-row: auto; }
+  main .ch-tips.lead-l.ch .big, main .ch-tips.lead-r.ch .big { grid-area: auto; }
+  main .ch-cap, main .ch-link { grid-template-columns: 22em 1fr 15.5em; }
+  main .ch-start.ch .ch-flow { grid-template-columns: 1fr 1fr; grid-template-rows: none; }
+  main .ch-start.ch .ch-flow li { display: block; grid-row: auto; }
+  main .ch-start.ch .ch-flow .first { grid-column: 1 / -1; border-radius: 13px 13px 0 0; }
+  main .ch-start.ch .ch-flow li:nth-child(4)::before { content: none; }
+}
+@media (max-width: 760px) {
+  main .ch.ch-who { grid-template-columns: 1fr; }
+  main .ch-who.ch figure { min-height: 0; aspect-ratio: 5 / 4; }
+  main .ch-who.ch .ch-bio { padding: 1.4em 1.35em 1.2em; }
+  main .ch-who.ch .ch-line { font-size: 1.55em; }
+  main .ch-who.ch dl > div { grid-template-columns: 5em 1fr; }
+  main .ch-who.ch .ch-career { grid-template-columns: 1fr; gap: 0; padding: 1.4em 1.35em; }
+  main .ch-who.ch .ch-career li { display: grid; grid-template-columns: 5.6em 1fr; padding: 0 0 0.85em 1.4em; }
+  main .ch-who.ch .ch-career li:last-child { padding-bottom: 0; }
+  main .ch-career li::after { top: 0.6em; bottom: -0.6em; left: 0.32em; right: auto; border-top: 0; border-left: 1px solid rgba(214, 232, 245, 0.45); }
+  main .ch-career li:last-child::after { content: none; }
+  main .ch-who.ch .ch-career li::before { top: 0.5em; }
+  main .ch-career b { margin: 0; font-size: 1em; }
+  main .ch-tips.ch article { padding: 1.3em 1.3em 1.35em; }
+  main .ch-tips.ch .big { padding: 1.6em 1.4em 1.6em; }
+  main .big .ch-no { font-size: 3.6em; } main .ch-tips.ch .big h3 { font-size: 1.6em; } main .ch-tips.ch .big h3 small { font-size: 0.62em; }
+  main .ch-tips.ch .big > p:not(.ch-note) { font-size: 1.06em; }
+  main .ch.ch-tips a.ch-pill { min-height: 44px; }
+  main .ch.ch-map { --row: 46px; padding: 1.1em 0.85em 1.2em; }
+  main .ch-cap, main .ch-link { grid-template-columns: 148px 1fr 92px; }
+  main .ch-cap b { font-size: 0.88em; } main .ch-cap b + b { white-space: nowrap; justify-self: end; }
+  main .ch-map.ch li { gap: 7px; }
+  main .ch-link ol li > b { width: 24px; height: 24px; font-size: 13px; }
+  main .ch-link ol li > span:not(.sr-only) { font-size: 14.5px; line-height: 1.3; }
+  main .ch-map.ch ol li small { display: none; }
+  main .ch-link ol li::after { flex: none; width: 0; min-width: 0; }
+  main .ch-map.ch ul li { position: relative; }
+  main .ch.ch-map .ch-pill { width: 92px; min-width: 0; min-height: 44px; padding: 0 4px; font-size: 14px; }
+  main .ch-link .ln { stroke-width: 1.5; } main .ch-link .ln.s4 { stroke-width: 2.2; }
+  main .ch-map .ch-pill i { display: none; }
+  main .ch-link ul li > span:not(.ch-pill) { position: absolute; top: calc(50% + 23px); left: 0; width: 92px; font-size: 0 !important; text-align: center; white-space: nowrap; }
+  main .ch-map.ch ul li > span:not(.ch-pill) small { display: none; } main .ch-map.ch ul li > span:not(.ch-pill) em { margin: 0; font-size: 13.5px; }
+  main .ch.ch-map .ch-pill { flex-wrap: wrap; align-content: center; gap: 3px; border-radius: 16px; } main .ch-map.ch .ch-pill em { display: block; flex-basis: 100%; font-size: 12.5px; font-weight: 500; text-align: center; }
+  main .ch-start.ch .ch-flow { grid-template-columns: 1fr; }
+  main .ch-start.ch .ch-flow li, main .ch-start.ch .ch-flow li + li { padding: 1.15em 1.3em; }
+  main .ch-start.ch .ch-flow li + li { border-top: 1px solid var(--line); }
+  main .ch-start.ch .ch-flow li + li::before, main .ch-start.ch .ch-flow li:nth-child(4)::before { content: ""; top: 0; left: 50%; background: #fff; transform: translate(-50%, -62%) rotate(135deg); }
+}
+
+/* 슬라이드 */
+.pd.chd { grid-template-rows: auto 1fr 44px; background: #eaf1f6; }
+.chd-head { padding: 34px 56px 0; }
+.pd .chd-head h2 { font-size: 44px; font-weight: 800; line-height: 1.25; letter-spacing: -0.045em; }
+.pd .chd-head p { margin-top: 6px; color: #33475a; font-size: 22px; line-height: 1.5; }
+.chd-body { display: grid; min-height: 0; padding: 22px 56px 8px; }
+.chd-body > .ch { font-size: 18px; }
+.chd-foot { display: flex; align-items: center; justify-content: space-between; padding: 0 56px; color: #435666; font-size: 15px; }
+.chd .pd-no { padding: 0; border: 0; color: #435666; font-size: 15px; font-weight: 700; }
+.pd.chd-cover { display: grid; grid-template-columns: 1fr 460px; grid-template-rows: 1fr; background: linear-gradient(rgba(214, 232, 245, 0.06) 1px, transparent 1px) 0 0 / 80px 80px, linear-gradient(90deg, rgba(214, 232, 245, 0.06) 1px, transparent 1px) 0 0 / 80px 80px, linear-gradient(168deg, #194c72, #12324c); color: #fff; }
+.chd-cover > div { display: flex; flex-direction: column; justify-content: center; padding: 0 48px 0 72px; }
+.pd.chd-cover small { color: #e6cf98; font-size: 24px; font-weight: 700; }
+.pd.chd-cover h2 { margin: 14px 0 26px; font-size: 76px; font-weight: 800; line-height: 1.2; letter-spacing: -0.055em; }
+.pd.chd-cover p { color: #d6e5f0; font-size: 27px; line-height: 1.6; }
+.chd-cover div > span { margin-top: 56px; color: #b5cddd; font-size: 17px; }
+.chd-cover img { width: 460px; height: 720px; object-fit: cover; object-position: 60% 50%; filter: grayscale(1) contrast(1.05); }
+.chd-sum .ch { display: grid; grid-template-rows: auto 1fr; font-size: 22px; }
+.chd-sum .ch-sum ol > li > div { height: auto; padding: 1.6em 1.1em 1.2em; cursor: default; }
+.chd-sum .ch-sum.ch .ch-take { padding: 1em 0.6875em; font-size: 1.6em; }
+.chd-sum .ch-sum.ch ol > li > ul { margin: 0 0.9em 0 1.1em; padding-top: 1.1em; border-top: 1px dashed #aabdcb; }
+.chd-sum .ch-sum.ch ul li { display: grid; grid-template-columns: 1.5em 1fr; padding: 0.72em 0; border: 0; font-size: 0.82em; font-weight: 600; line-height: 1.4; letter-spacing: -0.045em; }
+.chd-sum .ch-sum ul i { color: #215e8d; font-weight: 800; }
+.chd-sum .ch-sum b { font-size: 1.25em; }
+.chd-who .ch { font-size: 18.5px; grid-template-rows: 1fr auto; }
+.chd-who .ch-who.ch figure { min-height: 0; }
+.chd-who .ch-who.ch .ch-bio { padding: 1.5em 2em 1.2em; }
+.chd-who .ch-who.ch dl { margin-top: 1em; } .chd-who .ch-who.ch dl > div { padding: 0.5em 0; }
+.chd-who .ch-who.ch .ch-career { padding: 1.3em 2em 1.4em; }
+.chd-tips .chd-body { padding-top: 18px; }
+.chd-tips .ch { font-size: 19.8px; }
+.chd-tips .ch-tips.ch:not(.lead-l, .lead-r) article > p, .chd-tips .ch-tips.ch:not(.lead-l, .lead-r) .ch-use p { line-height: 1.55; }
+.chd-tips .ch-tips.ch:not(.lead-l, .lead-r) h3 { font-size: 1.17em; letter-spacing: -0.05em; }
+.chd-tips .ch-tips.ch article { padding: 1.3em 1.35em; }
+.chd-tips .ch-tips.ch .big { padding: 1.4em 1.9em 1.5em; }
+.chd-tips .ch-tips.ch .big > p:not(.ch-note) { line-height: 1.6; }
+.chd-tips .big .ch-no { font-size: 3.4em; } .chd-tips .ch-tips.ch .big .ch-note { margin-top: 1em; } .chd-tips .ch-tips.ch .big h3 { margin: 0.2em 0 0.4em; font-size: 1.85em; }
+.chd-tips .ch-tips.ch .ch-pair { margin: 0.7em 0 0; } .chd-tips .ch-tips.ch .ch-pair > div { padding: 0.3em 0; }
+.chd-tips .ch-tips:is(.lead-l, .lead-r) { font-size: 16.8px; gap: 1.15em; grid-template-rows: auto auto; }
+.chd-tips .ch-tips.ch:is(.lead-l, .lead-r) article:not(.big) { padding: 0.8em 1.3em 0.8em; }
+.chd-tips .ch-tips:is(.lead-l, .lead-r) article:not(.big) .ch-no { font-size: 2.1em; }
+.chd-tips .ch-tips.ch:is(.lead-l, .lead-r) article:not(.big) h3 { margin: 0.35em 0 0.2em; } 
+.chd-tips .ch-tips.ch:is(.lead-l, .lead-r) article:not(.big) h3 small { display: inline; margin-left: 0.6em; }
+.chd-tips .ch-tips.ch:is(.lead-l, .lead-r) article:not(.big) > p { margin-bottom: 0.5em; line-height: 1.5; }
+.chd-tips .ch-tips.ch:is(.lead-l, .lead-r) article:not(.big) .ch-use { padding-top: 0.5em; }
+.chd-tips .ch-tips.ch:is(.lead-l, .lead-r) article:not(.big) .ch-use p { margin: 0; line-height: 1.5; }
+.chd-map .ch.ch-map { --row: 36.5px; padding: 14px 32px 12px; font-size: 17.5px; }
+.chd-map .ch-cap { margin-bottom: 6px; padding-bottom: 8px; }
+.chd-map .ch-map.ch .ch-pill { min-height: 2em; }
+.chd-start .ch { font-size: 17.2px; }
+.chd-start .ch-start.ch .ch-flow li { padding-top: 1.1em; padding-bottom: 1.1em; }
+
+/* 슬라이드 보탬 */
+.chd-tips .ch-tips.ch:not(.lead-l, .lead-r) article > p, .chd-tips .ch-tips.ch:not(.lead-l, .lead-r) .ch-use p { font-size: 1.1em; }
+.chd-tips .ch-tips.ch:is(.lead-l, .lead-r) article:not(.big) { padding: 1.15em 1.4em 1em; }
+.chd-tips .ch-tips.ch:is(.lead-l, .lead-r) article:not(.big) h3 { font-size: 1.4em; }
+.chd-tips .ch-tips.ch:is(.lead-l, .lead-r) article:not(.big) :is(p, .ch-use p) { font-size: 20.6px; }
+.chd-start .ch { display: grid; grid-template-rows: auto 1fr; gap: 30px; font-size: 19.4px; }
+.chd-start .ch-start.ch .wrong h3 { margin-bottom: 0.6em; font-size: 1.4em; font-weight: 800; letter-spacing: -0.04em; }
+.chd-start .ch-start.ch .wrong dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5em; }
+.chd-start .ch-start.ch .wrong dl > div { padding-top: 0.8em; border-top: 1px solid #b9cbd8; }
+.pd.chd-last { display: grid; grid-template-rows: 1fr auto auto; padding: 72px 72px 44px; background: linear-gradient(rgba(214, 232, 245, 0.06) 1px, transparent 1px) 0 0 / 80px 80px, linear-gradient(90deg, rgba(214, 232, 245, 0.06) 1px, transparent 1px) 0 0 / 80px 80px, linear-gradient(168deg, #194c72, #12324c); color: #fff; }
+.pd.chd-last small { color: #e6cf98; font-size: 28px; font-weight: 700; }
+.pd.chd-last ol { margin: 24px 0 0; padding: 0; }
+.pd.chd-last li { display: flex; align-items: baseline; gap: 22px; padding: 27px 0; border-top: 1px solid rgba(214, 232, 245, 0.28); font-size: 38px; font-weight: 600; letter-spacing: -0.035em; }
+.pd.chd-last li i { flex: none; width: 0.75em; color: #e6cf98; font-weight: 800; }
+.pd.chd-last > p { font-size: 42px; font-weight: 800; line-height: 1.35; letter-spacing: -0.05em; }
+.pd.chd-last > span { margin-top: 40px; color: #b5cddd; font-size: 17px; }
+
+.ch-start.ch .first b span { display: inline-block; }
+.chd-map .ch-link ul li > span:not(.ch-pill) small { display: none !important; }
+.chd-map .ch-link li > span:not(.ch-pill) { font-size: 1.14em; }
+@media (max-width: 760px) { main .ch-map.ch ul li > span:not(.ch-pill) em { font-size: 14.5px !important; } }
+
+/* 실수와 처방에 표지를 붙이고, 처방을 더 진하게 한다 */
+.ch-start.ch .wrong :is(dt, dd) { display: grid; grid-template-columns: 2.9em 1fr; align-items: baseline; }
+.ch-start.ch .wrong dt { color: #4a5f70; font-size: 1em; font-weight: 500; }
+.ch-start.ch .wrong dd { margin-top: 0.2em; color: var(--ink, #14232f); font-size: 1.06em; font-weight: 700; grid-template-columns: 2.736em 1fr; }
+.ch-start.ch .wrong i { font-size: 0.92em; font-style: normal; font-weight: 700; }
+.ch-start.ch .wrong dt i { color: #5b6f7f; } .ch-start.ch .wrong dd i { color: var(--ink-acc, #215e8d); }
+.pd.chd-last li { padding: 19px 0; }
+.pd.chd-last li em { display: block; margin-top: 2px; color: #c3d8e7; font-size: 25px; font-style: normal; font-weight: 500; }
+
+/* 조언 네 장은 흰 상자의 번호, 제목, 본문을 같은 크기로 맞춘다 */
+.chd-tips .ch.ch-tips article:not(.big) .ch-no { font-size: 42px; }
+.chd-tips .ch.ch-tips article:not(.big) h3 { font-size: 23.4px; letter-spacing: -0.05em; }
+.chd-tips .ch.ch-tips article:not(.big) h3 small { font-size: 17px; }
+.chd-tips .ch.ch-tips.ch article:not(.big) > p, .chd-tips .ch.ch-tips.ch article:not(.big) .ch-use p { font-size: 20.6px; }
+.chd-tips .ch.ch-tips .ch-use > b { font-size: 17.4px; }
+.chd-tips .ch.ch.ch-tips .ch-pill { font-size: 16.6px; }
+.chd-start .ch-start.ch .wrong dl { gap: 1.8em; font-size: 0.9em; letter-spacing: -0.035em; }
+.chd-start .ch-start.ch .wrong :is(dt, dd) { grid-template-columns: 4.3em 1fr; font-size: 1em; }
+
+/* 웹의 글자는 정수로 고정한다. 14, 15, 16, 18, 20, 26px과 큰 번호만 쓴다. 슬라이드는 위의 em을 따른다. */
+main .ch-who.ch figcaption { font-size: 14px; }
+@media (min-width: 761px) { main .ch-who.ch figure { min-height: 330px; } main .ch-who.ch .ch-bio { align-self: center; } }
+main .ch-who.ch :is(.ch-say, dt, dd), main .ch-career b { font-size: 16px; }
+main .ch-name b { font-size: 18px; }
+main .ch-who.ch .ch-line { font-size: 24px; }
+main .ch-who.ch .ch-career small { font-size: 15px; }
+main .ch.ch .ch-pill, main .ch.ch .ch-pill small { font-size: 14px; }
+main .ch-no { font-size: 36px; } main .big .ch-no { font-size: 56px; }
+main .ch-tips.ch h3 { font-size: 20px; } main .ch-tips.ch h3 small { font-size: 15px; }
+main .ch-tips.ch .big h3 { font-size: 26px; } main .ch-tips.ch .big h3 small { font-size: 16px; }
+main .ch-tips.ch :is(article > p, .ch-use p, .ch-pair), main .ch-tips.ch .big > p:not(.ch-note), main .ch-tips.ch .big :is(.ch-note, .ch-use p), main .ch-pair > div:last-child dd { font-size: 16px; }
+main .ch-use > b, main .ch-cap b { font-size: 15px; }
+main .ch-link ol li > b { font-size: 14px; }
+main .ch-link li > span:not(.ch-pill) { font-size: 16px; }
+main .ch-map.ch ul li > span:not(.ch-pill) :is(em, small), main .ch-map.ch ol li small { font-size: 14px; }
+main .ch-start.ch .ch-flow small { font-size: 15px; } main .ch-flow b { font-size: 18px; }
+@media (max-width: 760px) {
+  main .big .ch-no { font-size: 44px; } main .ch-tips.ch .big h3 { font-size: 22px; }
+  main .ch-link ol li > span:not(.sr-only) { font-size: 15px; }
+  main .ch-map.ch .ch-pill em { font-size: 14px; letter-spacing: -0.05em; }
+}
+@media (max-width: 760px) { main .ch-map.ch ul li > span:not(.ch-pill) em { font-size: 14px !important; } }

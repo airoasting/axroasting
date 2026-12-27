@@ -1,0 +1,288 @@
+/* 직무기술서의 「직접 쓰기」 양식: 빈 청사진에 색을 칠한다(2026-12-27 시험).
+   선은 설계이고, 색은 답을 정했다는 뜻이다. 답을 쓰면(.painted) 입력칸 둘레에 물감이 위에서 아래로 찬다. 입력칸은 늘 흰색이다(2026-12-27 사용자 요청).
+   중요한 세 칸(.key: 목표·배경, 평가 기준, 금지선)은 제목과 질문만 옅게 미리 칠하고(진한 색은 답을 쓴 칸에만 쓴다) 금색 테두리를 두른다(2026-12-27 사용자 결정).
+   「아직 못 정함」(.undecided)은 점선으로 남긴다. --head는 입력칸 위까지의 높이이고 site.js의 markCells()가 잰다.
+   바탕은 흰색이고 선과 글자가 프러시안 블루다. 모눈이 깔린 페이지 위에 흰 종이를 놓고 색을 칠하는 모습이다(2026-12-27 사용자 결정). 되돌리려면 job-description.html에서 이 파일의 link를 뺀다. */
+/* 도면의 색. 바탕의 밝기를 바꾸려면 여기만 고친다. text는 글자, pale은 보조 글자, gold는 강조 글자(금색은 테두리와 고른 점수에만 쓰므로 남색), frame은 중요한 칸의 테두리, pick은 고른 점수, well은 입력칸이다 */
+.board .jd-editor .sheet, .board .start-box .sk {
+  --bg: #fff; --edge: #2b6490; --band: #d6e4ef; --text: #15304a; --pale: #35536c; --gold: #1d4f78; --frame: #a87812; --pick: #ecc261;
+  --line: #2b6490; --soft: rgba(43, 100, 144, 0.5); --well: #fff; --well-on: #fff;
+}
+.board.board > main .jd-editor .sheet.sheet {
+  border: 1.5px solid var(--edge); background: var(--bg);
+  /* 반듯한 도면 한 장. 모눈은 페이지 바탕에만 두고 이 판은 비운다 */
+  border-radius: 2px !important;
+}
+.board .jd-form :is(.jd-name b, .jd-head b), .board .jd-head .fit-read.fit-read, .board .jd-head .fit-verdict.fit-verdict { color: var(--text); }
+.board .jd-form.jd-form .jd-name span, .board .jd-head .fit-verdict.fit-verdict b, .board .jd-head .fit-read.fit-read em { color: var(--gold); }
+.board .jd-form.jd-form :is(.jd-name small, .jd-head legend small), .board.board > main .jd-editor .sheet.sheet > .notice.notice { color: var(--pale); }
+.board .jd-form .jd-name.jd-name.jd-name { border-bottom-color: var(--soft); }
+.board .jd-head.jd-head .jd-item :is(input:not([type="checkbox"])) { border-radius: 2px !important; border-color: #5f8fb3; background: #fff; }
+.jd-head .fit-read .fit-mark.fit-mark { border-color: var(--line); }
+.jd-head .fit-read .fit-mark.fit-mark.on { background: var(--pick); color: #15242f; }
+.board .jd-form.jd-form .jd-group.jd-group[style] { color: var(--text); }
+
+/* 물감. 짙은 설계 색(designTone)과 같은 계열의 밝은 색이고, 여덟 칸이 모두 차도 차분하도록 채도를 낮췄다(2026-12-27 사용자 결정) */
+.jd-wells .k-context, .jd-wells .g-context { --paint: #df9a7c; }
+.jd-wells :is(.k-role, .k-rubric, .g-role) { --paint: #8fbea2; }
+.jd-wells :is(.k-tools, .k-guardrail, .g-tools) { --paint: #7db2d4; }
+.jd-wells :is(.k-flow, .g-flow) { --paint: #cdac8c; }
+.jd-wells :is(.k-loopStart, .k-stop, .g-loopStart) { --paint: #c2a6ca; }
+.jd-wells .jd-group.jd-group::before { border-color: var(--line); background: var(--paint); }
+/* 칸: 선은 반듯하고 늘 보인다. 물감(.fill)만 가장자리가 고르지 않다 */
+.jd-wells .jd-dab.jd-dab path { display: none; }
+.jd-wells .jd-dab.jd-dab path.fill { display: inline; fill: var(--paint); stroke: none; }
+.jd-wells .jd-dab.jd-dab { clip-path: inset(-4px -4px 100% -4px); transition: clip-path 0.7s cubic-bezier(0.3, 0.7, 0.3, 1); }
+.jd-wells .key > .jd-dab.jd-dab { clip-path: inset(-4px -4px calc(100% - var(--head, 76px)) -4px); }
+.jd-wells .painted.painted > .jd-dab.jd-dab { clip-path: inset(-4px); }
+.board.board .jd-wells .jd-item.jd-item.jd-item.jd-item { border: 1.5px solid var(--line); border-radius: 0; }
+.board.board .jd-wells .jd-item.jd-item.jd-item.key { outline: 3px solid var(--frame); outline-offset: -1.5px; }
+.board.board .jd-wells .jd-item.jd-item.jd-item.undecided { border-style: dashed; outline-style: dashed; outline-width: 2px; }
+.board.board .jd-wells .jd-item.jd-item.undecided:not(.key) { outline: 0; }
+/* 글자: 도면 위는 흰색, 물감 위는 짙은 남색 */
+.board.board .jd-wells .jd-item.jd-item.jd-item :is(b, label.check, .later-note p) { color: var(--text); }
+.board.board .jd-wells .jd-item.jd-item.jd-item :is(b em, label > span) { color: var(--pale); }
+.board.board .jd-wells .jd-item.jd-item.jd-item:is(.painted, .key) :is(b, b em, label > span), .board.board .jd-wells .jd-item.jd-item.jd-item.painted label.check { color: #15242f; }
+.board.board .jd-wells .jd-item.jd-item.jd-item b i { box-sizing: border-box; border: 1.5px solid var(--text); background: none; color: var(--text); }
+.board.board .jd-wells .jd-item.jd-item.jd-item.painted b i { border-color: #15242f; background: #15242f; color: #fff; }
+.board.board .jd-wells .jd-item.jd-item.jd-item.key.painted b i { color: #ecd197; }
+.board.board .jd-wells .jd-item.jd-item.jd-item textarea { border: 1px solid rgba(43, 100, 144, 0.8); border-radius: 2px; background: var(--well); color: var(--text); }
+.board.board .jd-wells .jd-item.jd-item.jd-item textarea::placeholder { color: var(--pale); opacity: 1; }
+.board.board .jd-wells .jd-item.jd-item.jd-item.painted textarea { border: 1px solid rgba(21, 36, 47, 0.3); background: #fff; color: #15242f; font-weight: 500; }
+.board.board .jd-editor .jd-wells .jd-item.jd-item.jd-item:focus-within textarea { border: 1.5px solid var(--line); outline: 2px solid var(--frame); background: var(--well-on); color: var(--text); }
+.board.board .jd-editor .jd-wells .jd-item.jd-item.jd-item.painted:focus-within textarea { border: 1.5px solid #15242f; outline: 1.5px solid #15242f; background: #fff; color: #15242f; }
+@media (min-width: 1200px) {
+  .board.board > main .jd-editor .sheet.sheet { padding: 22px 30px 20px; }
+  .jd-wood.jd-wood { display: none; }
+  /* 넓은 화면에서는 「아직 못 정함」이 칸 이름 옆, 미리 칠한 면 위에 있다 */
+  .board.board .jd-wells .jd-item.jd-item.jd-item.key label.check { color: #15242f; }
+  .board.board > main .jd-editor .sheet.sheet > .notice.notice { margin-left: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .jd-wells .jd-dab.jd-dab { transition: none; } }
+
+/* ===== 같은 페이지의 업무 채점표 (2026-12-27 사용자 요청) =====
+   쓰는 양식과 같은 도면이다. 누른 점수 칸에 금색이 찬다. 금색은 이 페이지에서 사람이 직접 정한다는 뜻이고,
+   다섯 물감은 설계의 묶음을 뜻하므로 여기서는 쓰지 않는다. */
+.board.board .start-box .sk.sk.sk {
+  padding: 20px 22px 18px; border: 1.5px solid var(--edge); border-radius: 2px;
+  background: var(--bg);
+}
+.sk.sk > .fm-board { display: none; }
+.board.board .start-box .sk.sk .sk-head h3 { color: var(--text); }
+.board.board .start-box .sk.sk .sk-head p, .board.board .sk.sk thead th { color: var(--pale); }
+.board.board .sk.sk .sk-head a { color: var(--gold); }
+.board.board .sk.sk .sk-axis th { border: 1px solid var(--line); border-radius: 0; background: var(--band); color: var(--text); }
+.board.board .sk.sk .sk-axis span { color: var(--pale); }
+.board.board .sk.sk .sk-axis span small, .board.board .sk.sk .sk-axis em i { color: var(--gold); }
+.board.board .sk.sk .sk-axis span small.sk-hint { color: var(--pale); }
+.board.board .sk.sk .sk-axis em { color: var(--text); }
+.board.board .sk.sk .sk-axis em i { border-bottom-color: var(--gold); }
+.board.board .sk.sk tr:not(.sk-axis) > th[scope="row"] { border-radius: 0; background: none; color: var(--text); }
+.board.board .sk.sk tr:not(.sk-axis) > th[scope="row"] span { color: var(--pale); }
+.board.board .sk.sk td button {
+  border: 1px solid var(--line); border-radius: 0; color: var(--text);
+  background: linear-gradient(var(--pick), var(--pick)) no-repeat 0 0 / 100% 0 var(--well);
+  transition: background-size 0.45s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+.board.board .sk.sk td button:hover { border-color: var(--frame); background-color: #fdf3da; }
+.board.board .sk.sk td button:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; }
+.board.board .sk.sk td.on button, .board.board .sk.sk td.on button:hover { border-color: var(--frame); background-size: 100% 100%; color: #15242f; font-weight: 700; }
+@media (max-width: 760px) {
+  .board.board .start-box .sk.sk.sk { padding: 20px 16px 18px; }
+  .board.board .sk.sk td[data-n]::before { z-index: 1; color: var(--gold); }
+  .board.board .sk.sk td.on[data-n]::before { color: #15242f; }
+}
+@media (prefers-reduced-motion: reduce) { .board.board .sk.sk td button { transition: none; } }
+
+/* ===== 다섯 가지 보완 (2026-12-27 멀티 페르소나 평가 뒤 사용자 결정) ===== */
+/* 1. 미리 칠한 면은 옅다. 못 정한 칸은 색을 걷고 점선으로 남긴다 */
+.jd-wells .jd-dab.jd-dab path.fill { transition: fill-opacity 0.5s; }
+.jd-wells .key:not(.painted) > .jd-dab.jd-dab path.fill { fill-opacity: 0.32; }
+.jd-wells .undecided.undecided > .jd-dab.jd-dab { clip-path: inset(-4px -4px 100% -4px); }
+.board.board .jd-wells .jd-item.jd-item.jd-item.undecided textarea { border: 1.5px dashed var(--line); }
+/* 2. 채점 판정과 완성 안내. 둘 다 도면 안의 띠이고, 다음에 누를 단추가 붙는다 */
+.board.board .sk-foot.sk-foot, .board.board .jd-done.jd-done:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 10px 16px; border: 1px solid var(--line); background: var(--well); color: var(--text); }
+.board.board .sk-foot.sk-foot { margin: 8px 4px 0; min-height: 40px; box-sizing: border-box; }
+.board.board .sk-foot.ready, .board.board .jd-done.jd-done:not([hidden]) { background: var(--band); }
+.board.board .sk-foot #fit-note { flex: 1 1 260px; min-height: 0; margin: 0; color: var(--text); font-size: 15px; line-height: 1.4; }
+.board.board .sk-foot #fit-note b { color: var(--text); font-size: 18px; }
+.board.board .sk-foot #fit-note small { color: var(--pale); font-size: 14px; }
+.board.board .sk-foot #practice label { margin: 0; color: var(--text); }
+.board.board .jd-done.jd-done:not([hidden]) { justify-content: space-between; margin: 14px 0 6px; }
+.jd-done p { margin: 0; }
+.board.board .jd-done.jd-done p b { display: block; color: var(--text); font-size: 20px; font-weight: 800; letter-spacing: -0.03em; }
+.board.board .jd-done.jd-done p span { font-size: 15px; color: var(--pale); }
+.jd-done > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.board.board .sk-foot #fit-next button.main-go, .board.board .jd-done button:not([hidden]) { min-height: 44px; margin: 0; padding: 8px 18px; border: 1.5px solid #1d4f78; border-radius: 2px; background: #fff; color: #1d4f78; font-size: 16px; font-weight: 700; }
+.board.board .sk-foot #fit-next button.main-go, .board.board .jd-done button.main-go:not([hidden]) { background: #1d4f78; color: #fff; }
+.jd-done button[hidden] { display: none !important; }
+@media print { .jd-done { display: none !important; } }
+/* 3. 보류 안내는 입력칸 아래 한 줄이다. 그만큼 입력칸을 낮춰 칸이 늘어나지 않게 하고, 적은 글도 가리지 않는다 */
+.board.board .jd-wells .jd-item.jd-item .later-note.later-note:not([hidden]) { justify-content: space-between; margin: 6px 0 0; gap: 6px 10px; }
+.board.board .jd-wells .jd-item.jd-item.jd-item .later-note p { color: var(--text); font-size: 14px; letter-spacing: -0.03em; }
+.board.board .jd-wells .jd-item.jd-item.jd-item .later-note button { min-height: 44px; padding: 4px 12px; border: 1.5px solid #1d4f78; border-radius: 2px; background: #fff; color: #1d4f78; font-size: 14px; }
+@media (min-width: 1200px) {
+  .board.board .jd-wells .jd-item { --less: 0px; }
+  .board.board .jd-wells .jd-item:has(.later-note:not([hidden])) { --less: 32px; }
+  .board.board .jd-editor .jd-wells .jd-item.jd-item.jd-item textarea { height: calc(clamp(66px, (100vh - 566px) / 2 - 16px, 190px) - var(--less)); }
+  .board.board .jd-editor .jd-wells .jd-item.jd-item.jd-item:is(.k-context, .k-role, .k-rubric, .k-flow) textarea { height: calc(clamp(72px, (100vh - 566px) / 2 + 16px, 230px) - var(--less)); }
+  .board.board .jd-wells .jd-item.jd-item .later-note.later-note:not([hidden]) { flex-wrap: nowrap; margin: 4px 0 0; }
+  .board.board .jd-wells .jd-item.jd-item.jd-item .later-note button { min-height: 28px; padding: 0 9px; font-size: 14px; }
+}
+/* 4. 글자. 판단에 쓰는 글을 14px 이상으로 키우고, 그만큼 채점표의 폭을 넓힌다 */
+.board.board .start-box .sk.sk td button { font-size: 14px; line-height: 1.3; letter-spacing: -0.04em; }
+.board.board .sk.sk tr:not(.sk-axis) > th[scope="row"] b { font-size: 16px; }
+.board.board .sk.sk tr:not(.sk-axis) > th[scope="row"] span, .board.board .sk.sk thead th { font-size: 14px; line-height: 1.3; letter-spacing: -0.03em; }
+.board.board .jd-wells .jd-item.jd-item.jd-item textarea { font-size: 15px; }
+.board.board .jd-wells .jd-item.jd-item.jd-item label > span { font-size: 14px; }
+@media (min-width: 1001px) {
+  .board.board > main .start-box:has(.sk) { grid-template-columns: 270px minmax(0, 1fr); }
+  .board.board .sk.sk thead th:first-child { width: 23%; }
+}
+
+/* ===== 재평가 뒤 마감 (2026-12-27) ===== */
+/* 점선은 아직 정하지 않았다는 뜻으로만 쓴다. 모자란 점수는 실선 동그라미에 가로줄이다 */
+.jd-head .fit-read .fit-mark.fit-mark.miss { border: 1.5px solid var(--line); background: #fff; color: var(--text); }
+.board.board .sk-foot:not(.ready, .held) { border: 1px dashed var(--line); background: none; }
+/* 통과와 완성은 옅은 금색, 보류는 흰 바탕에 점선 */
+.board.board .sk-foot.ready, .board.board .jd-done.jd-done.full:not([hidden]) { border: 1.5px solid var(--frame); background: #fbeecb; }
+.board.board .sk-foot.held { border: 1.5px dashed var(--line); background: #fff; }
+.board.board .sk-foot #practice:not([hidden]) { display: flex; flex-wrap: wrap; gap: 8px; }
+.board.board .sk-foot #practice :is(button, label) { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; box-sizing: border-box; margin: 0; padding: 6px 14px; border: 1.5px solid #1d4f78; border-radius: 2px; background: #fff; color: #1d4f78; font-size: 15px; font-weight: 700; cursor: pointer; }
+.board.board .sk-foot #practice label input { margin: 0; }
+/* 다음에 고를 줄 */
+.board.board .sk.sk tr.next:not(.sk-axis) > th[scope="row"] { background: var(--band); }
+.board.board .sk.sk tr.next td button { border-color: #1d4f78; box-shadow: inset 0 0 0 1px #1d4f78; }
+/* 다 쓴 뒤 비어 있는 업무 이름 */
+.board.board .jd-head.jd-head .k-task.need input:not([type="checkbox"]) { border-color: #1d4f78; box-shadow: 0 0 0 1.5px #1d4f78; }
+/* 질문은 답과 같은 크기로 읽힌다 */
+.board.board .jd-wells .jd-item.jd-item.jd-item label > span { font-size: 15px; letter-spacing: -0.045em; line-height: 1.35; }
+/* 좌우 끝을 제목줄에 맞추고, 머리의 층 사이를 띄운다 */
+.board.board .jd-wells .jd-item.jd-item.jd-item.key { outline-offset: -3px; }
+@media (min-width: 1200px) {
+  .board.board .jd-wells.jd-wells { margin-inline: 4px; }
+  .board.board .jd-done.jd-done:not([hidden]) { margin-inline: 4px; }
+  .board.board .jd-form .jd-wells .jd-group.jd-group[style] { margin: 10px 0 5px; }
+  .board.board .jd-head.jd-head .k-criteria fieldset { margin-top: 9px; }
+  .board.board .jd-editor .sheet .jd-wells .jd-item.jd-item .check.check { font-size: 14px; }
+}
+@media (min-width: 1401px) { .board.board .jd-head.jd-head .fit-read { font-size: 14px; } }
+@media (max-width: 760px) {
+  .board.board .jd-wells.jd-wells, .board.board .sk-foot.sk-foot { margin-inline: 0; }
+}
+/* 한 줄로 쌓이면 예시를 고르는 곳이 채점표보다 먼저 온다 */
+@media (max-width: 1000px) {
+  .start-box:has(.sk) .start-ask { order: 1; }
+  .start-box:has(.sk) .start-like { order: 2; }
+  .start-box:has(.sk) .start-fit { order: 3; }
+  .start-box:has(.sk) .data-rule { order: 4; }
+}
+.board.board .jd-wells .jd-item.jd-item.jd-item.key.undecided { border-color: transparent; outline-width: 2.5px; }
+/* 낮은 화면은 입력칸이 이미 낮다. 글이 잘리지 않게 입력칸은 그대로 두고 보류 칸이 있는 줄을 늘린다 */
+@media (min-width: 1200px) and (max-height: 820px) { .board.board .jd-wells .jd-item:has(.later-note:not([hidden])) { --less: 0px; } }
+@media (min-width: 1401px) { .board.board .jd-editor .sheet .jd-wells .jd-item.jd-item .check.check { font-size: 14px; } }
+/* 연습으로 계속하기는 단추로 보이고, 표시하면 짙어진다 */
+.board.board .sk-foot #practice label { position: relative; }
+.board.board .sk-foot #practice label input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.board.board .sk-foot #practice label:has(input:checked) { background: var(--band); }
+.board.board .sk-foot #practice label:has(input:focus-visible) { outline: 2px solid var(--text); outline-offset: 2px; }
+.board.board .sk.sk td button { align-content: center; }
+.board.board .sk.sk td button small { font-size: 14px; font-weight: 600; color: var(--gold); }
+.board.board .sk.sk td.on button small { color: #15242f; }
+@media (min-width: 1001px) { .start-box:has(.sk) .start-like button { width: 100%; text-align: left; } }
+
+/* ===== 에이전트 사원증 (2026-12-27 사용자 결정) =====
+   이 양식의 그림은 사원증 하나뿐이다. 칸마다 그림이나 도장을 더하지 않는다. */
+.id-card { position: relative; display: grid; grid-template-columns: 100px minmax(0, 1fr); align-items: center; gap: 12px; box-sizing: border-box; padding: 13px 12px 9px 11px; border: 1.5px solid #1d4f78; border-radius: 5px; background: #fff; color: #15304a; transition: border-color 0.5s, background-color 0.5s; }
+.id-card .id-slot { position: absolute; top: 4px; left: 50%; width: 30px; height: 5px; box-sizing: border-box; border: 1px solid #1d4f78; border-radius: 3px; transform: translateX(-50%); }
+.id-card svg { display: block; width: 100%; border: 1px solid #1d4f78; }
+.id-face { position: relative; overflow: hidden; }
+.id-face img { position: absolute; bottom: 2%; left: 50%; width: auto; height: 95%; transform: translateX(-50%); }
+.id-tile { fill: #fff; stroke: rgba(43, 100, 144, 0.28); stroke-width: 0.6; transition: fill 0.6s; }
+.id-tile.on.k-context { fill: #df9a7c; }
+.id-tile.on:is(.k-role, .k-rubric) { fill: #8fbea2; }
+.id-tile.on.k-flow { fill: #cdac8c; }
+.id-tile.on:is(.k-tools, .k-guardrail) { fill: #7db2d4; }
+.id-tile.on:is(.k-loopStart, .k-stop) { fill: #c2a6ca; }
+.board.board .id-card small { display: block; color: #35536c; font-size: 14px; font-weight: 600; line-height: 1.3; }
+.board.board .id-card b { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; color: #6d8294; font-size: 16px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.25; word-break: keep-all; overflow-wrap: anywhere; }
+.board.board .id-card.named b { color: #15304a; }
+.board.board .id-card span { display: block; overflow: hidden; color: #35536c; font-size: 14px; line-height: 1.4; text-overflow: ellipsis; white-space: nowrap; }
+.id-card.full { border-color: #a87812; background: #fbeecb; }
+.board .jd-form > .id-card { max-width: 340px; margin: 0 0 14px; }
+.jd-done > .id-card { flex: 0 1 260px; }
+@media (min-width: 1200px) {
+  .board .jd-form { position: relative; }
+  .board .jd-form > .id-card { position: absolute; top: -8px; right: 4px; grid-template-columns: 104px minmax(0, 1fr); gap: 10px; width: var(--card); height: 112px; padding: 0 8px; margin: 0; }
+  /* 아래 4번 칸과 왼쪽 끝을 맞춘다. 네 칸의 폭과 사이 간격에서 계산한다 */
+  .board .jd-form { --card: calc((100% - 38px) / 4); }
+  .board.board .jd-form.jd-form .jd-name.jd-name { margin-right: calc((100% - 38px) / 4 + 20px); }
+  .board.board .jd-form.jd-form .jd-head.jd-head { grid-template-columns: 0.75fr 1.35fr auto; gap: 0 16px; margin-right: calc((100% - 38px) / 4 + 20px); }
+  .board.board .jd-head.jd-head .k-minutes input { width: 92px; }
+  .board.board .jd-head.jd-head .k-criteria fieldset { gap: 0 8px; }
+  /* 판정의 긴 설명은 채점표에 있으므로 여기서는 결론만 둔다 */
+  .board.board .jd-head.jd-head .fit-verdict.fit-verdict { font-size: 0; }
+  .board.board .jd-head.jd-head .fit-verdict.fit-verdict b { font-size: 14px; }
+  .jd-done > .id-card { display: none; }
+  /* 못 정한 칸이 있어 줄이 길어지면 같은 줄의 다른 입력칸도 함께 늘린다 */
+}
+@media (min-width: 1200px) and (max-height: 820px) {
+  .board.board .jd-wells:has(:is(.k-context, .k-role, .k-rubric, .k-flow) .later-note:not([hidden])) .jd-item:is(.k-context, .k-role, .k-rubric, .k-flow):not(:has(.later-note:not([hidden]))),
+  .board.board .jd-wells:has(:is(.k-tools, .k-guardrail, .k-loopStart, .k-stop) .later-note:not([hidden])) .jd-item:is(.k-tools, .k-guardrail, .k-loopStart, .k-stop):not(:has(.later-note:not([hidden]))) { --less: -32px; }
+}
+@media (min-width: 1401px) { .board .jd-form > .id-card { grid-template-columns: 116px minmax(0, 1fr); } }
+@media (min-width: 1200px) and (max-width: 1400px) {
+  .board.board .jd-head.jd-head .fit-read { gap: 5px; font-size: 14px; letter-spacing: -0.04em; }
+}
+@media (prefers-reduced-motion: reduce) { .id-card, .id-tile { transition: none; } }
+@media print { .id-card { display: none; } }
+/* 1200 안팎의 좁은 노트북: 제목은 한 줄로 두고, 체크 칸에 가리던 영문 이름은 뺀다 */
+.board .jd-form .jd-name.jd-name > b { white-space: nowrap; }
+@media (min-width: 1001px) and (max-width: 1260px) {
+  .board.board .jd-form.jd-form .jd-item label b em { display: none; }
+}
+/* 구멍은 사진이 아니라 글자 쪽 위에 둔다 */
+.id-card .id-slot { left: auto; right: 12px; top: 7px; transform: none; }
+.board.board .id-card:not(.named) b { -webkit-line-clamp: 3; color: #35536c; font-size: 14px; font-weight: 600; }
+/* 완성 띠 안의 사원증은 금색에 묻히지 않게 흰 바탕으로 두고 폭을 채운다 */
+.jd-done > .id-card.id-card { background: #fff; }
+@media (max-width: 700px) { .jd-done > .id-card.id-card { flex: 1 1 100%; width: 100%; max-width: none; } }
+/* 세로로 선 사원증은 구멍을 가운데 위에 두고 사진과 떼어 놓는다 */
+@media (max-width: 1199px) { .jd-done > .id-card.id-card { padding-top: 20px; } .jd-done > .id-card .id-slot { right: 50%; transform: translateX(50%); } }
+/* 낮은 화면에서는 마무리 띠를 한 줄로 줄여 화면 안에 들인다 */
+@media (min-width: 1200px) and (max-height: 820px) {
+  .board.board .jd-done.jd-done { padding-block: 6px; margin-top: 8px; }
+  .board.board .jd-done.jd-done > p { display: flex; align-items: baseline; gap: 12px; margin: 0; }
+  .board.board .jd-done.jd-done > p b { font-size: 16px; white-space: nowrap; }
+  .board.board .jd-done.jd-done button { min-height: 36px; padding-block: 4px; }
+}
+
+/* ===== 채점표의 말랑이와 색칠 (2026-12-27 사용자 결정) =====
+   누른 칸은 직무기술서의 칸처럼 가장자리가 고르지 않은 물감으로 찬다. */
+.board.board .sk.sk td button { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 60' preserveAspectRatio='none'%3E%3Cpath fill='%23ecc261' d='M1 1.6 18 .6 41 1.5 63 .4 84 1.3 99.3 .5 99 17 99.6 33 98.9 48 99.5 58.8 80 59.5 58 58.6 35 59.6 16 58.7 .6 59.4 1.1 42 .4 25 1.2 12Z'/%3E%3C/svg%3E"); }
+.sk-photo { position: relative; flex: 0 0 auto; box-sizing: border-box; width: 92px; padding: 11px 5px 5px; border: 1.5px solid #1d4f78; border-radius: 5px; background: #fff; }
+.sk-photo .id-slot { position: absolute; top: 3px; left: 50%; width: 22px; height: 5px; box-sizing: border-box; border: 1px solid #1d4f78; border-radius: 3px; transform: translateX(-50%); }
+.sk-photo svg { display: block; box-sizing: border-box; width: 100%; border: 1px solid #1d4f78; }
+.sk-foot.ready .sk-photo { border-color: #a87812; }
+.board.board .sk-foot.sk-foot { flex-wrap: nowrap; padding: 6px 16px 6px 8px; }
+.board.board .sk-foot #fit-note { flex-basis: 200px; }
+@media (min-width: 1200px) and (max-height: 820px) {
+  .sk-photo { width: 76px; padding: 9px 4px 4px; }
+  .sk-photo .id-slot { top: 2px; }
+  .board.board .sk-foot.sk-foot { padding-block: 3px; margin-top: 5px; }
+}
+@media (max-width: 760px) {
+  .board.board .sk-foot.sk-foot { flex-wrap: wrap; padding: 10px; }
+  .board.board .sk-foot #fit-note { flex: 1 1 150px; }
+  .board.board .sk-foot > div:not(.sk-photo, [hidden]) { flex: 1 1 100%; }
+}
+.board.board .sk-foot #fit-note b i { font-style: normal; }
+@media (min-width: 1200px) and (min-height: 821px) { .sk-photo { width: 108px; } }
+@media (max-width: 760px) {
+  .board.board .sk-foot #fit-note b i { display: none; }
+  .board.board .sk-foot #fit-note b span { display: block; }
+  .board.board .sk-foot #fit-note b span + i + span { font-size: 15px; }
+}
+/* 낮은 화면에서는 사원증이 고정 메뉴에 붙지 않게 윗변을 내린다 */
+@media (min-width: 1200px) and (max-height: 820px) { .board .jd-form > .id-card { top: 0; height: 104px; } }
+@media (max-width: 760px) { .board.board .sk-foot #fit-note b span { text-wrap: balance; } }

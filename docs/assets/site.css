@@ -2612,26 +2612,6 @@ a.resource {
   overflow-wrap: anywhere;
   font: 14px/1.7 Pretendard, sans-serif;
 }
-.doc-cite {
-  display: inline-flex;
-  gap: 3px;
-  margin-left: 4px;
-  vertical-align: 2px;
-}
-.doc-cite button {
-  font: 700 11px Pretendard, sans-serif;
-  min-width: 24px;
-  height: 24px;
-  padding: 0 4px;
-  border-radius: 100px;
-  background: #e0e5e9;
-  color: #26435a;
-}
-.doc-cite-line {
-  margin-top: 10px;
-  font-size: 13px;
-  color: #485a68;
-}
 .doc-checklist {
   list-style: none;
   padding: 0;
@@ -2678,7 +2658,7 @@ a.resource {
 }
 .doc-mistakes b {
   display: block;
-  font-size: 13px;
+  font-size: 14px;
   margin-bottom: 2px;
 }
 .doc-wrong b {
@@ -2712,7 +2692,7 @@ a.resource {
   border-color: #26435a;
 }
 .doc-src-num {
-  font: 700 13px Pretendard, sans-serif;
+  font: 700 14px Pretendard, sans-serif;
   color: #26435a;
   padding-top: 2px;
 }
@@ -2726,7 +2706,7 @@ a.resource {
 .doc-sources small {
   display: block;
   margin-top: 3px;
-  font: 500 13px Pretendard, sans-serif;
+  font: 500 14px Pretendard, sans-serif;
   color: #485a68;
   letter-spacing: 0;
 }
@@ -2735,31 +2715,6 @@ a.resource {
   font-size: 14px;
   line-height: 1.6;
   color: #2f3a43;
-}
-.doc-pager {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin: 8px 0 24px;
-}
-.doc-pager a {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 16px 18px;
-  border: 1px solid #c0cbd4;
-  border-radius: 14px;
-  background: #fbfdfe;
-  font-weight: 700;
-  line-height: 1.45;
-  word-break: keep-all;
-}
-.doc-pager a.next {
-  text-align: right;
-}
-.doc-pager small {
-  font: 600 12px Pretendard, sans-serif;
-  color: #205b88;
 }
 @media (max-width: 1000px) {
   .doc-layout {
@@ -2796,12 +2751,8 @@ a.resource {
     gap: 6px;
     padding: 16px;
   }
-  .doc-mistakes > div,
-  .doc-pager {
+  .doc-mistakes > div {
     grid-template-columns: 1fr;
-  }
-  .doc-pager a.next {
-    text-align: left;
   }
   .doc-table table {
     font-size: 14px;
@@ -3811,7 +3762,7 @@ dialog [data-action="close"] { min-width: 44px; min-height: 44px; }
 @media (max-width: 400px) { .days button { padding-inline: 2px; font-size: 14px; } }
 @media print { #print .week th:nth-child(2), #print .week th:nth-child(4), #print .week th:nth-child(5) { width: 10%; } #print .week th:nth-child(3) { width: 30%; } #print .week th:nth-child(6) { width: 24%; } }
 /* 강의의 작은 라벨은 13.5px 아래로 내려가지 않게 한다. 원 안의 글자와 슬라이드는 따로 맞춘다. */
-main :is(figcaption, figcaption span, .prompt-copy, article > small, .dg-en, .ax-stage, .ax-legend span, .ink-flow li span, .dg-tier em, .dg-file h4, .dg-ps dt, .dg-src small, .dg-src em, .dg-arrow, .dg-outer-head small, .dg-outer-head em, .dg-inner small, .dg-inner em, .il-end small, .doc-cite button):not(.deck-body *, .ax-mini *) { font-size: 13.5px !important; }
+main :is(figcaption, figcaption span, .prompt-copy, article > small, .dg-en, .ax-stage, .ax-legend span, .ink-flow li span, .dg-tier em, .dg-file h4, .dg-ps dt, .dg-src small, .dg-src em, .dg-arrow, .dg-outer-head small, .dg-outer-head em, .dg-inner small, .dg-inner em, .il-end small, .doc-cite button):not(.deck-body *, .ax-mini *) { font-size: 14px !important; }
 
 /* ===== 01강 에이전트 경영 팔레트와 에이전트 업무 캔버스 (2026-12-25) ===== */
 .axm, .axl { --m-ink: #162631; --m-brown: #203e55; --m-blue: #3f5a76; --m-terra: #12324c; --m-peach: #85bae2; --m-pink: #d0e0ec; --m-ivory: #edf3f8; --m-deep: #1c4f76; color: var(--m-ink); }

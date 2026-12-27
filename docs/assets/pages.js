@@ -4,9 +4,9 @@
 window.AX_PAGES = window.AX_PAGES || {};
 
 // 홈 화면 카드 순서와 같은 순서다. 이전·다음 이동과 카드 연결이 이 배열을 따른다.
-// 실습 준비(prep)는 AX_PAGES가 아니라 site.js가 그리는 화면이라 이전·다음에만 쓴다.
+// 실습 준비(prep)는 준비 단계의 카드에서 뺐다(2026-12-27 사용자 요청). 첫 화면의 바로 가기와 맨 아래 단추로 연다.
 const pageOrder = [
-  ["curriculum", "prep", "l00", "loops", "find", "criteria", "distill", "sample"],
+  ["curriculum", "cherny", "l00", "loops", "criteria", "find", "distill", "sample"],
   ["l01", "l02", "l03", "l04", "convert"],
   ["l05", "runcheck", "rubric", "troubleshoot"],
   ["l06", "l07", "l08", "reviewer"],
@@ -16,7 +16,7 @@ const pageOrder = [
 // resources[i][n] 카드가 여는 페이지. 작성기 카드는 작업 화면으로 바로 간다.
 // 샘플(sample)은 카드가 없고 업무 선정 기준(criteria) 안에서 연다.
 const cardPages = [
-  ["find", "criteria", "distill", null],
+  ["criteria", "find", "distill", null],
   ["l01", "l02", "l03", "l04", "convert"],
   ["l05", "runcheck", "rubric", null, "troubleshoot"],
   ["l06", "l07", "l08", "reviewer"],
@@ -46,51 +46,15 @@ function cardPage(i, n) {
 function pageText(v) {
   return escapeText(v);
 }
-function citeMarks(list) {
-  if (!Array.isArray(list) || !list.length) return "";
-  return (
-    '<span class="doc-cite">' +
-    list
-      .map(
-        (n) =>
-          `<button type="button" data-jump="doc-src-${n}" aria-label="근거 자료 ${n}번으로 이동">${n}</button>`,
-      )
-      .join("") +
-    "</span>"
-  );
-}
+// 본문에는 근거 번호를 달지 않는다(2026-12-27 사용자 요청). 데이터의 cite는 어느 출처에서 왔는지 남긴 기록이고, 화면에는 맨 아래 근거 자료만 보인다.
 // 01강 하네스 도식: 6대 하네스 요소가 LLM을 둘러싸고, 2개 루프 요건이 그 실행을 반복시킨다.
-// 원 배치는 유지하고, 칸마다 라인아트 아이콘을 넣는다. 아이콘은 inkIcons, secArt에서 가져온다.
-// 원 도식의 선. 바깥 테, 여섯 칸이 놓이는 궤도, 칸 원, 가운데 원을 펜 선으로 그린다.
-function hfSketch() {
-  const pos = [[66, 22], [82, 50], [66, 78], [34, 78], [18, 50], [34, 22]];
-  const wob = (cx, cy, r, k) => {
-    // 손으로 그린 원: 반지름을 조금씩 흔들고 끝을 살짝 겹친다.
-    let d = "";
-    for (let i = 0; i <= 98; i++) {
-      const a = (i / 96) * Math.PI * 2 + k;
-      const rr = r * (1 + 0.008 * Math.sin(a * 3 + k * 3));
-      d += `${i ? "L" : "M"}${(cx + rr * Math.cos(a)).toFixed(2)} ${(cy + rr * Math.sin(a)).toFixed(2)}`;
-    }
-    return d;
-  };
-  return `<svg class="hf-sketch" viewBox="0 0 100 100"><g class="ink">
-    <circle class="hf-outer" cx="50" cy="50" r="48.5"/>
-    <circle class="hf-orbit" cx="50" cy="50" r="32"/>
-    ${pos.map(([x, y], k) => `<path class="pp" d="${wob(x, y, 13.6, k)}"/>`).join("")}
-    <path class="hf-core-ring" d="${wob(50, 50, 16.4, 2)}"/>
-  </g></svg>`;
-}
+// 나무판, 물감 칸, 아이콘, 반복 문구는 직무기술서 판(site.js의 jdBoard)과 같은 것을 불러 쓴다. 뜻과 예시는 도식 아래의 표에 있다.
 function harnessDiagram() {
-  const parts = [["Context", "목표·배경", "folder"], ["Role", "역할", "hire"], ["Rubric", "평가 기준", "ruler"], ["Tools", "도구", "wrench"], ["Workflow", "작업 순서", "form"], ["Guardrail", "금지선", "shield"]];
-  const loop = [["Trigger", "시작 조건", "무엇이 루프를 시작하는지 정합니다", "예: 프롬프트 입력, 예약된 시각, 새 메일·파일 도착", "clock"], ["Stop", "종료 규칙", "성공 조건, 최대 반복 수, 실패 시 출구를 정합니다", "예: /goal 완료 기준 충족, 최대 반복 수, 10분 제한", "stop"]];
-  const art = (key, cls) => `<svg class="${cls}" viewBox="0 0 120 112" aria-hidden="true"><g class="ink">${inkIcons[key] || secArt[key] || ""}</g></svg>`;
-  return `<figure class="harness-fig hf-art" role="img" aria-label="6대 하네스 요소(Context, Role, Rubric, Tools, Workflow, Guardrail)가 LLM을 둘러싸고, 2개 루프 요건(Trigger 시작 조건, Stop 종료 규칙)이 하네스를 반복 실행합니다.">
-    <div class="hf-ring" aria-hidden="true">${hfSketch()}<div class="hf-core"><small>엔진</small><b>LLM</b><span>스킬을 읽고 일함</span></div>
-    ${parts.map(([en, ko, key], k) => `<div class="hf-node n${k + 1}">${art(key, "hf-icon")}<b><i>${k + 1}</i>${en}</b><span>${ko}</span></div>`).join("")}</div>
-    <div class="hf-loop" aria-hidden="true"><span class="hf-pill">Loop · 종료 조건까지 반복</span>
-    ${loop.map(([en, ko, d, ex, key], k) => `${k ? '<p class="hf-repeat">↓ 하네스를 반복 실행 ↻</p>' : ""}<div class="hf-card">${art(key, "hf-card-icon")}<div><h4><i>${k + 7}</i>${en} · ${ko}</h4><p>${d}</p><em>${ex}</em></div></div>`).join("")}</div>
-  </figure>`;
+  const art = (k) => `<svg class="jb-art" viewBox="0 0 64 64">${cellArt[k]}</svg>`;
+  return `<figure class="jd-board harness-board" role="img" aria-label="6대 하네스 요소(Context, Role, Rubric, Workflow, Tools, Guardrail)가 LLM을 둘러싸고, 2개 루프 요건(Trigger 시작 조건, Stop 종료 규칙)에 따라 실행과 검증을 반복합니다."><div class="jb-paper" aria-hidden="true">
+    <div class="jb-pal">${boardWood}
+    ${cells.map(([k, en, ko], n) => `<div class="jb-node n${n + 1}">${paintDab(n)}${art(k)}<span class="jb-name"><i>${n + 1}</i>${en}</span><span class="jb-ko">${ko}</span></div>`).join("")}</div>
+  </div></figure>`;
 }
 // 슬라이드형 도식. 데이터는 페이지 파일에 두고, 모양은 여기서만 정한다.
 // 라인아트 세밀화: 가는 펜 한 자루, 따뜻한 종이, 강조색 하나. 잉크는 currentColor, 종이는 .pp.
@@ -199,7 +163,7 @@ function inkDefs() {
   return `<svg class="ink-defs" width="0" height="0" aria-hidden="true"><filter id="ink-wobble" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="1.6"/><feGaussianBlur stdDeviation="0.15"/></filter></svg>`;
 }
 function inkFlow(f) {
-  return `<figure class="ink-flow"><figcaption>${pageText(f.label || "")}</figcaption><ol>${f.items
+  return `<figure class="ink-flow${f.items.length === 6 ? " six" : ""}"><figcaption>${pageText(f.label || "")}</figcaption><ol>${f.items
     .map(([k, t, d], i) => `<li class="${(f.muted || []).includes(i) ? "muted" : ""}"><svg viewBox="0 0 120 112" aria-hidden="true"><g class="ink">${inkIcons[f.ink[i]] || secArt[f.ink[i]] || ""}<path class="fine ground" d="M8 109 Q60 106 112 109"/></g></svg><small>${pageText(k)}</small><b>${pageText(t)}</b>${d ? `<span>${pageText(d)}</span>` : ""}</li>`)
     .join("")}</ol>${f.note ? `<p class="ink-note">${pageText(f.note)}</p>` : ""}</figure>`;
 }
@@ -273,10 +237,12 @@ const axHole = (() => {
   const [x, y] = axPolar(834, -47).map((v) => +v.toFixed(1));
   return `<g transform="translate(${x} ${y}) rotate(43)"><ellipse class="axm-hole-in" rx="50" ry="78"/><ellipse class="axm-hole" cx="4" cy="5" rx="43" ry="70"/></g>`;
 })();
-// 질문 칸 하나. 바깥 끝은 반듯한 호로 맺는다(2026-12-26).
-function axDaub(r1, a1, a2) {
+// 질문 칸 하나. 바깥 끝을 짜 놓은 물감처럼 둥글고 고르지 않게 맺는다.
+function axDaub(r1, a1, a2, i) {
+  const w = a2 - a1, wave = (k) => 4 * Math.sin(i * 1.9 + k * 2.3);
+  const pts = [[0, 676], [0.03, 712], [0.12, 738], [0.3, 743], [0.5, 736], [0.7, 744], [0.88, 738], [0.97, 712], [1, 676]].map(([t, rr], k) => axPolar(rr + (k > 1 && k < 7 ? wave(k) : 0), a1 + w * t));
   const p = (rr, a) => axPolar(rr, a).map((n) => n.toFixed(1)).join(" ");
-  return `M${p(r1, a1)} L${p(740, a1)} A740 740 0 0 1 ${p(740, a2)} L${p(r1, a2)} A${r1} ${r1} 0 0 0 ${p(r1, a1)} Z`;
+  return `M${p(r1, a1)} L${p(676, a1)} ${axSmooth(pts)} L${p(r1, a2)} A${r1} ${r1} 0 0 0 ${p(r1, a1)} Z`;
 }
 const axGlint = (a1) => { const p = (a) => axPolar(716, a).map((n) => n.toFixed(1)).join(" "); return `<path class="axm-glint" d="M${p(a1 + 2.6)} A716 716 0 0 1 ${p(a1 + 6.6)}"/>`; };
 // 반원의 질문은 칸이 좁아 원본과 같은 곳에서 줄을 바꾼다. 이어 붙이면 AX_FRAMEWORK의 질문과 같아야 한다.
@@ -328,8 +294,10 @@ function axBlob(x, y, rx, ry, seed) {
 // 물감의 두께(아래쪽 그늘)와 윤기(위쪽 빛)
 const axPaint = (x, y, rx, ry, seed, cls) => `<path class="axp-shade" d="${axBlob(x + 4, y + 8, rx, ry, seed)}"/><path class="${cls}" d="${axBlob(x, y, rx, ry, seed)}"/><path class="axp-shine" d="M${x - rx * 0.86} ${y - ry * 0.4} Q${x - rx * 0.82} ${y - ry * 0.8} ${x - rx * 0.5} ${y - ry * 0.84}"/>`;
 // 아래쪽 의제의 질문 칸. 윗변은 핵심 과제 띠에 붙고, 아랫변은 반원의 물감처럼 고르지 않게 맺는다.
-function axDrip(x, w, y1, y2) {
-  return `M${x} ${y1} H${x + w} V${y2} H${x} Z`;
+function axDrip(x, w, y1, y2, i) {
+  const s = 5 * Math.sin(i * 1.9), h = y2 - 6;
+  const pts = [[0, h - 62], [0.03, h - 27], [0.15, h - 5 + s], [0.5, h - s * 0.6], [0.84, h - 3 - s], [0.97, h - 29], [1, h - 62]].map(([t, y]) => [x + w * t, y]);
+  return `M${x} ${y1} L${x} ${h - 62} ${axSmooth(pts)} L${x + w} ${y1} Z`;
 }
 // 위쪽 반원: 사업 재설계와 업무 재설계, 가운데 전략 의도. fs는 질문 글자 크기, plain은 번호와 의제 이름만 싣는 휴대전화용이다.
 function axHalf(fs, plain) {
@@ -389,7 +357,7 @@ function axWheel() {
   <div class="axm-list"><div class="axm-intent"><p><b>전략 의도</b>우리 조직은 AI로 누구의 어떤 문제를 풀고, 무엇을 얼마나 개선할까?</p>${key}</div>${list}</div>
   <figcaption>${key}<span>© axroasting.com</span></figcaption></figure></div>`;
 }
-// 설명 섹션 옆에 붙는 축소 도표. 짙은 남색 채움은 그 절이 설명하는 부분이다.
+// 설명 섹션 옆에 붙는 축소 도표. 색을 채운 칸은 그 절이 설명하는 부분이다.
 const axMiniText = {
   core: "전략 의도",
   roles: "4대 의제, 8가지 과제",
@@ -399,7 +367,7 @@ const axMiniText = {
 function axMini(focus) {
   const F = window.AX_FRAMEWORK;
   if (!F) return "";
-  // 의제 색은 큰 도표와 같다. r0 블루, r1 짙은 남색, r2 강철색, r3 청록 기운의 남색이다.
+  // 의제 색은 큰 도표와 같다. r0 블루, r1 테라코타, r2 초록, r3 자주다.
   const tone = (i) => " r" + (i >> 2);
   const lit = (i) => focus === "roles" || (focus === "course" && F.courseScope[i]) || (focus === "rest" && !F.courseScope[i]);
   let g = `<path class="axm-rim" d="${axRimPath} V1130 C1598 1230 1570 1258 1470 1262 H1060 C1010 1262 1000 1240 950 1240 C900 1240 890 1262 840 1262 H130 C30 1258 2 1230 2 1130 Z"/>${axHole}`;
@@ -426,7 +394,7 @@ function axScope() {
 // 묶음마다 [질문들 [번호(0부터), 줄바꿈], 단계들 [번호, 이름, 산출물]]. 줄을 이어 붙이면 AX_FRAMEWORK의 질문과 같아야 한다.
 const axFlow = [
   [[[4, ["어떤 일부터", "에이전트에게 위임할까?"]]], [[1, "선정", ["맡길 업무 하나"]]]],
-  [[[5, ["어떤 경험과 판단 기준을", "조직에 남길까?"]]], [[2, "증류", ["직무기술서"]]]],
+  [[[5, ["어떤 경험과 판단 기준을", "조직에 남길까?"]]], [[2, "증류", ["에이전트 직무기술서"]]]],
   [[[6, ["사람과 에이전트는 언제,", "어떻게 일을 주고받을까?"]]], [[3, "채용", ["작업 지침(스킬)"]], [4, "실행", ["수습 일지"]]]],
   [[[7, ["성과를 어떻게 검증하고,", "무엇을 바꿀까?"]]], [[5, "검증", ["검수 에이전트", "시험 결과"]], [6, "개선", ["운영 계획서"]]]],
 ];
@@ -516,10 +484,16 @@ function axCanvas() {
   <div class="axl-phone"><p class="axl-phone-t"><b>에이전트 업무 캔버스</b><span>Agentic Workflow Canvas</span></p><p class="axl-phone-i"><b>전략 의도</b>우리 조직은 AI로 누구의 어떤 문제를 풀고, 무엇을 얼마나 개선할까?</p><ol>${axFlow.map(([list, stages]) => `<li>${list.map(([q, lines]) => `<p><i>${axNum(q)}</i><b>${pageText(lines.join(" "))}</b></p>`).join("")}<ul>${stages.map(([no, name, outs]) => `<li class="${no === 6 ? "last" : ""}">${axStageNo(no)}<b>${name}</b><em>${axGloss[no]}</em><span>${pageText(outs.join(", "))}</span></li>`).join("")}</ul></li>`).join("")}${ret}</ol></div>
   <ul class="axl-legend">${axLoops.map(([cls, name, when, act]) => `<li class="axl-${cls}">${axLoopName(cls, name)}<span>${when} ${act}.</span></li>`).join("")}</ul></figure>`;
 }
+// 「노하우 증류 캔버스」. 업무 캔버스와 같은 이젤에 세 단계를 왼쪽부터 놓는다. 칸은 HTML이라 글 길이에 맞춰 늘고, 휴대폰에서는 단계마다 위아래로 쌓인다.
+function distillCanvas({ title, gate, head, steps }) {
+  return `<figure class="dc-fig"><i class="dc-clip" aria-hidden="true"></i><div class="dc-cloth"><div class="dc-top"><b>${pageText(title)}</b><p><strong>${pageText(gate[0])}</strong>${pageText(gate[1])}</p></div><div class="dc-grid"><div class="dc-head" aria-hidden="true"><i></i>${head.map((t) => `<b>${pageText(t)}</b>`).join("")}</div>${steps
+    .map(([name, ...cells], i) => `<section class="dc-step"><h3><small>순서 ${i + 1}</small>${pageText(name)}</h3>${cells.map((c, k) => `<div class="dc-c${k}"><small>${pageText(head[k])}</small><p>${pageText(c)}</p></div>`).join("")}</section>`)
+    .join("")}</div></div><i class="dc-ledge" aria-hidden="true"></i><i class="dc-legs" aria-hidden="true"></i></figure>`;
+}
 // 단계별 할 일. 첫 도식(axCanvas)의 번호, 띠, 단계 상자, 화살표를 그대로 쓰고 하는 일과 산출물을 붙인다.
 const axWork = {
   1: ["사업 기여도와 위임 가능성을 채점해 맡길 업무를 고릅니다", [["맡길 업무 하나", "#p/criteria"]]],
-  2: ["담당자가 머릿속으로 하던 판단을 묻고 글로 옮깁니다", [["직무기술서", "#design"]]],
+  2: ["담당자가 머릿속으로 하던 판단을 묻고 글로 옮깁니다", [["에이전트 직무기술서", "#design"]]],
   3: ["에이전트가 따를 작업 순서와 사람에게 넘길 일을 정합니다", [["작업 지침(스킬)", "#p/l02"]]],
   4: ["1주 동안 에이전트를 실행하고 날마다 결과를 판정해 적습니다", [["수습 일지", "#p/l05"]]],
   5: ["결과를 따로 검사하는 에이전트를 만들고, 틀린 결과물로 시험합니다", [["검수 에이전트", "#p/l07"], ["시험 결과", "#p/l08"]]],
@@ -596,22 +570,24 @@ const boardShape = () => "";
 // 업무 선정 프레임워크. 여섯 항목의 점수별 기준표와 본격 위임 조건이다.
 function frameFigure(f) {
   const cols = [0, 1, 2, 3, 4];
+  // 직무기술서의 업무 채점표(site.js의 scoreCard)와 같은 도면이다. 축은 가로 띠로 놓는다(2026-12-27 사용자 결정).
   const body = f.axes
-    .map((axis, a) => `<tbody>${axis.rows
-      .map(([name, ask, levels], i) => `<tr>${i ? "" : `<th class="sc-axis" scope="rowgroup" rowspan="${axis.rows.length}">${pageText(axis.name)}<small>${axis.max}점</small><span>${pageText(axis.ask)}</span></th>`}<th class="sc-item" scope="row"><b>${pageText(name)}<i>${levels.length - 1}점</i></b><span>${pageText(ask)}</span></th>${cols
-        .map((n) => (levels[n] ? `<td data-head="${n}점"${n === levels.length - 1 ? ' class="top"' : ""}><button type="button" data-score="${a}-${i}-${n}" aria-pressed="false" aria-label="${pageText(name)} ${n}점, ${pageText(levels[n])}">${pageText(levels[n])}</button></td>` : `<td class="none" aria-label="해당 없음">${a === f.axes.length - 1 && i === axis.rows.length - 1 ? fmHole : ""}</td>`))
+    .map((axis, a) => `<tbody><tr class="sc-band"><th class="sc-axis" colspan="6" scope="rowgroup"><b>${pageText(axis.name)}</b><span>${pageText(axis.ask)}</span><small>기준 7점 이상${axis.min ? `, 항목마다 ${axis.min}점 이상` : ""}</small><em>${axis.max}점 만점</em></th></tr>${axis.rows
+      .map(([name, ask, levels], i) => `<tr><th class="sc-item" scope="row"><b>${pageText(name)}<i>${levels.length - 1}점</i></b><span>${pageText(ask)}</span></th>${cols
+        .map((n) => (levels[n] ? `<td data-head="${n}점"><button type="button" data-score="${a}-${i}-${n}" aria-pressed="false" aria-label="${pageText(name)} ${n}점, ${pageText(levels[n])}">${pageText(levels[n])}</button></td>` : `<td class="none" aria-label="해당 없음"></td>`))
         .join("")}</tr>`)
       .join("")}</tbody>`)
     .join("");
-  return `<figure class="score-fig frame-fig"><label class="sc-name"><span>업무 이름</span><input type="text" maxlength="40" autocomplete="off" data-score-name placeholder="맡기고 싶은 업무 하나"></label><table><thead><tr><th scope="col">평가 축</th><th scope="col">평가 항목</th>${cols.map((n) => `<th scope="col">${n}점</th>`).join("")}</tr></thead>${body}</table>
+  return `<figure class="score-fig frame-fig"><label class="sc-name"><span>업무 이름</span><input type="text" maxlength="40" autocomplete="off" data-score-name placeholder="맡기고 싶은 업무 하나"></label><table><thead><tr><th scope="col">평가 항목</th>${cols.map((n) => `<th scope="col">${n}점</th>`).join("")}</tr></thead>${body}</table>
 <div class="sc-live" hidden><div class="sc-map" aria-hidden="true">${["위임 준비", "본격 위임", "보류", "우선 실험"].map((n, i) => `<span class="c${i}" data-cell="${n}">${n}</span>`).join("")}<i class="sc-pin"></i></div><p role="status"></p><button type="button" data-score-reset aria-label="이 업무 점수 지우기">지우기</button></div></figure>`;
 }
 // 누르는 점수표. 업무 하나의 점수를 실행 점검표와 같은 저장소에 두고, 합계와 판정을 바로 보여 준다.
 const scoreTask = 0; // 업무 세 개를 채점하던 때의 저장 키를 그대로 쓴다
 // 2026-12-25에 채점 기준이 두 번 바뀌어 키를 score3으로 올렸다. 옛 기준으로 누른 점수(score-, score2-)는 읽지 않는다. 기준이 다시 크게 바뀌면 숫자를 올린다.
 const scoreKey = (t, a, i) => `score3-${t}-${a}-${i}`;
-function scoreState(t, f) {
-  const [biz, del] = f.axes.map((axis, a) => axis.rows.map((_, i) => docChecks[scoreKey(t, a, i)]));
+// 작성기의 채점표(site.js의 scoreCard)도 같은 판정을 쓰고, 점수를 읽는 곳(get)만 다르다.
+function scoreState(t, f, get = (a, i) => docChecks[scoreKey(t, a, i)]) {
+  const [biz, del] = f.axes.map((axis, a) => axis.rows.map((_, i) => get(a, i)));
   const known = (l) => l.filter((n) => n !== undefined), sum = (l) => known(l).reduce((x, y) => x + y, 0);
   const left = 6 - known(biz).length - known(del).length;
   const max = biz.reduce((x, n, i) => x + (n ?? f.axes[0].rows[i][2].length - 1), 0);
@@ -655,6 +631,8 @@ function paintScore(fig = document.querySelector("main .frame-fig")) {
     : s.verdict
       ? `<strong>${s.verdict}</strong>${total}<span class="sc-next">${s.left ? `남은 ${s.left}개와 관계없이 정해졌습니다. ` : ""}${pageText(f.next[s.verdict])}</span>`
       : `<strong>${s.left}개 남았습니다</strong>${total}${s.profitOnly ? "<span>손익 기여 점수에 따라 판정이 달라집니다. 월 순기여부터 확인합니다.</span>" : ""}`;
+  fig.querySelector(".sc-live").classList.toggle("ready", !!s.verdict && s.pass); // 맡겨도 되는 판정은 옅은 금색
+  fig.querySelector(".sc-live").classList.toggle("held", !!s.verdict && !s.pass);
   paintMatrix(fig, s);
   const name = fig.querySelector("[data-score-name]"), saved = docChecks["scorename-" + scoreTask] || "";
   if (name.value !== saved) name.value = saved;
@@ -684,13 +662,11 @@ document.addEventListener("click", (e) => {
   } catch {}
   paintScore();
 });
-// 업무 후보의 네 칸. 세로는 빈도, 가로는 판단 기준이라 어떤 업무든 한 칸에만 들어간다. 순서는 왼쪽 위부터 읽는 순서다.
-const findCells = [["먼저 맡길 일", "자주 하고, 기준이 명확하다"], ["기준부터 적을 일", "자주 하고, 기준이 머릿속에 있다"], ["나중에 맡길 일", "가끔 하고, 기준이 명확하다"], ["사람이 계속할 일", "가끔 하고, 기준이 머릿속에 있다"]];
-// 업무 지도. 부서 아홉의 업무 예시다. 칸을 누르면 O*NET 원문과 출처가 나오고, 우리 회사에서 해당하는 칸을 골라 후보로 적는다.
+// 업무 지도. 부서 아홉의 업무 예시다. 나무 팔레트에 부서마다 다른 물감을 하나씩 짜 놓는다. 칸을 누르면 O*NET 원문과 출처가 나오고, 하나를 고르면 채점표의 업무 이름(scorename)으로 넘어간다.
 function workmapFigure({ rows }) {
-  return `<figure class="wm-fig" data-dept="0"><div class="wm-depts" role="group" aria-label="부서 고르기">${rows.map(([d], r) => `<button type="button" data-wm-dept="${r}" aria-pressed="${!r}">${pageText(d)}</button>`).join("")}</div><table><thead><tr><th scope="col">부서</th><th scope="col" class="paint" colspan="4">${fmDaub(0)}<span>업무 예시</span></th></tr></thead><tbody>${rows
-    .map(([d, cells], r) => `<tr class="${r ? "" : "cur"}"><th scope="row">${pageText(d)}</th>${cells.map(([ko], c) => `<td><button type="button" data-wm="${r}-${c}" aria-pressed="false">${pageText(ko)}</button></td>`).join("")}</tr>`)
-    .join("")}</tbody></table><div class="wm-live" role="status" hidden></div><figcaption><small lang="en">This page includes information from the <a href="https://www.onetcenter.org/database.html" target="_blank" rel="noopener">O*NET 31.1 Database</a> by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> license. O*NET® is a trademark of USDOL/ETA. AX Roasting has modified all or some of this information. USDOL/ETA has not approved, endorsed, or tested these modifications.</small></figcaption></figure>`;
+  return `<figure class="wm-fig" data-dept="0">${fmPlain}<div class="wm-depts" role="group" aria-label="부서 고르기">${rows.map(([d], r) => `<button type="button" class="w${r}" data-wm-dept="${r}" aria-pressed="${!r}">${pageText(d)}</button>`).join("")}</div><table><thead><tr><th scope="col">부서</th><th scope="col" colspan="4">업무 예시</th></tr></thead><tbody>${rows
+    .map(([d, cells], r) => `<tr class="w${r}${r ? "" : " cur"}"><th scope="row">${fmBlob(r % 4)}<span>${pageText(d)}</span></th>${cells.map(([ko], c) => `<td><button type="button" data-wm="${r}-${c}" aria-pressed="false">${pageText(ko)}</button></td>`).join("")}</tr>`)
+    .join("")}</tbody></table><div class="wm-live" role="status" hidden></div><figcaption><small lang="en">This page includes information from the <a href="https://www.onetcenter.org/database.html" target="_blank" rel="noopener">O*NET 31.1 Database</a> by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> license. O*NET® is a trademark of USDOL/ETA. AX Roasting has modified all or some of this information. USDOL/ETA has not approved, endorsed, or tested these modifications.</small>${fmThumb}</figcaption></figure>`;
 }
 document.addEventListener("click", (e) => {
   const b = e.target.closest?.("main .wm-fig :is([data-wm], [data-wm-dept], [data-wm-add])");
@@ -704,84 +680,32 @@ document.addEventListener("click", (e) => {
     live.hidden = true;
     return;
   }
-  const [r, c, q] = (b.dataset.wm || b.dataset.wmAdd).split("-").map(Number), [ko, code, en] = rows[r][1][c];
+  const [r, c] = (b.dataset.wm || b.dataset.wmAdd).split("-").map(Number), [ko, code, en] = rows[r][1][c];
   if (b.dataset.wmAdd) {
-    const old = findName(q), from = findCells.findIndex((_, i) => findName(i) === ko);
-    if (old && old !== ko && !confirm(`「${findCells[q][0]}」 칸에 이미 「${old}」 업무가 있습니다. 「${ko}」 업무로 바꿀까요?`)) return;
-    // 한 업무는 한 칸에만 둔다. 다른 칸에 적혀 있으면 그 칸을 비운다
-    [[from, ""], [q, ko]].filter(([i]) => i >= 0).forEach(([i, v]) => {
-      const input = document.querySelector(`main [data-find="${i}"]`);
-      input.value = v;
-      input.dispatchEvent(new Event("input", { bubbles: true }));
-    });
+    const old = scoreName(), scored = Object.keys(docChecks).filter((k) => k.startsWith(`score3-${scoreTask}-`));
+    // 다른 업무의 점수가 새 업무에 붙지 않게, 지우기 전에 묻는다
+    if (old !== ko && (old || scored.length)) {
+      if (!confirm(scored.length ? `채점표에 ${old ? `「${old}」의` : "이미 매긴"} 점수가 있습니다. 점수를 지우고 「${ko}」 채점을 새로 시작할까요?` : `채점할 업무가 「${old}」로 적혀 있습니다. 「${ko}」로 바꿀까요?`)) return;
+      scored.forEach((k) => delete docChecks[k]);
+    }
+    docChecks["scorename-" + scoreTask] = ko;
+    try {
+      localStorage.setItem(docCheckKey, JSON.stringify(docChecks));
+    } catch {}
+    paintFind();
   } else {
     fig.querySelectorAll("[data-wm]").forEach((x) => x.setAttribute("aria-pressed", x === b));
   }
-  const at = findCells.findIndex((_, i) => findName(i) === ko), added = at >= 0;
+  const added = scoreName() === ko, frame = window.AX_PAGES.criteria.sections.findIndex((s) => s.frame);
   live.hidden = false;
-  live.innerHTML = `<div><strong>${pageText(ko)}</strong><p>출처: 미국 노동부 O*NET, <a href="https://www.onetonline.org/link/details/${code}.00" target="_blank" rel="noopener">${pageText(occ[code])}(${code})</a></p><details><summary>영어 원문 보기</summary><q lang="en">${pageText(en)}</q></details></div><p class="wm-ask">${added ? `「${findCells[at][0]}」 칸에 적었습니다. 다른 업무를 더 눌러도 됩니다.` : "우리 회사에서는 어느 칸에 들어갑니까?"}</p><div class="wm-quad" role="group" aria-label="후보를 적을 칸">${findCells.map(([n, d], i) => `<button type="button" data-wm-add="${r}-${c}-${i}" aria-pressed="${i === at}">${n}<small>${d}</small></button>`).join("")}</div>${added ? `<button type="button" class="cta" data-jump="${fig.closest("section").nextElementSibling.id}">후보 다듬기로 ↓</button>` : ""}`;
-  if (b.dataset.wmAdd) live.querySelector('[data-wm-add][aria-pressed="true"]').focus({ preventScroll: true });
+  live.innerHTML = `<div><strong>${pageText(ko)}</strong><p>출처: 미국 노동부 O*NET, <a href="https://www.onetonline.org/link/details/${code}.00" target="_blank" rel="noopener">${pageText(occ[code])}(${code})</a></p><details><summary>영어 원문 보기</summary><q lang="en">${pageText(en)}</q></details></div>${added ? `<p class="wm-ask">채점할 업무로 골랐습니다.</p><div class="wm-go"><button type="button" class="wm-more" data-jump="${fig.closest("section").nextElementSibling.id}">후보 다듬기</button><a class="cta" href="${fileOf("criteria")}#doc-sec-${frame}">채점하기 →</a></div>` : `<button type="button" class="cta" data-wm-add="${r}-${c}">이 업무 고르기</button>`}`;
+  if (b.dataset.wmAdd) live.querySelector(".cta").focus({ preventScroll: true });
 });
-// 업무 후보 판. 네 칸에 적은 후보 가운데 하나를 고르면 채점표의 업무 이름(scorename)으로 넘어간다.
-// 마지막 칸은 사람이 계속할 일이라 고르기 단추를 두지 않는다. 좁은 화면에서는 축을 숨기고 칸마다 조건을 적는다.
-function findFigure({ cols, rows, cells }) {
-  const axis = ([t, d], cls) => `<div class="ff-axis ${cls}"><strong>${pageText(t)}</strong><span>${pageText(d)}</span></div>`;
-  const cell = ([next, eg], i) => `<section class="ff-cell f${i}">${fmDaub(i)}<h3>${findCells[i][0]}</h3><b class="ff-when">${findCells[i][1]}</b><p>${pageText(next)}</p><small>예: ${pageText(eg)}</small><div><input type="text" maxlength="40" autocomplete="off" data-find="${i}" aria-label="${findCells[i][0]}, 내 업무" placeholder="내 업무 적기">${i < 3 ? `<button type="button" data-find-pick="${i}" aria-pressed="false">고르기</button>` : ""}</div></section>`;
-  return `<div class="find-fig"><div class="ff-grid"><i aria-hidden="true"></i>${cols.map((c) => axis(c, "ff-col")).join("")}${rows.map((w, y) => axis(w, "ff-row") + cell(cells[y * 2], y * 2) + cell(cells[y * 2 + 1], y * 2 + 1)).join("")}</div><p class="ff-live" role="status" hidden></p></div>`;
-}
-// 옛 네 유형(반복, 판단, 쏠림, 미룸)에 적은 값이 엉뚱한 칸에 나오지 않게 저장 키를 find-에서 find2-로 바꿨다
-const findName = (i) => (docChecks["find2-" + i] || "").trim();
-function saveChecks() {
-  try {
-    localStorage.setItem(docCheckKey, JSON.stringify(docChecks));
-  } catch {}
-}
+const scoreName = () => (docChecks["scorename-" + scoreTask] || "").trim();
+// 채점할 업무로 고른 칸을 지도에 표시한다
 function paintFind() {
-  // 후보로 적은 업무는 지도의 칸에도 표시한다
-  document.querySelectorAll("main [data-wm]").forEach((b) => b.classList.toggle("added", findCells.some((_, i) => findName(i) === b.firstChild.textContent)));
-  document.querySelectorAll(".find-fig").forEach((fig) => {
-    const pick = docChecks.find2pick;
-    fig.querySelectorAll("[data-find]").forEach((x) => {
-      const i = Number(x.dataset.find), v = docChecks["find2-" + i] || "", b = fig.querySelector(`[data-find-pick="${i}"]`), on = pick === i;
-      if (x.value !== v) x.value = v;
-      if (b) {
-        b.disabled = !v.trim();
-        b.setAttribute("aria-pressed", on);
-        b.textContent = on ? "골랐습니다" : "고르기";
-      }
-      x.closest(".ff-cell").classList.toggle("on", on);
-    });
-    const live = fig.querySelector(".ff-live"), name = pick === undefined ? "" : findName(pick);
-    live.hidden = !name;
-    live.innerHTML = name ? `<span>채점할 업무</span><strong>${pageText(name)}</strong><a class="cta" href="#p/criteria">채점하러 가기 →</a>` : "";
-  });
+  document.querySelectorAll("main [data-wm]").forEach((b) => b.classList.toggle("added", scoreName() === b.firstChild.textContent));
 }
-document.addEventListener("input", (e) => {
-  const i = e.target.dataset?.find;
-  if (i === undefined) return;
-  docChecks["find2-" + i] = e.target.value;
-  if (docChecks.find2pick === Number(i)) {
-    if (findName(i)) docChecks["scorename-" + scoreTask] = findName(i);
-    else delete docChecks.find2pick;
-  }
-  saveChecks();
-  paintFind();
-});
-document.addEventListener("click", (e) => {
-  const b = e.target.closest?.("[data-find-pick]");
-  if (!b) return;
-  const i = Number(b.dataset.findPick), old = (docChecks["scorename-" + scoreTask] || "").trim();
-  const scored = Object.keys(docChecks).filter((k) => k.startsWith(`score3-${scoreTask}-`));
-  // 다른 업무의 점수가 새 업무에 붙지 않게, 지우기 전에 묻는다
-  if (scored.length && old !== findName(i)) {
-    if (!confirm(`채점표에 ${old ? `「${old}」의` : "이미 매긴"} 점수가 있습니다. 점수를 지우고 「${findName(i)}」 채점을 새로 시작할까요?`)) return;
-    scored.forEach((k) => delete docChecks[k]);
-  }
-  docChecks.find2pick = i;
-  docChecks["scorename-" + scoreTask] = findName(i);
-  saveChecks();
-  paintFind();
-});
 // 매트릭스 칸의 물감. 경영 팔레트의 칸처럼 바깥 끝이 울퉁불퉁하고, 칸 크기에 맞춰 늘어난다.
 const fmDaubs = [
   "M20 26C70 2 150 16 236 9C330 2 420 20 520 8C580 2 594 34 590 84C597 128 594 172 572 190C500 200 410 184 312 193C210 201 120 184 44 194C6 194 4 150 9 108C2 72 4 42 20 26Z",
@@ -795,12 +719,19 @@ const boardDaubs = {
   wave: "M26 24C150 8 330 20 566 10L544 32L595 46L564 68L598 90L568 112L592 134L556 154L582 182C400 196 190 180 34 192C10 186 22 160 8 140C18 110 2 84 14 62C8 46 12 30 26 24Z",
 };
 const fmDaub = () => `<svg class="fm-daub" viewBox="0 0 600 202" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H600V202H0Z"/></svg>`;
+// 업무 선정 프레임워크의 나무 팔레트(2026-12-27 사용자 요청). 판은 칸 크기에 맞춰 늘어나고, 엄지 구멍은 비어 있는 왼쪽 아래에 둔다.
+const fmBoardPath = "M92 14C300 -2 520 20 760 10C930 2 1060 6 1128 30C1188 54 1194 130 1188 230C1182 330 1196 420 1188 520C1182 590 1130 612 1050 612C860 618 640 606 470 612C380 614 326 616 302 590C286 566 256 564 240 588C222 612 190 616 150 612C60 606 14 560 10 470C4 370 18 280 10 180C6 80 24 22 92 14Z";
+const fmThumb = `<svg class="fm-thumb" viewBox="0 0 170 120" aria-hidden="true"><g transform="rotate(-14 85 60)"><ellipse class="fm-hole-in" cx="85" cy="60" rx="68" ry="42"/><ellipse class="fm-hole-out" cx="88" cy="64" rx="61" ry="36"/></g></svg>`;
+const fmBoard = `<svg class="fm-board" viewBox="0 0 1200 626" preserveAspectRatio="none" aria-hidden="true"><path class="fm-edge" d="${fmBoardPath}" transform="translate(0 8)"/><path class="fm-rim" d="${fmBoardPath}"/><path class="fm-grain" d="M40 150C34 90 52 48 110 38C200 26 300 34 380 34M1164 300C1160 380 1170 450 1162 510C1156 560 1120 584 1060 588"/></svg>${fmThumb}`;
+// 홈이 없는 판. 칸이 아랫변까지 차는 업무 후보 찾기와 채점표가 쓴다.
+const fmPlain = `<svg class="fm-board" viewBox="0 0 1200 626" preserveAspectRatio="none" aria-hidden="true"><path class="fm-edge" d="M70 16C300 -2 560 18 800 8C950 2 1080 6 1140 26C1190 44 1194 110 1188 210C1182 330 1196 430 1188 530C1182 596 1130 612 1050 614C800 620 600 606 380 614C260 618 160 618 90 608C24 598 12 550 10 470C4 370 18 280 10 180C6 80 14 24 70 16Z" transform="translate(0 6)"/><path class="fm-rim" d="M70 16C300 -2 560 18 800 8C950 2 1080 6 1140 26C1190 44 1194 110 1188 210C1182 330 1196 430 1188 530C1182 596 1130 612 1050 614C800 620 600 606 380 614C260 618 160 618 90 608C24 598 12 550 10 470C4 370 18 280 10 180C6 80 14 24 70 16Z"/></svg>`;
+const fmBlob = (i) => `<svg class="fm-daub" viewBox="0 0 600 202" preserveAspectRatio="none" aria-hidden="true"><path d="${fmDaubs[i]}"/></svg>`;
 // 판정 매트릭스. 세로는 사업 기여도, 가로는 위임 가능성이고 축 이름 아래에 세 기준과 배점을 적는다. cells는 왼쪽 위부터 읽는 순서다.
 function matrixFigure(m) {
   const at = [[m.hi, m.lo], [m.hi, m.hi], [m.lo, m.lo], [m.lo, m.hi]];
   const axis = (a, cls) => `<div class="fm-axis ${cls}"><h3>${pageText(a.name)} <i>${a.max}점</i></h3><p>${pageText(a.ask)}</p><ul>${a.items.map(([t, n]) => `<li>${pageText(t)}<b>${n}점</b></li>`).join("")}</ul></div>`;
-  return `<figure class="score-fig fit-matrix">${fmHole}${axis(m.y, "fm-y")}<i class="fm-ay" aria-hidden="true"></i><i class="fm-ax" aria-hidden="true"></i><span class="fm-hi">${pageText(m.hi)}</span><span class="fm-lo">${pageText(m.lo)}</span>${m.cells
-    .map(([t, d, cls], i) => `<div class="fm-cell c${i} ${cls}">${fmDaub(i)}<small>${pageText(m.y.name)} ${pageText(at[i][0])}, ${pageText(m.x.name)} ${pageText(at[i][1])}</small><h3>${pageText(t)}</h3><p>${pageText(d)}</p><em class="fm-mine"></em></div>`)
+  return `<figure class="score-fig fit-matrix">${fmBoard}${axis(m.y, "fm-y")}<i class="fm-ay" aria-hidden="true"></i><i class="fm-ax" aria-hidden="true"></i><span class="fm-hi">${pageText(m.hi)}</span><span class="fm-lo">${pageText(m.lo)}</span>${m.cells
+    .map(([t, d, cls], i) => `<div class="fm-cell c${i} ${cls}">${fmBlob(i)}<small>${pageText(m.y.name)} ${pageText(at[i][0])}, ${pageText(m.x.name)} ${pageText(at[i][1])}</small><h3>${pageText(t)}</h3><p>${pageText(d)}</p><em class="fm-mine"></em></div>`)
     .join("")}<span class="fm-xlo">${pageText(m.lo)}</span><span class="fm-xhi">${pageText(m.hi)}</span>${axis(m.x, "fm-x")}<p class="fm-note">${pageText(m.note)}</p></figure>`;
 }
 // 논쟁 카드. 명제(q)에 동의 여부를 고르면 카드가 뒤집혀 연구 결과가 나온다. a는 명제가 연구 근거와 맞는지(yes, no), ev는 근거의 종류와 크기다.
@@ -834,12 +765,12 @@ function cellText(c) {
 // table.wood를 주면 표를 나무 팔레트에 올린다. 값은 줄마다 첫 칸의 물감 색(t1, t2, t3)이고, 빈 문자열이면 분홍 띠다. table.board는 boardShapes의 판 모양이다.
 function docBlock(s) {
   let html = "";
-  if (s.p) html += `<p>${pageText(s.p)}${s.list || s.steps || s.table ? "" : citeMarks(s.cite)}</p>`;
+  if (s.p) html += `<p>${pageText(s.p)}</p>`;
   if (s.diagram === "harness") html += harnessDiagram();
   if (s.diagram === "jd") html += `<figure class="jd-fig">${sampleBoard()}</figure>`;
   if (s.workmap) html += workmapFigure(s.workmap);
   if (s.course) html += courseFigure(s.course);
-  if (s.find) html += findFigure(s.find);
+  if (s.distill) html += distillCanvas(s.distill);
   if (s.debate) html += debateCards(s.debate);
   if (s.frame) html += frameFigure(s.frame);
   if (s.matrix) html += matrixFigure(s.matrix);
@@ -875,6 +806,7 @@ function docBlock(s) {
           `<tr>${r.map((c, k) => (k ? `<td data-head="${pageText(s.table.head[k] || "")}">${cellText(c)}</td>` : s.table.wood?.[i] ? `<th scope="row" class="paint ${s.table.wood[i]}">${fmDaub(i, s.table.board)}<span>${pageText(c)}</span></th>` : `<th scope="row">${pageText(c)}</th>`)).join("")}</tr>`,
       )
       .join("")}</tbody></table></div>`;
+  if (s.html) html += s.html(); // 페이지가 스스로 그리는 절(pages/cherny.js)
   if (s.cards) html += cardsDiagram(s.cards);
   if (s.cards2) html += cardsDiagram(s.cards2);
   if (s.box)
@@ -883,18 +815,11 @@ function docBlock(s) {
     html += `<figure class="doc-prompt"><figcaption><span>${pageText(s.prompt.label || "프롬프트 예시")}</span><button type="button" class="prompt-copy" data-prompt-copy aria-label="지시문 복사">복사</button>${s.prompt.file ? `<button type="button" class="prompt-copy" data-prompt-file="${pageText(s.prompt.file)}" data-name="${pageText(s.prompt.name)}" data-desc="${pageText(s.prompt.description)}">md 파일로 받기</button>` : ""}</figcaption><pre>${pageText(s.prompt.text)}</pre></figure>`;
   if (s.link)
     html += `<a class="doc-link" href="${pageText(s.link.href)}">${pageText(s.link.label)} →</a>`;
-  if ((s.list || s.steps || s.table) && s.cite?.length)
-    html += `<p class="doc-cite-line">근거 ${citeMarks(s.cite)}</p>`;
   return html;
 }
 function docPage(id) {
   const p = window.AX_PAGES[id];
   const stage = p.stage;
-  const ids = pageIds();
-  const walk = pageOrder.flat().filter((x) => x === "prep" || window.AX_PAGES[x]);
-  const stop = (x) => x && (x === "prep" ? ["#prep", "실습 준비"] : ["#p/" + x, window.AX_PAGES[x].title]);
-  const prev = stop(walk[walk.indexOf(id) - 1]),
-    next = stop(walk[walk.indexOf(id) + 1]);
   // 업무 후보 찾기와 업무 선정 기준은 증류 데이터에 들어 있지만 화면에서는 1단계 선정이다
   const pick = id === "find" || id === "criteria";
   const sections = p.sections || [];
@@ -910,8 +835,8 @@ function docPage(id) {
   const head = `<h1 tabindex="-1">${p.title.length > 17 ? `<span class="long">${pageText(p.title)}</span>` : pageText(p.title)}</h1>
   ${p.lead ? `<p>${pageText(p.lead)}</p>` : ""}`;
   // 긴 기준 페이지는 중간에서도 바로 쓰러 갈 수 있게 한다.
-  // 업무 선정 기준은 직무기술서로 건너뛰지 않고 채점부터 시작하게 한다.
-  const midCta = board === "criteria" ? `<div class="mid-cta"><span>맡기고 싶은 업무 하나를 정해 채점합니다.</span><button type="button" class="cta" data-jump="doc-sec-2">채점 시작하기 ↓</button></div>` : board === "sample" && p.cta ? `<div class="mid-cta"><span>빈 판에 내 업무를 적습니다.</span><a class="cta" href="${pageText(p.cta.href)}">${pageText(p.cta.label)} →</a></div>` : "";
+  // 업무 선정 기준에는 두지 않는다(2026-12-27 사용자 요청).
+  const midCta = board === "sample" && p.cta ? `<div class="mid-cta"><span>빈 판에 내 업무를 적습니다.</span><a class="cta" href="${pageText(p.cta.href)}">${pageText(p.cta.label)} →</a></div>` : "";
   // 영상이 있는 페이지(팔레트, 캔버스, 01강)는 머리의 오른쪽에 영상을, 왼쪽에 제목을 둔다. 좁은 화면에서는 머리 아래에 놓인다.
   const film = p.film ? filmFigure(p.film) : "";
   const at = pick ? 0 : stage >= 0 && stage < 5 ? stage + 1 : -1;
@@ -964,10 +889,6 @@ function docPage(id) {
               .join("")}</ol></section>`
           : ""
       }
-      <div class="doc-pager">
-        ${prev ? `<a href="${prev[0]}"><small>← 이전</small>${pageText(prev[1])}</a>` : "<span></span>"}
-        ${next ? `<a href="${next[0]}" class="next"><small>다음 →</small>${pageText(next[1])}</a>` : "<span></span>"}
-      </div>
     </div>
   </div>`;
 }
@@ -1161,6 +1082,7 @@ function deckMix(t) {
 function deckSlides() {
   const p = window.AX_PAGES[(document.body.dataset.route || "").replace("p/", "")];
   if (p?.deck === "palette") return deckPalette(p);
+  if (p?.deckSlides) return p.deckSlides();
   const body = document.querySelector(".doc-body");
   // deckCheck: false면 실행 점검표는 웹에만 두고 슬라이드에서 뺀다
   if (body && !body.closest(".prep-layout")) return [...body.querySelectorAll(":scope > section")].filter((s) => p?.deckCheck !== false || s.id !== "doc-check").map((s) => {
@@ -1175,7 +1097,7 @@ function deckSlides() {
     const c = s.cloneNode(true); // 슬라이드에서는 논쟁 카드를 답하기 전 상태로 되돌린다
     if (map) {
       // 슬라이드에서는 업무를 누를 수 없으므로 안내 문장을 바꾸고 고른 표시를 지운다
-      [...c.querySelectorAll("p")].find((p) => !p.closest(".wm-fig")).textContent = "이 지도에서는 사무직 업무 36개를 부서별로 나눴습니다. 관심 있는 부서의 줄부터 읽습니다. 후보는 웹페이지에서 적습니다.";
+      [...c.querySelectorAll("p")].find((p) => !p.closest(".wm-fig")).textContent = "이 지도에서는 사무직 업무 36개를 부서별로 나눴습니다. 관심 있는 부서의 줄부터 읽습니다. 업무는 웹페이지에서 고릅니다.";
       c.querySelectorAll("[data-wm]").forEach((b) => (b.classList.remove("added"), b.setAttribute("aria-pressed", false)));
     }
     c.querySelectorAll(".db-card").forEach((x) => x.classList.remove("open"));
@@ -1183,7 +1105,7 @@ function deckSlides() {
   });
   return deckPrepSlides();
 }
-// 실습 준비 페이지(.prep-layout)는 접히는 질문 목록이라 따로 옮긴다. 질문 하나와 복습 상자를 한 장씩
+// 실습 준비 페이지(.prep-layout)는 접히는 질문 목록이라 따로 옮긴다. 질문을 한 장씩
 // 강의 페이지와 같은 모양(제목, 한 줄 설명, 핵심 블록, 보조 블록)의 장으로 옮긴다.
 function deckPrepSlides() {
   const layout = document.querySelector(".prep-layout");
@@ -1198,8 +1120,8 @@ function deckPrepSlides() {
   const out = [...layout.querySelectorAll("details.answer")].flatMap((d) => {
     const own = (q) => d.querySelector(`:scope > ${q}`);
     const more = own(".answer-more");
-    // 카드가 네 장이면 상자까지 한 장에 들어가지 않는다. 상자를 다음 장으로 넘긴다.
-    const four = own(".guide-columns.four"), note = own(".guide-note");
+    // 카드가 네 장이거나 가로로 긴 줄이면 상자까지 한 장에 들어가지 않는다. 상자를 다음 장으로 넘긴다.
+    const four = own(".guide-columns:is(.four, .rows)"), note = own(".guide-note");
     if (four) return [
       make(own("summary").querySelector("strong").innerHTML, own(".answer-lead").innerHTML, [four]),
       make(note.querySelector("h3").innerHTML, "", [note.querySelector(".prep-list"), own(".references")]),
@@ -1213,8 +1135,6 @@ function deckPrepSlides() {
         [more.querySelector(".security-guide"), more.querySelector(".guide-note"), more.querySelector(".references")]),
     ].filter(Boolean);
   });
-  const review = layout.querySelector(".guide-review");
-  if (review) out.push(make(review.querySelector("h2").innerHTML, "선행 과정 복습", [review.querySelector(".guide-columns")]));
   return out;
 }
 function deckOpen(start = 0) {
@@ -1259,7 +1179,7 @@ function deckMain(sec, sizeRef = sec) {
   return m < 0 ? { main: null, after: [] } : { main: blocks[m], after: blocks.slice(m + 1) };
 }
 function deckItems(block) {
-  if (!block || block.matches(".axl, .score-fig")) return null; // 6단계 도식과 채점표는 한 장에 통째로 싣는다
+  if (!block || block.matches(".axl, .score-fig, .dc-fig")) return null; // 6단계 도식과 채점표는 한 장에 통째로 싣는다
   const t = block.querySelector("table");
   if (t) return { kind: "rows", list: [...t.querySelectorAll("tbody tr")] };
   const pre = block.matches(".doc-prompt") && block.querySelector("pre");
