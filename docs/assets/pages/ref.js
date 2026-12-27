@@ -172,7 +172,7 @@ window.AX_PAGES.references = {
         rows: [
           ["Anthropic, Effective context engineering for AI agents", "맥락은 한정된 자원이므로 원하는 결과를 내는 데 꼭 필요한 최소한의 정보만 넣고, 나머지는 실행 중에 불러옵니다.", "미션 설계, 02강"],
           ["Anthropic, Equipping agents for the real world with Agent Skills", "스킬은 SKILL.md가 든 폴더입니다. 에이전트는 처음에 이름과 설명만 읽고, 필요할 때 본문을 불러옵니다.", "02강 스킬 생성"],
-          ["Claude Platform Docs, Agent Skills", "스킬은 지침, 메타데이터, 선택 자원(스크립트, 템플릿)을 묶은 모듈이며, 관련 있을 때 Claude가 자동으로 씁니다.", "02강, 변환 도구"],
+          ["Claude Platform Docs, Agent Skills", "스킬은 지침, 메타데이터, 선택 자원(스크립트, 템플릿)을 묶은 모듈이며, 관련 있을 때 Claude가 자동으로 씁니다.", "02강"],
           ["Anthropic, Effective harnesses for long-running agents", "여러 맥락 창에 걸친 긴 작업을 할 때, 첫 실행에서 환경과 진행 기록을 준비하는 하네스 구조를 설명합니다.", "05강 루프"],
           ["Anthropic, Introducing the Model Context Protocol", "MCP는 데이터 원천과 AI 도구를 양방향으로 잇는 개방형 표준입니다.", "권한 설계의 Tools"],
           ["Vishnyakova, Context Engineering (arXiv)", "컨텍스트 엔지니어링 위에, 회사의 목표를 담는 인텐트 엔지니어링과 기계가 읽도록 정책을 적는 명세 엔지니어링을 둡니다.", "미션 설계"],

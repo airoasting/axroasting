@@ -1,0 +1,130 @@
+/* 「에이전트 직무기술서 고도화와 스킬 생성」의 청사진 라인아트 도식. 그림은 pages/skill-blueprint.js가 그린다.
+   흰 도면 위 프러시안 블루 선이 기본이고, 금색은 그림 묶음마다 한 곳이다. */
+.sb.sb.sb {
+  --ln: #2b6490; --pp: #f4f9fd; --tx: #15304a; --sub: #3f5a70; --rule: rgba(43, 100, 144, 0.3); --gd: #a87812; --gd-in: #f6e6bd;
+  box-sizing: border-box; margin: 16px 0 0; padding: 22px 26px; border: 1px solid #c3d5e3; border-radius: 14px; background: #fff; color: var(--tx); box-shadow: none; word-break: keep-all;
+}
+.sb.sb.sb :is(ol, li, dl, dd, dt, h3, p, figcaption, small, b, span, i, code, del) { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; list-style: none; font-style: normal; letter-spacing: -0.01em; }
+.sb.sb.sb li::before, .sb.sb.sb li::after { content: none; }
+.sb.sb.sb figcaption { margin-bottom: 14px; color: var(--sub); font-size: 14px; font-weight: 700; line-height: 1.5; text-align: left; }
+.sb.sb.sb h3 { color: var(--tx); font-size: 17px; font-weight: 800; line-height: 1.4; }
+.sb.sb.sb p { max-width: none; color: var(--tx); font-size: 15px; line-height: 1.6; }
+.sb.sb.sb code { color: var(--ln); font-family: inherit; font-size: 14px; font-weight: 700; line-height: 1.4; }
+
+/* 선의 굵기 */
+.sb-art { display: block; overflow: visible; }
+.sb-art :is(path, rect, circle) { fill: none; stroke: var(--ln); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+.sb-art .a { fill: var(--pp); stroke-width: 1.4; }
+.sb-art .m { stroke-width: 1; }
+.sb-art .t { stroke-width: 0.8; stroke-opacity: 0.62; }
+.sb-art .h { stroke-width: 0.7; stroke-opacity: 0.42; }
+.sb-art .x { stroke-width: 0.9; stroke-opacity: 0.7; stroke-dasharray: 5 3; }
+.sb-art .g { fill: var(--gd-in); stroke: var(--gd); stroke-width: 1.5; }
+.sb-art .dot { fill: var(--ln); }
+.sb-art .no circle { fill: var(--ln); stroke: #fff; stroke-width: 2; }
+.sb-art .no text { fill: #fff; font-size: 13px; font-weight: 800; }
+
+/* 06: 만드는 순서 */
+.sb.sb-makes ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 26px; }
+.sb.sb-makes li { position: relative; display: grid; justify-items: center; align-content: start; min-width: 0; text-align: center; }
+.sb.sb-makes .sb-art { width: 100%; max-width: 176px; margin-bottom: 12px; }
+.sb.sb.sb.sb-makes li small { color: var(--ln); font-size: 15px; font-weight: 800; line-height: 1.4; }
+.sb.sb.sb.sb-makes li b { color: var(--tx); font-size: 16px; font-weight: 800; line-height: 1.4; }
+.sb.sb.sb.sb-makes li span { margin-top: 4px; color: var(--sub); font-size: 14px; line-height: 1.5; }
+/* 다음 장면으로 가는 화살표 */
+.sb.sb.sb.sb-makes li:not(:last-child)::after {
+  content: ""; position: absolute; top: 58px; right: -23px; width: 20px; height: 10px; background: var(--ln);
+  -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat;
+}
+.sb { --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 10' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 5h18M15 1l4 4-4 4'/%3E%3C/svg%3E"); }
+.sb.sb.sb.sb-makes > p { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--rule); }
+
+/* 02: 도면 한 장과 번호 설명 */
+.sb-blanks > div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px; align-items: center; }
+.sb-blanks .sb-art { width: 100%; }
+.sb.sb.sb.sb-blanks li { position: relative; padding: 14px 0 14px 38px; border-top: 1px dashed var(--rule); }
+.sb.sb.sb.sb-blanks li:first-child { padding-top: 0; border-top: 0; }
+.sb.sb.sb.sb-blanks li:last-child { padding-bottom: 0; }
+.sb.sb.sb.sb-blanks li > i { position: absolute; left: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--ln); color: #fff; font-size: 14px; font-weight: 800; line-height: 24px; text-align: center; }
+.sb.sb.sb .ex { margin-top: 6px; color: var(--ln); font-size: 14px; font-weight: 600; }
+.sb.sb.sb .ex b { margin-right: 8px; color: var(--sub); font-weight: 700; }
+
+/* 03: 모호한 표현, 측정 기준, 판정 도구 */
+.sb-measure .hd, .sb-measure li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(0, 6fr); gap: 0 44px; align-items: center; }
+.sb.sb.sb .hd > b { color: var(--sub); font-size: 14px; font-weight: 700; }
+.sb.sb.sb.sb-measure .hd { padding-bottom: 10px; border-bottom: 1.4px solid var(--ln); }
+.sb.sb.sb.sb-measure li { padding: 9px 0; border-bottom: 1px dashed var(--rule); }
+.sb.sb.sb.sb-measure li:last-child { padding-bottom: 0; border-bottom: 0; }
+.sb.sb.sb.sb-measure del { position: relative; color: var(--sub); font-size: 16px; text-decoration-thickness: 1px; }
+.sb.sb.sb.sb-measure del::after { content: ""; position: absolute; top: 50%; right: -34px; width: 22px; height: 10px; margin-top: -5px; background: var(--ln); -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat; }
+.sb.sb.sb.sb-measure li > b { font-size: 16px; font-weight: 800; line-height: 1.45; }
+.sb.sb.sb.sb-measure li > span { display: flex; align-items: center; gap: 16px; font-size: 15px; line-height: 1.5; }
+.sb-measure .sb-art { flex: none; width: 66px; }
+
+.sb.sb.sb dt { color: var(--sub); font-size: 14px; font-weight: 700; line-height: 1.6; }
+.sb.sb.sb dd { font-size: 15px; font-weight: 600; line-height: 1.5; }
+.sb-rules ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sb.sb.sb.sb-rules li { padding: 2px 26px; border-left: 1px solid var(--rule); }
+.sb.sb.sb.sb-rules li:first-child { padding-left: 0; border-left: 0; }
+.sb.sb.sb.sb-rules li:last-child { padding-right: 0; }
+.sb.sb.sb.sb-rules h3 { margin-bottom: 6px; }
+.sb.sb.sb.sb-rules code { margin-left: 10px; }
+
+/* 05: 직무기술서의 칸에서 SKILL.md로 */
+.sb-move .hd, .sb-move li { display: grid; grid-template-columns: minmax(0, 27fr) 72px minmax(0, 27fr) minmax(0, 38fr); align-items: center; }
+.sb-move .hd > b { display: flex; align-items: center; gap: 14px; }
+.sb-move .hd > b:last-child { padding-left: 28px; }
+.sb-move .hd .sb-art { flex: none; width: 58px; }
+.sb-move .hd code { display: block; margin-top: 2px; }
+.sb.sb.sb.sb-move .zone { margin-top: 12px; padding-top: 12px; border-top: 1.4px solid var(--ln); }
+.sb.sb.sb.sb-move .zone h3 { margin-bottom: 8px; color: var(--ln); font-size: 15px; }
+.sb.sb.sb.sb-move li { margin-top: 6px; }
+.sb.sb.sb.sb-move :is(.from, .to) { padding: 7px 14px; border: 1px solid var(--ln); font-size: 15px; font-weight: 700; line-height: 1.45; }
+.sb.sb.sb.sb-move .from { border-style: dashed; }
+.sb.sb.sb.sb-move .to { background: #e3eef7; }
+.sb.sb.sb.sb-move li > i { position: relative; height: 1px; background: var(--ln); }
+.sb.sb.sb.sb-move li > i::after { content: ""; position: absolute; top: -3px; right: 1px; width: 6px; height: 6px; border: solid var(--ln); border-width: 1.2px 1.2px 0 0; transform: rotate(45deg); }
+.sb.sb.sb.sb-move .ck { padding-left: 28px; color: var(--sub); font-size: 15px; line-height: 1.5; }
+
+/* 장 제목 옆의 작은 그림도 같은 반듯한 선으로 */
+body[data-route="p/l02"] .sec-art .ink-art { filter: none; }
+
+@media (max-width: 1000px) {
+  main .sb-blanks > div { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  main .sb-blanks .sb-art { max-width: 460px; margin: 0 auto; }
+  main .sb.sb-makes ol { gap: 0 18px; }
+  main .sb.sb.sb.sb-makes li:not(:last-child)::after { top: 42px; right: -17px; width: 16px; }
+}
+@media (max-width: 760px) {
+  main .sb.sb.sb { padding: 18px 16px; }
+  /* 장면은 그림을 왼쪽에 두고 위에서 아래로 읽는다 */
+  main .sb.sb-makes ol { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  main .sb.sb-makes li { grid-template-columns: 104px minmax(0, 1fr); gap: 0 16px; justify-items: start; text-align: left; }
+  main .sb.sb-makes .sb-art { grid-row: 1 / 5; margin: 0; }
+  main .sb.sb.sb.sb-makes li:not(:last-child)::after { content: none; }
+  main .sb-measure.sb-measure .hd { display: none; }
+  main .sb.sb.sb.sb-measure li { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 14px 0; }
+  main .sb.sb.sb.sb-measure li:first-child { padding-top: 0; }
+  main .sb.sb.sb.sb-measure del { justify-self: start; font-size: 15px; }
+  main .sb-measure .sb-art { width: 54px; }
+  main .sb-rules ol { grid-template-columns: minmax(0, 1fr); }
+  main .sb.sb.sb.sb-rules li { padding: 14px 0; border-left: 0; border-top: 1px dashed var(--rule); }
+  main .sb.sb.sb.sb-rules li:first-child { padding-top: 0; border-top: 0; }
+  main .sb-move.sb-move .hd { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  main .sb-move .hd > :is(i, b:last-child) { display: none; }
+  main .sb-move li { grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr); }
+  main .sb.sb.sb.sb-move li { margin-top: 14px; }
+  main .sb.sb.sb.sb-move :is(.from, .to) { padding: 7px 9px; font-size: 14px; }
+  main .sb.sb.sb.sb-move .ck { grid-column: 1 / -1; padding: 5px 0 0; font-size: 14px; }
+}
+
+/* 슬라이드: 도식 하나가 한 장에 통째로 들어오게 높이를 줄인다 */
+.deck-page .sb.sb.sb { margin-top: 10px; padding: 14px 22px; }
+.deck-page .sb-measure .sb-art { width: 50px; }
+.deck-page .sb.sb.sb.sb-measure li { padding: 5px 0; }
+.deck-page .sb-move .hd .sb-art { width: 46px; }
+.deck-page .sb.sb.sb.sb-move .zone { margin-top: 8px; padding-top: 8px; }
+.deck-page .sb.sb.sb.sb-move :is(.from, .to) { padding: 5px 12px; }
+.deck-page .sb-makes .sb-art { max-width: 128px; margin-bottom: 6px; }
+.deck-page .sb.sb.sb.sb-makes li:not(:last-child)::after { top: 40px; }
+.deck-page .sb.sb.sb.sb-makes > p { margin-top: 10px; padding-top: 10px; }

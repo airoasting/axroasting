@@ -7,20 +7,20 @@ window.AX_PAGES = window.AX_PAGES || {};
 // 실습 준비(prep)는 준비 단계의 카드에서 뺐다(2026-12-27 사용자 요청). 첫 화면의 바로 가기와 맨 아래 단추로 연다.
 const pageOrder = [
   ["curriculum", "cherny", "l00", "loops", "criteria", "find", "distill", "sample"],
-  ["l01", "l02", "l03", "l04", "convert"],
-  ["l05", "runcheck", "rubric", "troubleshoot"],
-  ["l06", "l07", "l08", "reviewer"],
+  ["l02", "l03"],
+  ["l05", "runcheck"],
+  ["l06", "l07"],
   ["l09", "l10", "reassess"],
   ["glossary", "references"],
 ];
 // resources[i][n] 카드가 여는 페이지. 작성기 카드는 작업 화면으로 바로 간다.
-// 샘플(sample)은 카드가 없고 업무 선정 기준(criteria) 안에서 연다.
+// 샘플(sample)은 직무기술서 쓰기 다음 카드다(2026-12-27 사용자 요청).
 const cardPages = [
-  ["criteria", "find", "distill", null],
-  ["l01", "l02", "l03", "l04", "convert"],
-  ["l05", "runcheck", "rubric", null, "troubleshoot"],
-  ["l06", "l07", "l08", "reviewer"],
-  ["l09", "l10", null, "reassess"],
+  ["criteria", "find", "distill", null, "sample"],
+  ["l02", "l03", null],
+  ["l05", "runcheck", null],
+  ["l06", "l07", null],
+  ["l09", null, "l10", "reassess"],
 ];
 const pageStageNames = ["증류", "채용", "실행", "검증", "개선", "참고"];
 // 데이터의 stage가 -1이면 증류 앞의 오리엔테이션이다.
@@ -496,8 +496,8 @@ const axWork = {
   2: ["담당자가 머릿속으로 하던 판단을 묻고 글로 옮깁니다", [["에이전트 직무기술서", "#design"]]],
   3: ["에이전트가 따를 작업 순서와 사람에게 넘길 일을 정합니다", [["작업 지침(스킬)", "#p/l02"]]],
   4: ["1주 동안 에이전트를 실행하고 날마다 결과를 판정해 적습니다", [["수습 일지", "#p/l05"]]],
-  5: ["결과를 따로 검사하는 에이전트를 만들고, 틀린 결과물로 시험합니다", [["검수 에이전트", "#p/l07"], ["시험 결과", "#p/l08"]]],
-  6: ["수습 일지와 시험 결과로 유지, 확대, 중단 가운데 하나를 고르고 돌아갈 단계를 정합니다", [["운영 계획서", "#p/l09"]]],
+  5: ["결과를 따로 검사하는 에이전트를 만들고, 틀린 결과물로 시험합니다", [["검수 에이전트", "#p/l07"], ["시험 결과", "#review"]]],
+  6: ["수습 일지와 시험 결과로 유지, 확대, 중단 가운데 하나를 고르고 돌아갈 단계를 정합니다", [["운영 계획서", "#plan"]]],
 };
 function axStepMap() {
   return `<figure class="axl axs"><div class="axs-head" aria-hidden="true"><b>답할 질문</b><b>단계</b><b>하는 일</b><b>산출물</b></div>${axFlow.map(([qs, list]) => `<section class="axs-band"><div class="axs-qs">${qs.map(([q, lines]) => `<p><i>${axNum(q)}</i><b>${lines.map(pageText).join(" <br>")}</b></p>`).join("")}</div><ol>${list.map(([no, name]) => `<li><h3 class="${no === 6 ? "last" : ""}">${axStageNo(no)}${name}</h3><p>${pageText(axWork[no][0])}</p><div class="axs-out">${axWork[no][1].map(([t, href]) => `<a href="${href}">${pageText(t)}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 L10 2 M3.6 2 H10 V8.4"/></svg></a>`).join("")}</div></li>`).join("")}</ol></section>`).join("")}</figure>`;
@@ -512,6 +512,27 @@ function axLoopTrack(cls, name, act, to) {
   }).join("");
   const m = (cx(to) + cx(6)) / 2;
   return `<svg class="axr-track" viewBox="0 0 520 122" role="img" aria-label="${name}: 6단계 개선에서 ${to}단계 ${names[to - 1]}로 돌아간다">${box}<path class="axr-line" d="M${cx(6)} 58 V86 q0 14 -14 14 H${cx(to) + 14} q-14 0 -14 -14 V74"/><path class="axr-head" d="M${cx(to) - 11} 77 h22 l-11 -17 Z"/><rect class="axr-gap" x="${m - 70}" y="84" width="140" height="32"/>${axText(m, 109, [act], "axr-act", 0)}</svg>`;
+}
+// 09강의 세 가지 루프. 도면 선으로 그리고, 이름과 조건은 axLoops에서 읽는다. 모양은 work-blueprint.css에 있다.
+function loopMap(rows) {
+  const names = axFlow.flatMap(([, list]) => list.map(([, t]) => t));
+  const cx = (n) => 78 + (n - 1) * 178;
+  const boxes = names.map((t, i) => `<rect class="${i === 5 ? "g" : i ? "a" : "x"}" x="${cx(i + 1) - 64}" y="6" width="128" height="62"/><text class="no" x="${cx(i + 1)}" y="29">${i + 1}단계</text><text class="nm" x="${cx(i + 1)}" y="54">${t}</text>${i ? `<path d="M${cx(i) + 66} 37h44M${cx(i) + 104} 32l6 5-6 5"/>` : ""}`).join("");
+  const arcs = rows.map(([cls, to], i) => {
+    const from = cx(6) - 28 + i * 28, x = cx(to), y = 112 + i * 46, loop = axLoops.find((l) => l[0] === cls);
+    return `<path class="r" d="M${from} 68V${y}H${x}V74M${x - 6} 82l6-9 6 9"/><rect class="tag" x="${x + 18}" y="${y - 16}" width="126" height="32"/><circle class="key" cx="${x + 38}" cy="${y}" r="11"/><text class="kt" x="${x + 38}" y="${y + 5}">${axKey[cls]}</text><text class="ln" x="${x + 58}" y="${y + 6}">${loop[1]}</text>`;
+  }).join("");
+  // 휴대폰에서는 여섯 단계를 세로로 쌓고 오른쪽으로 돌아가는 선을 그린다
+  const ty = (n) => 6 + (n - 1) * 64;
+  const tall = names.map((t, i) => `<rect class="${i === 5 ? "g" : i ? "a" : "x"}" x="2" y="${ty(i + 1)}" width="150" height="44"/><text class="no" x="40" y="${ty(i + 1) + 27}">${i + 1}단계</text><text class="nm" x="102" y="${ty(i + 1) + 28}">${t}</text>${i ? `<path d="M77 ${ty(i) + 46}v14M72 ${ty(i) + 55}l5 5 5-5"/>` : ""}`).join("") + rows.map(([cls, to], i) => {
+    const x = 192 + i * 46, from = ty(6) + 10 + i * 12, y = ty(to) + 22;
+    return `<path class="r" d="M152 ${from}H${x}V${y}H158M165 ${y - 5}l-7 5 7 5"/><circle class="key" cx="${x}" cy="${(from + y) / 2}" r="13"/><text class="kt" x="${x}" y="${(from + y) / 2 + 5}">${axKey[cls]}</text>`;
+  }).join("");
+  const label = "개선에서 교정 루프는 실행으로, 개정 루프는 채용으로, 성찰 루프는 증류로 돌아갑니다.";
+  return `<figure class="sb sb-loops"><svg class="sb-art tall" viewBox="0 0 310 378" role="img" aria-label="${label}">${tall}</svg><svg class="sb-art wide" viewBox="0 0 1046 226" role="img" aria-label="개선에서 교정 루프는 실행으로, 개정 루프는 채용으로, 성찰 루프는 증류로 돌아갑니다.">${boxes}${arcs}</svg><ol>${rows.map(([cls, to, act, ex]) => {
+    const loop = axLoops.find((l) => l[0] === cls);
+    return `<li><h3><i>${axKey[cls]}</i>${loop[1]}</h3><b>${loop[2]}</b><p>${pageText(act)}</p><dl><dt>돌아갈 단계</dt><dd>${to}단계 ${names[to - 1]}</dd><dt>가상 사례</dt><dd>${pageText(ex)}</dd></dl></li>`;
+  }).join("")}</ol></figure>`;
 }
 function axLoopCards() {
   return `<figure class="axl axr">${axLoops.map(([cls, name, when, act, body, story], i) => {
@@ -754,6 +775,7 @@ document.addEventListener("click", (e) => {
     card.classList.toggle("same", same);
     card.querySelector(".db-back").focus({ preventScroll: true });
   } else card.querySelector("[data-debate]").focus({ preventScroll: true });
+  if (b.closest(".deck-body")) deckFit(); // 뒷면이 더 길어 글자 배율을 다시 잰다
 });
 // 표의 칸은 문자열이거나 { t, href, loop, tag }다. loop는 루프 색 이름표를 붙인다.
 function cellText(c) {
@@ -766,8 +788,10 @@ function cellText(c) {
 function docBlock(s) {
   let html = "";
   if (s.p) html += `<p>${pageText(s.p)}</p>`;
+  if (s.fig) html += s.fig(); // 도입 문장 바로 뒤에 놓는 도식(pages/check-blueprint.js)
   if (s.diagram === "harness") html += harnessDiagram();
-  if (s.diagram === "jd") html += `<figure class="jd-fig">${sampleBoard()}</figure>`;
+  if (s.diagram === "jd-start") html += sampleStart();
+  if (s.diagram === "jd-form") html += jdForm(true);
   if (s.workmap) html += workmapFigure(s.workmap);
   if (s.course) html += courseFigure(s.course);
   if (s.distill) html += distillCanvas(s.distill);
@@ -785,6 +809,7 @@ function docBlock(s) {
   if (s.axloopcards) html += axLoopCards();
   if (s.axrest) html += axRest();
   if (s.layers) html += layersDiagram(s.layers);
+  if (s.loopmap) html += loopMap(s.loopmap);
   if (s.pairs) html += pairsDiagram(s.pairs);
   if (s.stack) html += stackDiagram(s.stack);
   if (s.file) html += fileDiagram(s.file);
@@ -798,7 +823,7 @@ function docBlock(s) {
       )
       .join("")}</ol>`;
   if (s.table)
-    html += `<div class="doc-table${s.table.wood ? " wood" : ""}${s.table.board ? ` pb-${s.table.board}` : ""}" tabindex="0" role="region" aria-label="${pageText(s.h || "표")}">${s.table.board ? boardShape(s.table.board) : s.table.wood ? fmHole : ""}<table><thead><tr>${s.table.head
+    html += `<div class="doc-table${s.table.wood ? " wood" : ""}${s.table.board ? ` pb-${s.table.board}` : ""}" tabindex="0" role="region" aria-label="${pageText(s.h || "표")}"${s.table.wood ? "" : ` data-first="${pageText(s.table.head[0])}"`}>${s.table.board ? boardShape(s.table.board) : s.table.wood ? fmHole : ""}<table><thead><tr>${s.table.head
       .map((t) => `<th scope="col">${pageText(t)}</th>`)
       .join("")}</tr></thead><tbody>${s.table.rows
       .map(
@@ -844,7 +869,7 @@ function docPage(id) {
   // 긴 기준 페이지는 중간에서도 바로 쓰러 갈 수 있게 한다.
   // 업무 선정 기준에는 두지 않는다(2026-12-27 사용자 요청).
   const midCta = board === "sample" && p.cta ? `<div class="mid-cta"><span>빈 판에 내 업무를 적습니다.</span><a class="cta" href="${pageText(p.cta.href)}">${pageText(p.cta.label)} →</a></div>` : "";
-  // 영상이 있는 페이지(팔레트, 캔버스, 01강)는 머리의 오른쪽에 영상을, 왼쪽에 제목을 둔다. 좁은 화면에서는 머리 아래에 놓인다.
+  // 영상이 있는 페이지(팔레트, 캔버스)는 머리의 오른쪽에 영상을, 왼쪽에 제목을 둔다. 좁은 화면에서는 머리 아래에 놓인다.
   const film = p.film ? filmFigure(p.film) : "";
   const at = pick ? 0 : stage >= 0 && stage < 5 ? stage + 1 : -1;
   return `${film ? `<div class="film-on-map film-left">${boardHero(board, head, at)}${film}</div>` : boardHero(board, head, at, routeFiles[id])}
@@ -1214,13 +1239,16 @@ function deckTail(list, kind) {
   }
   return list;
 }
-// 핵심 블록 앞에 표나 목록이 있으면 장마다 되풀이하지 않고, 블록을 차례로 나눠 싣는다.
-// 문단은 바로 뒤 블록에 붙인다. 한 블록이 한 장을 넘으면 그 블록의 항목을 나눈다.
+// 한 장에 다 들어가지 않는 절은 블록을 차례로 나눠 싣는다. 숨기는 블록은 웹에서만 누르는 링크뿐이다(2026-12-27).
+// 문단은 바로 뒤 블록에 붙인다. 한 블록이 한 장을 넘으면 그 블록의 항목을 비슷한 수로 나눈다.
 function deckSplit(src, fits) {
-  const blocks = deckBlocks(src), m = blocks.indexOf(deckMain(src).main);
+  const blocks = deckBlocks(src);
   const chunks = [];
   let start = 0;
-  for (let i = 0; i <= m; i++) if (!blocks[i].matches("p")) { chunks.push([start, i + 1]); start = i + 1; }
+  blocks.forEach((b, i) => {
+    if (b.matches(".doc-link")) { if (i === start) start++; return; }
+    if (!b.matches("p")) { chunks.push([start, i + 1]); start = i + 1; }
+  });
   const out = [];
   let a = 0;
   while (a < chunks.length) {
@@ -1236,7 +1264,7 @@ function deckSplit(src, fits) {
           parts.push({ src, show, range: [i, j] });
           i = j;
         }
-        out.push(...deckTail(parts, it.kind));
+        out.push(...deckEven(parts, it, fits));
       }
       a++;
       continue;
@@ -1247,6 +1275,30 @@ function deckSplit(src, fits) {
     a = b;
   }
   return out;
+}
+// 마지막 장에 한두 항목만 남지 않게 고르게 나눈다. 지시문은 빈 줄에서 끊고, 넘어간 장은 빈 줄로 시작하지 않는다.
+function deckEven(parts, it, fits) {
+  const n = it.list.length, k = parts.length;
+  if (k < 2) return parts;
+  const blank = (i) => it.kind === "lines" && !it.list[i]?.trim();
+  const cuts = [0];
+  for (let p = 1; p < k; p++) {
+    let c = Math.round((n * p) / k);
+    for (const d of [0, 1, -1, 2, -2, 3, -3]) if (blank(c + d)) { c += d; break; }
+    cuts.push(c);
+  }
+  cuts.push(n);
+  const even = parts.map((x, p) => ({ ...x, range: [cuts[p] + (p && blank(cuts[p]) ? 1 : 0), cuts[p + 1]] }));
+  if (even.every((x) => x.range[1] > x.range[0] && fits(x))) return even;
+  // 두 장이면 가운데에 가까운 빈 줄부터 차례로 끊어 본다. 번호 항목의 중간에서 갈리지 않게 한다
+  if (k === 2) {
+    const at = it.list.map((_, i) => i).filter((i) => i && i < n - 1 && blank(i)).sort((x, y) => Math.abs(x - n / 2) - Math.abs(y - n / 2));
+    for (const c of at) {
+      const two = [{ ...parts[0], range: [0, c] }, { ...parts[1], range: [c + 1, n] }];
+      if (two.every(fits)) return two;
+    }
+  }
+  return deckTail(parts, it.kind);
 }
 function deckRender(spec, n, idx) {
   const clone = spec.src.cloneNode(true);
@@ -1273,7 +1325,9 @@ function deckRender(spec, n, idx) {
       else it.list.forEach((el, k) => { if (k < a || k >= b) el.remove(); });
       if (a > 0) {
         [...clone.children].forEach((c) => { if (c.matches("p") && c !== main) c.style.display = "none"; });
-        main.querySelector("figcaption")?.remove();
+        const cap = main.querySelector("figcaption"), name = cap?.querySelector("span");
+        if (it.kind === "lines" && name) name.textContent += " (이어서)"; // 나뉜 지시문에도 이름을 남긴다
+        else cap?.remove();
         deckCont(clone);
       }
     }
@@ -1303,31 +1357,33 @@ function deckRoom() {
     width: page.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight),
   };
 }
-// 덱을 열 때 장 목록을 만든다. 보조 요소를 숨겨도 공통 배율로 넘치는 장은 핵심 블록의 항목(표의 행, 목록,
-// 지시문의 줄)을 나눠 다음 장에 "(계속)"으로 이어 싣는다. 글자 크기는 모든 장이 같다.
+// 덱을 열 때 장 목록을 만든다. 공통 배율로 넘치는 절은 deckSplit()이 "(계속)" 장으로 잇는다. 내용은 빼지 않는다.
+// 글자 크기는 모든 장이 같다. 조금 줄여 거의 빈 장을 없앨 수 있으면 덱 전체를 함께 줄인다.
 function deckPaginate(sections) {
   const { room, width } = deckRoom();
-  const fits = (spec) => slideFit(deckRender(spec, 1, 0), room, width, DECK_TYPE) >= DECK_TYPE - 0.001;
-  const out = [];
-  sections.forEach((src) => {
-    if (src.matches(".pd") || src.querySelector(".ax-map") || fits({ src })) return out.push({ src });
-    if (fits({ src, only: true })) return out.push({ src, hide: true });
-    const it = deckItems(deckMain(src).main);
-    if (!it || it.list.length < 2) return out.push({ src, hide: true });
-    const same = [];
-    let a = 0;
-    while (a < it.list.length) {
-      let b = a + 1;
-      while (b < it.list.length && fits({ src, only: true, range: [a, b + 1] })) b++;
-      same.push({ src, only: true, range: [a, b] });
-      a = b;
-    }
-    deckTail(same, it.kind);
-    // 앞 블록을 되풀이하는 쪽이 장수가 더 많거나, 한 항목도 다 들어가지 않으면 블록별로 나눈다.
-    const split = deckSplit(src, fits);
-    out.push(...(split.length < same.length || !same.every(fits) ? split : same));
-  });
-  return out;
+  const plan = (type) => {
+    let sparse = 0;
+    const fits = (spec) => slideFit(deckRender(spec, 1, 0), room, width, type) >= type - 0.001;
+    const slides = sections.flatMap((src) => {
+      if (src.matches(".pd") || src.querySelector(".ax-map") || fits({ src })) return [{ src }];
+      const list = deckSplit(src, fits);
+      if (list.length > 1) list.forEach((spec) => {
+        const wrap = deckRender(spec, 1, 0);
+        wrap.style.width = width / type + "px";
+        if (wrap.scrollHeight * type < room * 0.5) sparse++;
+      });
+      return list.length ? list : [{ src }];
+    });
+    return { type, slides, sparse };
+  };
+  let best = plan(DECK_TYPE);
+  for (const type of [1.22, 1.15]) {
+    if (!best.sparse) break;
+    const next = plan(type);
+    if (next.sparse < best.sparse) best = next;
+  }
+  deck.k = best.type;
+  return best.slides;
 }
 function deckGo(i) {
   if (!deck) return;
@@ -1340,18 +1396,6 @@ function deckGo(i) {
   deck.el.querySelector("[data-deck=prev]").disabled = deck.i === 0;
   deck.el.querySelector("[data-deck=next]").disabled = deck.i === n - 1;
   deckFit();
-}
-// 바닥을 걷는 펜 선 인물. 서류 가방을 든 리더가 판을 가로질러 천천히 걷는다.
-function deckWalker(spare) {
-  const h = Math.min(150, spare - 30);
-  return `<div class="deck-walk" aria-hidden="true" style="--wh:${h}px"><svg class="walker" viewBox="0 0 80 130"><g class="ink">
-    <circle class="pp" cx="40" cy="18" r="10"/>
-    <path class="pp" d="M31 33 Q40 29 49 33 L51 74 Q40 77 29 74 Z"/>
-    <g class="arm a1"><path d="M33 36 Q30 52 34 66"/></g>
-    <g class="arm a2"><path d="M47 36 Q52 52 50 64"/><path class="pp" d="M44 64 h14 v11 h-14 z"/><path d="M48 64 q3 -4 6 0"/></g>
-    <g class="leg l1"><path d="M36 74 Q35 96 34 120"/><path d="M34 120 h8"/></g>
-    <g class="leg l2"><path d="M44 74 Q45 96 46 120"/><path d="M46 120 h8"/></g>
-  </g></svg><span class="walk-ground"></span></div>`;
 }
 // 한 장이 판 높이(room)에 들어가는 가장 큰 배율을 구한다. 판 폭을 배율로 나눠 줄바꿈까지 반영한다.
 function slideFit(wrap, room, width, cap) {
@@ -1396,24 +1440,9 @@ function deckFit() {
   const room = page.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 8;
   const width = page.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
   // 글자 크기는 덱 전체가 같은 배율(deck.k)을 쓴다. 그 배율로도 넘치는 장만 그 장에서 줄인다.
-  // 공통 배율로 넘치면 보조 요소(첫 도식이나 카드 묶음 뒤에 오는 것)를 뒤에서부터 숨긴다.
-  // 제목, 도입 문장, 첫 핵심 블록은 남긴다. 웹 페이지는 바뀌지 않는다.
-  const sec = wrap.firstElementChild;
-  const blocks = [...sec.children].filter((c) => !c.matches("h2, .sec-art, .zoom-lines") && getComputedStyle(c).display !== "none");
-  let main = -1;
-  blocks.forEach((c, i) => { if (!c.matches("p") && (main < 0 || c.offsetHeight > blocks[main].offsetHeight)) main = i; });
-  const extra = main < 0 ? [] : blocks.slice(main + 1).reverse();
-  if (deck.slides[deck.i].hide) for (const c of extra) {
-    if (slideFit(wrap, room, width, deck.k) >= deck.k - 0.001) break;
-    c.style.display = "none";
-  }
   const k = Math.min(deck.k || 1, slideFit(wrap, room, width, deck.k || 1));
   wrap.style.width = width / k + "px";
   wrap.style.transform = `scale(${k})`;
-  // 아래가 많이 비면 펜 선 인물이 바닥을 따라 걸어간다.
-  page.querySelector(".deck-walk")?.remove();
-  const spare = room - wrap.scrollHeight * k;
-  if (spare > 150) page.insertAdjacentHTML("beforeend", deckWalker(spare));
   requestAnimationFrame(queueZoom);
 }
 document.addEventListener("click", (e) => {

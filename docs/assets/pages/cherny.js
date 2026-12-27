@@ -59,7 +59,7 @@
     ["Boris Cherny (Creator of Claude Code) On How His Career Grew", "The Peterman Pod, Ryan Peterman", "2025-12-15", "https://www.developing.dev/p/boris-cherny-creator-of-claude-code", "전공과 중퇴, 첫 창업, 헤지펀드, Meta에서의 승진을 본인 발언으로 확인했습니다."],
     ["Building Claude Code with Boris Cherny", "The Pragmatic Engineer, Gergely Orosz", "2026-03-04", "https://newsletter.pragmaticengineer.com/p/building-claude-code-with-boris-cherny", "Meta 직급과 저서를 확인했습니다. Meta 근무 기간은 5년으로 적혀 있어, LinkedIn을 근거로 든 CNN 기사를 따랐습니다."],
     ["Claude Code creator Borys Chernyi said he was born in Ukraine and emigrated to the United States in 1995", "dev.ua, Valentyn Shnaider", "2026-02-20", "https://dev.ua/en/news/tvorets-claude-code-borys-chernyi-rozpoviv-shcho-narodyvsia-v-ukraini-i-emihruvav-do-ssha-u-1995-rotsi-1771602015", "출생지, 이주 시기, 대학 이름을 확인했습니다. 이 기사는 졸업했다고 적었지만 본인은 중퇴했다고 말해 본인 발언을 따랐습니다."],
-    ["Schedule recurring tasks in Claude Cowork", "Anthropic, Claude Help Center", "2026-12", "https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork", "컴퓨터가 꺼져 있을 때의 예약 실행 조건을 확인했습니다."],
+    ["Automate work with scheduled tasks", "Anthropic, Claude Code Docs", "2026-12", "https://code.claude.com/docs/en/routines", "컴퓨터가 꺼져 있을 때의 예약 실행 조건을 확인했습니다."],
   ];
 
   const T = (s) => pageText(s);

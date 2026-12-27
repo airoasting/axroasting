@@ -448,43 +448,33 @@ const resources = [
       "맡길 일의 목표, 역할, 평가 기준, 작업 순서를 한 장으로 정리합니다.",
       "go0",
     ],
+    [
+      "샘플",
+      "직무기술서 샘플: 산업 뉴스 브리핑",
+      "업무 채점표와 직무기술서를 모두 채운 완성본입니다. 칸마다 그렇게 쓴 이유와 문장을 고치는 방법도 함께 확인합니다.",
+      "sample",
+    ],
   ],
   [
     [
-      "01강",
-      "에이전틱 루프의 요건",
-      "스킬을 만들기 전에, 에이전트가 스스로 일하는 데 필요한 여덟 가지를 익힙니다.",
-      "go1",
-    ],
-    [
       "02강",
       "에이전트 직무기술서 고도화와 스킬 생성",
-      "에이전트가 한 번 실행할 수 있도록 직무기술서에서 빠진 조건을 채웁니다.",
+      "직무기술서에서 빠진 조건을 채워 스킬 파일로 만들고, Claude에 올립니다.",
       "go0",
       "‘아직 못 정함’으로 표시한 칸을 다시 읽습니다. 사용할 공개 자료와 결과물의 형식, 합격 기준을 구체적으로 적습니다.",
       "직무기술서에서 SKILL.md를 내려받고 실제 실행에 필요한 지시가 모두 담겼는지 확인합니다.",
     ],
     [
-      "03강",
-      "첫 실행과 결과물 평가, 스킬 보완",
-      "첫 결과에서 기준에 미치지 못한 부분을 찾아 스킬을 고칩니다.",
+      "03~04강",
+      "스킬 실행과 결과물 평가",
+      "스킬을 실행해 원문과 대조하고, 한 가지씩 고친 뒤 다른 자료로 다시 확인합니다.",
       "go1",
-      "공개 자료 한 건으로 스킬을 실행하고 원문과 결과물을 함께 보관합니다.",
-      "예를 들어 요약에 원문 링크가 없다면 스킬에 ‘각 뉴스에 원문 링크를 붙인다’는 조건을 추가합니다.",
     ],
     [
-      "04강",
-      "2차 실행과 결과물 평가, 스킬 안정화",
-      "수정한 스킬을 다시 실행하고 같은 기준으로 판정합니다.",
+      "작성기",
+      "내 스킬 시험 기록하기",
+      "스킬 파일을 받아 두 번 실행하고, 결과와 판정을 적습니다.",
       "go1",
-      "다른 입력 자료를 넣어 같은 유형의 오류가 반복되는지 확인합니다.",
-      "두 번째 결과와 판정 근거를 기록합니다. 결과가 기준을 충족하면 합격으로 표시하고 실행 단계로 넘어갑니다.",
-    ],
-    [
-      "변환 도구",
-      "직무기술서를 스킬로 변환",
-      "직무기술서에 적은 내용으로 만든 SKILL.md 초안을 받습니다.",
-      "convert",
     ],
   ],
   [
@@ -498,29 +488,15 @@ const resources = [
     ],
     [
       "점검표",
-      "작동 여부 확인",
-      "에이전트가 예약 시각에 시작해 결과를 남기고 멈췄는지 확인합니다.",
+      "작동 확인과 문제 해결",
+      "에이전트가 규칙대로 일했는지 날마다 확인하고, 멈췄다면 원인을 찾습니다.",
       "runCheck",
-    ],
-    [
-      "평가표",
-      "결과물 평가 기준",
-      "합격, 불합격, 확인 불가를 구분하는 기준을 살펴봅니다.",
-      "rubric",
     ],
     [
       "작성기",
       "수습 일지 쓰기",
       "일주일 동안 결과와 직접 고친 부분, 들인 시간을 기록합니다.",
       "go2",
-    ],
-    [
-      "문제 해결",
-      "루프가 멈췄을 때",
-      "마지막 실행 기록에서 중단 원인을 찾습니다.",
-      "go2",
-      "실행 기록이 없다면 예약 시각과 시작 조건을 먼저 확인합니다. 기록이 있다면 마지막으로 성공한 작업을 찾습니다.",
-      "자료 접근 권한과 종료 규칙을 확인합니다. 같은 일을 두 번 실행하지 않도록, 이미 나온 결과물을 확인하고 실패한 작업만 다시 실행합니다.",
     ],
   ],
   [
@@ -533,36 +509,32 @@ const resources = [
       "목표가 모호했다면 직무기술서를, 작업 순서가 빠졌다면 스킬을 수정합니다.",
     ],
     [
-      "07강",
-      "검수 에이전트 구성",
-      "실행과 검수를 서로 다른 에이전트에게 맡기고, 오류가 나왔을 때 처리할 방법을 정합니다.",
+      "07~08강",
+      "검수 에이전트 구성과 시험",
+      "결과물을 판정할 에이전트를 따로 만들고, 일부러 넣은 오류를 찾는지 시험합니다.",
       "go3",
-      "직무기술서의 평가 기준을 검수 에이전트가 하나씩 판정할 수 있는 문장으로 옮깁니다.",
-      "에이전트가 다시 작업할 오류와 사람이 직접 판단할 오류를 나눕니다. 검수 결과에는 원문에서 찾은 근거를 남깁니다.",
     ],
     [
-      "08강",
-      "검수 에이전트 연결과 시험 실행",
-      "일부러 오류를 넣은 사례로 검수 능력을 시험합니다.",
-      "go3",
-      "원문과 실행 결과물을 검수 에이전트에 전달합니다. 원문의 3%를 8%로 바꾼 요약처럼 답을 아는 사례를 사용합니다.",
-      "검수 에이전트가 불합격으로 판정하고, 오류 위치와 올바른 수치까지 찾았는지 확인합니다.",
-    ],
-    [
-      "실습 도구",
-      "검수 에이전트 만들기",
-      "검수 기준을 입력하고 별도 대화에서 쓸 검수 지침을 받습니다.",
+      "작성기",
+      "검수 기준과 결과 적기",
+      "검수 기준을 적어 지침 파일을 받고, 시험 결과를 기록합니다.",
       "go3",
     ],
   ],
   [
     [
       "09강",
-      "위임 범위 결정과 90일 계획",
-      "수습 기간의 합격 횟수와 절약한 시간을 바탕으로 결정합니다.",
+      "세 가지 루프와 위임 결정",
+      "교정, 개정, 성찰 루프 가운데 하나로 돌아가 고치고, 계속 맡길지 정합니다.",
       "go4",
       "위임 전후에 사람이 쓴 시간과 검수 결과를 비교해 유지, 확대, 중단 중 하나를 고릅니다.",
       "30일 안에 바꿀 것, 60일 안에 시험할 것, 90일에 다시 평가할 기준을 적습니다.",
+    ],
+    [
+      "작성기",
+      "운영 계획서 쓰기",
+      "맡길 범위와 고칠 부분을 정하고, 90일 계획을 세워 보관합니다.",
+      "go4",
     ],
     [
       "10강",
@@ -573,17 +545,11 @@ const resources = [
       "유지, 확대, 중단 중 어떤 결정을 내렸는지 설명하고 다음 업무와 재평가 조건을 공유합니다.",
     ],
     [
-      "작성기",
-      "운영 계획서 쓰기",
-      "맡길 범위와 고칠 부분을 정하고, 90일 계획을 세워 보관합니다.",
-      "go4",
-    ],
-    [
       "과정 뒤",
       "90일 뒤 다시 평가하기",
       "처음 정한 지표가 움직였는지 확인하고 돌아갈 단계를 정합니다.",
       "compare",
-      "06강에서 했던 리뷰를 반복합니다. 결과가 부실하면 채용, 루프가 멈추면 실행, 검수가 오류를 놓치면 검증 단계로 돌아갑니다.",
+      "06강에서 했던 리뷰를 반복합니다. 이번 결과물만 잘못됐으면 실행, 규칙이 틀렸으면 채용, 기준이 틀렸으면 증류 단계로 돌아갑니다.",
       "새 업무를 맡긴다면 선정부터 시작합니다. 계획서에서 이번 계획을 보관한 뒤 다음 평가 때 이전 계획과 비교합니다.",
     ],
   ],
@@ -837,20 +803,21 @@ const cardMinutes = {
   "에이전트 업무 선정 기준": 20,
   "노하우 증류하기": 40,
   "직무기술서 쓰기": 30,
-  "직무기술서를 스킬로 변환": 10,
-  "작동 여부 확인": 5,
-  "결과물 평가 기준": 10,
+  "직무기술서 샘플: 산업 뉴스 브리핑": 10,
+  "스킬 실행과 결과물 평가": 120,
+  "내 스킬 시험 기록하기": 15,
+  "작동 확인과 문제 해결": 15,
   "수습 일지 쓰기": "하루 10",
-  "루프가 멈췄을 때": 10,
   "보리스 체르니의 에이전트 운영법": 10,
-  "검수 에이전트 만들기": 15,
+  "검수 에이전트 구성과 시험": 120,
+  "검수 기준과 결과 적기": 15,
   "운영 계획서 쓰기": 20,
   "90일 뒤 다시 평가하기": 30,
   "위임 용어": 5,
   "근거 자료": 10,
 };
 // 90일 뒤 다시 평가하기는 과정이 끝난 뒤의 일이라 과정 밖 약 3시간에 넣지 않는다.
-// 영상 세 편. 3편(업무 캔버스)은 에이전트 업무 캔버스의 머리 오른쪽에 둔다. 1편은 에이전트 경영 팔레트의 머리 오른쪽에, 2편은 01강 맨 위와 직무기술서 쓰기, 첫 화면의 증류 단계에 둔다.
+// 영상 세 편. 3편(업무 캔버스)은 에이전트 업무 캔버스의 머리 오른쪽에 둔다. 1편은 에이전트 경영 팔레트의 머리 오른쪽에, 2편은 직무기술서 쓰기, 첫 화면의 증류 단계에 둔다.
 // 1편은 2026-12-26에 팔레트(4대 의제, 16가지 질문)를 설명하는 새 판으로 바꿨다.
 const films = {
   1: { id: "VmIvbHvCPrE", title: "조직이 답할 열여섯 가지 질문", time: "2분 16초", about: "사업, 업무, 조직, 전환 재설계를 숲길에서 차례로 만나고, 업무 재설계의 네 가지 질문에서 시작합니다." },
@@ -910,24 +877,20 @@ const cardArt = {
   "에이전트 업무 선정 기준": '<path d="M40 12v48M14 21h52M40 8a4 4 0 1 0 .1 0M14 21L5 43M14 21l9 22M66 21l-9 22M66 21l9 22"/><path class="a" d="M4 43h20a10 10 0 0 1-20 0Z"/><path class="g" d="M56 43h20a10 10 0 0 1-20 0Z"/><path class="d" d="M27 60h26l4 6H23Z"/>',
   "노하우 증류하기": '<path class="w" d="M22 10h14v17l14 24a8 8 0 0 1-7 12H15A8 8 0 0 1 8 51l14-24Z"/><path class="a" d="M15 40h28l7 11a8 8 0 0 1-7 12H15A8 8 0 0 1 8 51Z"/><path d="M19 10h20M36 16h22a8 8 0 0 1 8 8v10M22 50h6M33 54h5"/><path class="g" d="M66 42c5 6 7 9 7 13a7 7 0 0 1-14 0c0-4 2-7 7-13Z"/>',
   "에이전트 직무기술서 쓰기": '<path class="w" d="M16 7h36l12 12v46H16Z"/><path class="a" d="M52 7v12h12Z"/><rect class="a" x="23" y="15" width="17" height="19" rx="2"/><circle class="w" cx="31.500" cy="22" r="3.500"/><path d="M25.500 33c.5-5 11.500-5 12 0M46 28h11M23 42h34M23 49h34M23 56h16"/><circle class="g" cx="53" cy="57" r="6"/>',
-  "에이전틱 루프의 요건": '<circle cx="40" cy="36" r="23" stroke-dasharray="17 7"/><circle class="a" cx="40" cy="11" r="6"/><circle class="a" cx="62" cy="24" r="6"/><circle class="a" cx="62" cy="49" r="6"/><circle class="a" cx="40" cy="61" r="6"/><circle class="a" cx="18" cy="49" r="6"/><circle class="a" cx="18" cy="24" r="6"/><circle class="g" cx="40" cy="36" r="9"/><path d="M37 32l6 4-6 4Z"/>',
+  "직무기술서 샘플": '<path class="a" d="M8 14h32v46H8Z"/><path d="M14 21h20M14 27h20M14 33h12"/><path class="w" d="M26 7h34l10 10v48H26Z"/><path class="a" d="M60 7v10h10Z"/><path d="M33 17h18M44 28h19M44 39h19M44 50h10M33 28l3 3 5-6M33 39l3 3 5-6M33 50l3 3 5-6"/><circle class="g" cx="61" cy="56" r="7"/><path d="M57.500 56l2.500 2.500 4.500-5"/>',
   "에이전트 직무기술서 고도화와 스킬 생성": '<path class="a" d="M8 64V26l42 38Z"/><path class="w" d="M18 55v-10l11 10Z"/><path d="M8 34h4M8 42h4M8 50h4M8 58h4"/><circle class="g" cx="54" cy="11" r="5"/><path class="w" d="M51 15L38 57l2 7 4-6 11-41ZM57 15l13 42-2 7-4-6-11-41Z"/><path d="M45 39c6 4 12 4 18 0"/>',
-  "첫 실행과 결과물 평가, 스킬 보완": '<path class="w" d="M8 52a32 32 0 0 1 64 0v8H8Z"/><path class="a" d="M18 52a22 22 0 0 1 44 0Z"/><path d="M40 20v6M17.500 29.500l4 4M62.500 29.500l-4 4M8 52h6M66 52h6"/><path class="g" d="M37 50l18-20-12 24Z"/><circle class="d" cx="40" cy="52" r="4.500"/>',
-  "2차 실행과 결과물 평가, 스킬 안정화": '<rect class="a" x="5" y="26" width="70" height="24" rx="4"/><rect class="w" x="26" y="31" width="28" height="13" rx="6.500"/><path d="M35 31v13M45 31v13M12 33h7M12 43h7M61 33h7M61 43h7M10 60h60M18 60v5M34 60v5M50 60v5M66 60v5M40 14v6M34 17l6-6 6 6"/><ellipse class="g" cx="40" cy="37.500" rx="4" ry="3.500"/>',
+  "스킬 실행과 결과물 평가": '<path class="w" d="M8 52a32 32 0 0 1 64 0v8H8Z"/><path class="a" d="M18 52a22 22 0 0 1 44 0Z"/><path d="M40 20v6M17.500 29.500l4 4M62.500 29.500l-4 4M8 52h6M66 52h6"/><path class="g" d="M37 50l18-20-12 24Z"/><circle class="d" cx="40" cy="52" r="4.500"/>',
   "루프 설정과 마무리": '<path class="a" d="M12 21a10 10 0 0 1 15-9ZM68 21a10 10 0 0 0-15-9Z"/><path d="M22 59l-6 7M58 59l6 7"/><circle class="w" cx="40" cy="39" r="25"/><circle cx="40" cy="39" r="20"/><path d="M40 22v4M40 52v4M23 39h4M53 39h4"/><path class="g" d="M40 39V25a14 14 0 0 1 13 9Z"/><circle class="d" cx="40" cy="39" r="2.500"/>',
-  "작동 여부 확인": '<path d="M12 25l-6-3M12 34H5M68 25l6-3M68 34h7"/><path class="a" d="M24 18L40 7l16 11Z"/><path class="g" d="M27 18h26l-5 25H32Z"/><path d="M40 18v25"/><path class="d" d="M30 43h20v5H30Z"/><path class="w" d="M37 48h6v14h-6Z"/><path class="a" d="M29 62h22v5H29Z"/>',
-  "결과물 평가 기준": '<rect class="g" x="6" y="12" width="20" height="50" rx="3"/><rect class="w" x="30" y="12" width="20" height="50" rx="3"/><rect class="a" x="54" y="12" width="20" height="50" rx="3"/><path d="M11 28l4 4 7-8M36 23l8 8M44 23l-8 8M60.500 25a3.500 3.500 0 1 1 5 3.200c-1.200.6-1.500 1.300-1.500 2.800M64 34v.3M11 44h10M11 51h7M35 44h10M35 51h7M59 44h10M59 51h7"/>',
-  "루프가 멈췄을 때": '<path d="M5 37h12M63 37h12M40 13v8M30 17l4 6M50 17l-4 6"/><path class="a" d="M17 27h10a10 10 0 0 1 0 20H17Z"/><path class="w" d="M63 25H52a4 4 0 0 0-4 4v16a4 4 0 0 0 4 4h11Z"/><path d="M36 32h6M36 42h6"/><path class="g" d="M34 55h12l-6 10Z"/>',
+  "작동 확인과 문제 해결": '<path d="M12 25l-6-3M12 34H5M68 25l6-3M68 34h7"/><path class="a" d="M24 18L40 7l16 11Z"/><path class="g" d="M27 18h26l-5 25H32Z"/><path d="M40 18v25"/><path class="d" d="M30 43h20v5H30Z"/><path class="w" d="M37 48h6v14h-6Z"/><path class="a" d="M29 62h22v5H29Z"/>',
   "보리스 체르니의 에이전트 운영법": '<path d="M40 34v10M16 54v-6a4 4 0 0 1 4-4h40a4 4 0 0 1 4 4v6M40 44v10"/><path class="a" d="M26 34a10 10 0 0 1-1-20 14 14 0 0 1 27-2 11 11 0 0 1 3 22Z"/><circle class="g" cx="40" cy="24" r="6"/><path d="M40 20.500V24l2.500 1.500"/><rect class="w" x="9" y="54" width="14" height="12" rx="2.500"/><rect class="w" x="33" y="54" width="14" height="12" rx="2.500"/><rect class="w" x="57" y="54" width="14" height="12" rx="2.500"/>',
   "심화 과제 리뷰": '<path class="a" d="M6 17v44c12-4 24-3 34 3 10-6 22-7 34-3V17Z"/><path class="w" d="M10 12c11-3 21-2 30 4v44c-9-6-19-7-30-4ZM70 12c-11-3-21-2-30 4v44c9-6 19-7 30-4Z"/><path d="M17 23c6-1 11 0 16 2M17 32c6-1 11 0 16 2M17 41c6-1 11 0 16 2M47 34c5-2 10-3 16-2M47 43c5-2 10-3 16-2"/><path class="g" d="M53 11h9v15l-4.500-4-4.500 4Z"/>',
-  "검수 에이전트 구성": '<path d="M22 6v8M57 14v8"/><rect class="a" x="8" y="14" width="29" height="42" rx="4"/><rect class="w" x="43" y="22" width="29" height="42" rx="4"/><circle class="w" cx="22.500" cy="28" r="5.500"/><path d="M13.500 43c1-10 17-10 18 0M15 49h15M51 57h13"/><circle class="g" cx="57.500" cy="41" r="9"/><path d="M53.500 41l3 3 5.500-6"/>',
-  "검수 에이전트 연결과 시험 실행": '<path class="a" d="M10 64V34a30 26 0 0 1 60 0v30H58V36a18 16 0 0 0-36 0v28Z"/><path d="M6 64h68M22 36H10M58 36h12M40 8v12M27 12l5 9M53 12l-5 9"/><rect class="w" x="31" y="36" width="18" height="24" rx="2"/><path d="M35 43h10M35 48h10"/><circle class="g" cx="49" cy="57" r="6"/><path d="M47 55l4 4M51 55l-4 4"/>',
-  "위임 범위 결정과 90일 계획": '<path class="a" d="M6 64V53h17V42h17V31h17v33Z"/><path class="w" d="M40 64V31h17v33ZM57 64V31h17v33Z"/><path d="M23 53v11M40 42v22M4 64h72M65 31V8"/><path class="g" d="M65 8l-16 5.500L65 19Z"/>',
+  "검수 에이전트 구성과 시험": '<path d="M22 6v8M57 14v8"/><rect class="a" x="8" y="14" width="29" height="42" rx="4"/><rect class="w" x="43" y="22" width="29" height="42" rx="4"/><circle class="w" cx="22.500" cy="28" r="5.500"/><path d="M13.500 43c1-10 17-10 18 0M15 49h15M51 57h13"/><circle class="g" cx="57.500" cy="41" r="9"/><path d="M53.500 41l3 3 5.500-6"/>',
+  "세 가지 루프와 위임 결정": '<path class="a" d="M6 64V53h17V42h17V31h17v33Z"/><path class="w" d="M40 64V31h17v33ZM57 64V31h17v33Z"/><path d="M23 53v11M40 42v22M4 64h72M65 31V8"/><path class="g" d="M65 8l-16 5.500L65 19Z"/>',
   "발표와 마무리": '<path d="M27 54l-8 13M53 54l8 13M40 54v9M40 5v5"/><rect class="w" x="8" y="10" width="64" height="44" rx="3"/><path class="a" d="M19 37h9v10h-9ZM33 30h9v17h-9Z"/><path class="g" d="M47 21h9v26h-9Z"/><path d="M15 47h50M18 27l14-7 9 2"/>',
   "90일 뒤 다시 평가하기": '<path class="w" d="M20 13h40c0 14-14 16-14 23s14 9 14 23H20c0-14 14-16 14-23S20 27 20 13Z"/><path class="g" d="M25 24h30c-3 6-9 7-9 12H34c0-5-6-6-9-12ZM24 59c1-7 9-7 16-12 7 5 15 5 16 12Z"/><path class="d" d="M15 8h50v5H15ZM15 59h50v5H15Z"/><path d="M40 36v11"/>',
-  "직무기술서를 스킬로 변환": '<path class="w" d="M6 12h20l8 8v36H6Z"/><path class="a" d="M26 12v8h8Z"/><path d="M12 27h15M12 34h15M12 41h9M38 36h9M43 31.500l5 4.500-5 4.500"/><path class="a" d="M53 26l11-6 11 6v20l-11 6-11-6Z"/><path d="M53 26l11 6 11-6M64 32v20"/><path class="g" d="M53 26l11-6 11 6-11 6Z"/>',
+  "내 스킬 시험 기록하기": '<path class="w" d="M6 12h20l8 8v36H6Z"/><path class="a" d="M26 12v8h8Z"/><path d="M12 27h15M12 34h15M12 41h9M38 36h9M43 31.500l5 4.500-5 4.500"/><path class="a" d="M53 26l11-6 11 6v20l-11 6-11-6Z"/><path d="M53 26l11 6 11-6M64 32v20"/><path class="g" d="M53 26l11-6 11 6-11 6Z"/>',
   "수습 일지 쓰기": '<rect class="a" x="14" y="8" width="46" height="57" rx="4"/><path class="w" d="M22 8h34a4 4 0 0 1 4 4v49a4 4 0 0 1-4 4H22Z"/><path d="M10 18h8M10 30h8M10 42h8M10 54h8M29 21l3 3 5-6M42 22h11M29 33l3 3 5-6M42 34h11M29 46h8M42 46h6"/><path class="g" d="M70 28l5 4-20 26-7 3 2-7Z"/>',
-  "검수 에이전트 만들기": '<path d="M40 7v7M40 5a2 2 0 1 0 .1 0"/><rect class="w" x="19" y="14" width="42" height="31" rx="8"/><path class="a" d="M12 65v-5a9 9 0 0 1 9-9h38a9 9 0 0 1 9 9v5Z"/><path d="M34 45v6M46 45v6M13 25v9M67 25v9M34 37h12"/><circle class="d" cx="31" cy="28" r="2.500"/><circle class="g" cx="49" cy="28" r="7"/><path d="M54 33l7 7"/>',
+  "검수 기준과 결과 적기": '<path d="M40 7v7M40 5a2 2 0 1 0 .1 0"/><rect class="w" x="19" y="14" width="42" height="31" rx="8"/><path class="a" d="M12 65v-5a9 9 0 0 1 9-9h38a9 9 0 0 1 9 9v5Z"/><path d="M34 45v6M46 45v6M13 25v9M67 25v9M34 37h12"/><circle class="d" cx="31" cy="28" r="2.500"/><circle class="g" cx="49" cy="28" r="7"/><path d="M54 33l7 7"/>',
   "운영 계획서 쓰기": '<path class="a" d="M17 12h46v53H17Z"/><path class="w" d="M22 18h36v42H22Z"/><path class="g" d="M31 8h18v9H31Z"/><path d="M28 27h24M28 34h7M39 34h13M28 42h7M39 42h13M28 50h7M39 50h9M37 34v0"/>',
   "위임 용어": '<path class="a" d="M16 12a5 5 0 0 1 5-5h41v50H21a5 5 0 0 0-5 5Z"/><path class="w" d="M62 57H21a5 5 0 0 0 0 10h41Z"/><path d="M24 7v50M33 38l7-19 7 19M35.500 32h9M55 62H24"/><path class="g" d="M49 7h7v13l-3.500-3-3.500 3Z"/>',
   "근거 자료": '<rect class="a" x="10" y="50" width="58" height="13" rx="2"/><rect class="w" x="15" y="37" width="52" height="13" rx="2"/><rect class="g" x="9" y="24" width="52" height="13" rx="2"/><path d="M19 50v13M58 50v13M24 37v13M59 37v13M18 24v13M52 24v13"/><path class="w" d="M23 24l5-13 32 6-3 7Z"/>',
@@ -969,7 +932,7 @@ function contentSections() {
     .map((list, i) => {
       const [key, name, output, , description] = stages[i];
       const items = list.map(([tag, title, summary, action], n) =>
-        ledgerItem(`<button type="button" class="item" data-action="item-${i}-${n}">`, "</button>", action === "go0" && title === "직무기술서 쓰기" ? "에이전트 " + title : title, summary, tag.endsWith("강") ? 60 : cardMinutes[title], ++no));
+        ledgerItem(`<button type="button" class="item" data-action="item-${i}-${n}">`, "</button>", action === "go0" && title === "직무기술서 쓰기" ? "에이전트 " + title : title, summary, cardMinutes[title] || 60, ++no));
       // 업무 후보 찾기와 업무 선정 기준은 증류 앞의 선정 단계로 따로 싣는다
       const pick = i ? "" : stopSection({ key: "pick", id: "topic-pick", step: 1, name: pickStage.name, output: pickStage.output, description: pickStage.description, items: items.splice(0, 2) });
       return pick + stopSection({ key, id: "topic-" + i, step: i + 2, name, output, description, film: i ? 0 : 2, items });
@@ -1020,24 +983,6 @@ function openResource(i, n) {
       ]
         .map((c, j) => check("runCheck" + j, c))
         .join("") + tools("go2", "일지에 결과 적기"),
-    );
-  if (action === "rubric")
-    return pop(
-      title,
-      "<h3>합격</h3><p>필수 기준을 모두 충족하고 원문으로 확인했습니다.</p><h3>불합격</h3><p>수치 오류나 필수 항목 누락처럼 기준을 어긴 부분을 찾았습니다.</p><h3>확인 불가</h3><p>자료가 없거나 원문을 열 수 없어 판정할 수 없습니다.</p>" +
-        tools("go2", "일지에 평가 적기"),
-    );
-  if (action === "convert")
-    return pop(
-      title,
-      "<p>" +
-        (present("task")
-          ? escapeText(d.task) +
-            " 업무의 스킬 초안을 만듭니다. 미작성 항목은 실행 전에 보완하세요."
-          : "직무기술서에 위임할 업무를 먼저 입력하세요.") +
-        "</p>" +
-        (present("task") ? tools("skill", "SKILL.md 받기") : "") +
-        tools("go0", "직무기술서 열기"),
     );
   if (action.startsWith("go")) return go(i);
   actions[action]();
@@ -1153,7 +1098,7 @@ const privacy =
   '<p class="notice">공개 자료나 새로 만든 가상 자료로 연습합니다. 회사 자료는 그대로 넣지 않습니다.</p>';
 const verdicts = ["합격", "불합격", "확인 불가"];
 // 페이지 종류의 이름이다. 제목 크기, 중간 단추, 영상 위치를 고르는 데 쓴다. 모양은 design.css
-const boardPages = { curriculum: "plan", l00: "axmap", loops: "hire", l01: "loop", find: "dusk", criteria: "criteria", distill: "ready", sample: "sample" };
+const boardPages = { curriculum: "plan", l00: "axmap", loops: "hire", find: "dusk", criteria: "criteria", distill: "ready", sample: "sample" };
 const stageScenes = ["ready", "hire", "trial", "review", "plan"];
 const boardOf = (id) => boardPages[id] || stageScenes[window.AX_PAGES[id].stage] || "dusk";
 // 첫 화면의 두 단추. 앞의 것이 지금 할 일이다.
@@ -1168,7 +1113,7 @@ const heroActions = (task) => nextAction(task) + button("sample", "샘플 보기
 // 누르면 그 단계의 첫 페이지(stageMenus의 첫 줄)로 간다(2026-12-27 사용자 요청).
 const stagePills = ["준비", "선정", "증류", "채용", "실행", "검증", "개선"];
 const pageHref = (id) => (window.AX_PAGES[id] ? "#p/" : "#") + id;
-// 머리 오른쪽의 라인아트 세밀화. 페이지마다 한 장이고 _ops/heads.mjs가 만든다. 01강은 그 자리에 영상이 있어 그림이 없다.
+// 머리 오른쪽의 라인아트 세밀화. 페이지마다 한 장이고 _ops/heads.mjs가 만든다. 영상이 있는 페이지에는 그림이 없다.
 const headArt = (file) => (file ? `<img class="head-art" src="assets/heads/${file}.svg?v=3" alt="" width="520" height="320" />` : "");
 const stageFiles = ["job-description", "skill", "trial-log", "reviewer-agent", "operating-plan"];
 // 좁은 화면에서 목차를 모두 펼치는 단추
@@ -1182,10 +1127,10 @@ const stageMenus = [
   ["준비", ["curriculum", "강의 커리큘럼"], ["cherny", "체르니의 운영법"], ["l00", "경영 팔레트"], ["loops", "업무 캔버스"]],
   ["선정", ["criteria", "업무 선정 기준"], ["find", "업무 후보 찾기"]],
   ["증류", ["distill", "노하우 증류하기"], ["design", "직무기술서"], ["sample", "직무기술서 샘플"]],
-  ["채용", ["l01", "루프의 요건"], ["l02", "스킬 생성"], ["l03", "첫 실행"], ["l04", "2차 실행"], ["convert", "스킬로 변환"], ["hire", "내 스킬"]],
-  ["실행", ["l05", "루프 설정"], ["runcheck", "작동 여부 확인"], ["rubric", "결과물 평가 기준"], ["trial", "수습 일지"], ["troubleshoot", "루프가 멈췄을 때"]],
-  ["검증", ["l06", "심화 과제 리뷰"], ["l07", "검수 에이전트 구성"], ["l08", "연결과 시험 실행"], ["reviewer", "검수 에이전트 만들기"], ["review", "검수 기준과 결과"]],
-  ["개선", ["l09", "위임 범위 결정"], ["l10", "발표와 마무리"], ["plan", "운영 계획서"], ["reassess", "90일 뒤 다시 평가"]],
+  ["채용", ["l02", "스킬 생성"], ["l03", "실행과 평가"], ["hire", "내 스킬"]],
+  ["실행", ["l05", "루프 설정"], ["runcheck", "작동 확인"], ["trial", "수습 일지"]],
+  ["검증", ["l06", "심화 과제 리뷰"], ["l07", "검수 에이전트 구성과 시험"], ["review", "검수 기준과 결과"]],
+  ["개선", ["l09", "세 가지 루프와 위임 결정"], ["plan", "운영 계획서"], ["l10", "발표와 마무리"], ["reassess", "90일 뒤 다시 평가"]],
   ["참고", ["glossary", "위임 용어"], ["references", "근거 자료"]],
 ];
 function stageMenu(id) {
@@ -1303,7 +1248,9 @@ function paintDab(n) {
 // 위임할 업무 옆의 선정 기준 두 가지. 확인 칸은 아래 문서와 같은 저장 키(fit0, fit1)를 써서 함께 바뀐다.
 // 3번 Rubric(결과물의 평가 기준)과 헷갈리지 않게 「평가 기준」이라고 적지 않는다.
 // 샘플의 점수는 견본 페이지의 「업무 선정 기준」 줄과 같다.
-const sampleScore = [3, 8];
+// 채점표의 줄마다 고른 점수이고, 합계가 판에 적는 점수다.
+const sampleMarks = [[1, 1, 1], [3, 3, 2]];
+const sampleScore = sampleMarks.map((row) => row.reduce((a, b) => a + b, 0));
 const fitMark = (on) => `<i class="fit-mark${on ? " on" : ""}" aria-hidden="true">${on ? "✓" : ""}</i>`;
 const boardFit = (edit, fit, score, verdict) => `<div class="jb-fit" role="group" aria-label="업무 선정 기준">${["사업 기여도", "위임 가능성"].map((name, i) => {
   if (edit) return `<button type="button" class="check" data-action="pickTask" data-fit="${i}">${fitMark(false)}<span><b>${name}</b><small data-fit-text></small></span></button>`;
@@ -1362,6 +1309,8 @@ const paintNote = () => {
 const idCard = () => `<div class="id-card" data-id-card aria-hidden="true"><i class="id-slot"></i><div class="id-face"><svg viewBox="0 0 88 72">${cells.map(([k], n) => `<rect class="id-tile k-${k}" data-id-tile="${k}" x="${(n % 4) * 22}" y="${n < 4 ? 0 : 36}" width="22" height="36"/>`).join("")}</svg><img src="assets/marks/mallang-body-ink.svg?v=2" alt=""></div><div><small data-id-kind></small><b data-id-name></b><span data-id-by></span></div></div>`;
 // 채점을 통과하기 전에는 금색을 쓰지 않는다. 금색 바탕은 통과와 완성의 뜻이다.
 const heldBack = () => Boolean(cardScore().verdict) && !fitReady();
+const sampleCard = () => idCard().replace('class="id-card" data-id-card', 'class="id-card named full"').replace(/class="id-tile /g, 'class="id-tile on ').replace(/ data-id-tile="\w+"/g, "")
+  .replace("<small data-id-kind></small>", "<small>임시 사원증</small>").replace("<b data-id-name></b>", `<b>${jobs[0][0]}</b>`).replace("<span data-id-by></span>", `<span>작성자 ${sampleAuthor}</span>`);
 function markCard() {
   main.querySelectorAll("[data-id-card]").forEach((card) => {
     card.querySelectorAll("[data-id-tile]").forEach((t) => t.classList.toggle("on", isPainted(t.dataset.idTile)));
@@ -1461,11 +1410,18 @@ const paintDabs = [
 const formDab = (n) => `<svg class="jd-dab" viewBox="0 0 240 200" preserveAspectRatio="none" aria-hidden="true"><path class="fill" display="none" d="${paintDabs[n % 2]}"/><path d="${formDabs[n % 2]}"/><path class="gloss" d="M${n % 2 ? "104 6.5L132 7" : "98 5.5L126 6.5"}"/></svg>`;
 // 번호를 금색으로 강조하는 칸(사람이 직접 정한다): 목표·배경, 평가 기준, 금지선(2026-12-27 사용자가 정함). 도구와 루프 설계는 강조하지 않는다.
 const keyCells = ["context", "rubric", "guardrail"];
-function jdForm() {
+// sample이면 산업 뉴스 브리핑으로 다 채운 읽기 전용 양식이다. 저장 키(data-key)와 단추를 넣지 않아 사용자의 기록과 섞이지 않는다.
+const sampleMinuteText = String(jobs[0][1]), sampleAuthor = "홍길동";
+function jdForm(sample = false) {
   const sections = jdSections();
   const control = ({ key: k, title }) => {
     const n = cells.findIndex((c) => c[0] === k);
     const name = `<b>${n < 0 ? title : `<i>${n + 1}</i>${title.replace(/ \((.+)\)$/, " <em>$1</em>")}`}</b>`;
+    if (sample) {
+      if (n >= 0) return `<label>${name}<span>${cellAsk[k]}</span><textarea readonly>${escapeText(jobs[0][fields.indexOf(k)])}</textarea></label>`;
+      if (k === "criteria") return `<fieldset><legend>${name}</legend>${[["사업 기여도 7점 이상", sampleScore[0] >= 7, sampleScore[0] + "점"], ["위임 가능성 7점 이상", sampleScore[1] >= 7, sampleScore[1] + "점"], ["위임 가능성 세 항목 모두 2점 이상", sampleMarks[1].every((x) => x >= 2), "충족"]].map(([c, on, text]) => `<p class="fit-read"><i class="fit-mark ${on ? "on" : "miss"}" aria-hidden="true">${on ? "✓" : "–"}</i><span>${c}</span><em>${text}</em></p>`).join("")}${verdictLine("trial")}</fieldset>`;
+      return `<label>${name}<input readonly value="${escapeText(k === "author" ? sampleAuthor : k === "minutes" ? sampleMinuteText : jobs[0][0])}"></label>`;
+    }
     if (n >= 0) return field(k, `${name}<span>${cellAsk[k]}</span>`, cellExample(k), "area", true);
     if (k === "criteria") return `<fieldset><legend>${name}</legend>${["사업 기여도 7점 이상", "위임 가능성 7점 이상", "위임 가능성 세 항목 모두 2점 이상"].map((c, i) => `<p class="fit-read" data-fit="${i}">${fitMark(false)}<span>${c}</span><em data-fit-text></em></p>`).join("")}${verdictLine("", true)}</fieldset>`;
     if (k === "author") return field(k, name, "홍길동", "text");
@@ -1476,29 +1432,36 @@ function jdForm() {
     const tone = designTone[x.group] ? ` style="--tone:${designTone[x.group]}"` : "";
     const group = x.group && x.group !== sections[i - 1]?.group ? `<h3 class="jd-group g-${x.key}"${tone}>${x.group}</h3>` : "";
     const alone = x.group && sections.filter((y) => y.group === x.group).length === 1;
-    return `${group}<div class="jd-item k-${x.key}${alone ? " wide" : ""}${keyCells.includes(x.key) ? " key" : ""}"${tone}>${control(x)}${x.group ? formDab(cells.findIndex((c) => c[0] === x.key)) : ""}</div>`;
+    return `${group}<div class="jd-item k-${x.key}${alone ? " wide" : ""}${keyCells.includes(x.key) ? " key" : ""}${sample && x.group ? " painted" : ""}"${tone}>${control(x)}${x.group ? formDab(cells.findIndex((c) => c[0] === x.key)) : ""}</div>`;
   };
   const wells = sections.map((x, i) => (x.group ? piece(x, i) : "")).join("");
-  return `<div class="folder jd-editor"><div class="sheet">${formWood}
-  <div class="jd-bar"><small id="status"></small>${button("wipeJD", "비우기", "jd-wipe")}${button("copyJD", "문서 복사", "jd-copy")}</div>
-  <div class="jd-form"><p class="jd-name"><b>${jdTitle}</b><span data-paint-note aria-live="polite">${paintNote()}</span><small>${jdMark}</small></p>${idCard()}<div class="jd-head">${["author", "task", "minutes", "criteria"].map((k) => piece(sections.find((x) => x.key === k), 0)).join("")}</div><div class="jd-wells">${wells}</div></div>
-  ${jdDone()}${dataRule}</div></div>`;
+  const bar = sample ? "" : `<div class="jd-bar"><small id="status"></small>${button("wipeJD", "비우기", "jd-wipe")}${button("copyJD", "문서 복사", "jd-copy")}</div>`;
+  const note = sample ? "<span>금색 테두리의 세 칸이 가장 중요합니다.</span>" : `<span data-paint-note aria-live="polite">${paintNote()}</span>`;
+  return `<div class="folder jd-editor${sample ? " jd-sample" : ""}"><div class="sheet">${formWood}
+  ${bar}
+  <div class="jd-form"><p class="jd-name"><b>${jdTitle}</b>${note}<small>${jdMark}</small></p>${sample ? sampleCard() : idCard()}<div class="jd-head">${["author", "task", "minutes", "criteria"].map((k) => piece(sections.find((x) => x.key === k), 0)).join("")}</div><div class="jd-wells">${wells}</div></div>
+  ${sample ? "" : jdDone() + dataRule}</div></div>`;
 }
+// 두 번의 시험을 한 장의 도면에 나란히 둔다. 답을 쓴 칸은 색이 찬다(work-blueprint.css, markRuns()).
 function hire() {
+  const run = (k, n, title, html) => `<section class="run-cell" data-run="${k}"><h3><i>${n}</i>${title}</h3>${html}</section>`;
   return [
-    ["1차 실행", "첫 결과에서 무엇이 틀렸을까요?", field(
+    ["실행 기록", "두 번의 시험 결과를 적습니다", `<div class="run-sheet">${run("first", 1, "1차 실행", field(
       "first",
-      "1차 실행 결과와 보완점",
+      "첫 결과에서 무엇이 틀렸나요?",
       ex("요약의 숫자가 원문과 달라 대조 절차를 추가했습니다.", "원문에 없는 기한을 적어, 기한이 없으면 비워 두라는 문장을 추가했습니다.", "숫자 하나가 원자료와 달라, 숫자마다 원자료와 대조하는 문장을 추가했습니다."),
-    )],
-    ["2차 실행", "고친 뒤에는 어땠나요?", field(
+    ))}<p class="run-next"><span>스킬 고치기</span></p>${run("second", 2, "2차 실행", field(
       "second",
-      "2차 실행 결과",
+      "고친 뒤에는 어땠나요?",
       ex("수치와 원문이 모두 일치하고 중복 기사가 없었습니다.", "담당자와 기한이 모두 원문과 일치했습니다.", "숫자가 모두 원자료와 일치했고 빠진 항목이 없었습니다."),
-    ) +
-    field("verdict", "2차 평가", "", verdicts)],
+    ) + field("verdict", "2차 평가", "", verdicts))}</div>`],
   ];
 }
+const markRuns = () => main.querySelectorAll("[data-run]").forEach((el) => {
+  const k = el.dataset.run;
+  el.classList.toggle("painted", present(k) && (k === "first" || present("verdict")));
+  el.classList.toggle("passed", k === "second" && present(k) && d.verdict === "합격");
+});
 function tally() {
   const t = { count: 0, ran: 0, pass: 0, time: 0 };
   days.filter(recorded).forEach((i) => {
@@ -1565,7 +1528,7 @@ function trial() {
         button("setDate", expectedDate(day) + " 날짜 적용") +
         "</div>"
       : "") +
-    `<div class="group log-group"><p>에이전트는 실행할 때마다 기록을 남깁니다. 직접 실행한 기록은 답변 끝에, 예약한 작업의 기록은 폴더의 수습일지.md에 있습니다. 그날의 기록을 붙여 넣으면 날짜, 작동 여부, 결과물이 채워집니다. 예약하지 않은 날은 작동 여부에서 ‘${noRun}’을, 예약했는데 실행되지 않은 날은 ‘미작동’을 고릅니다.</p>` +
+    `<div class="group log-group"><p>에이전트는 실행할 때마다 기록을 남깁니다. 직접 실행한 기록은 답변 끝에, 예약한 작업의 기록은 폴더의 수습일지.md에 있습니다. 그날의 기록을 붙여 넣으면 날짜, 작동 여부, 결과물이 채워집니다. 예약하지 않은 날은 작동 여부에서 ‘${noRun}’을, 예약했는데 실행되지 않은 날은 ‘미작동’을 고릅니다. <a href="#p/runcheck">작동했는지 확인하는 방법 →</a></p>` +
     field(p + "log", "실행 기록 붙여 넣기", runLogTemplate.replace("YYYY-MM-DD", expectedDate(day) || "YYYY-MM-DD").replace("완료 또는 중단", "완료").replace("평가 기준마다 지킴, 어김, 확인 못 함", ex("원문 링크 지킴, 중복 0건 지킴", "담당자 지킴, 기한 지킴", "숫자 일치 지킴, 빠진 항목 0건 지킴"))) +
     '<p id="log-note" class="field-note" role="status"></p>' +
     field(p + "date", `${day + 1}일차 날짜`, "", "date") +
@@ -1573,7 +1536,7 @@ function trial() {
     field(p + "run", "작동 여부", "", ["작동", "미작동", noRun]) +
     field(p + "result", "결과물", ex("핵심 뉴스 세 건과 원문 링크를 받았습니다.", "결정 사항 네 건을 담당자와 기한까지 정리했습니다.", "오늘 자료를 모두 확인하고 다른 곳 두 군데를 표시했습니다.")) +
     "</div>"],
-    ["직접 판정하기", "결과물을 열어 보고 직접 판정하세요", `<p>판정, 들인 시간, 고친 부분은 에이전트가 대신 적을 수 없습니다. 자체 점검은 참고만 하고 판정은 평가 기준으로 직접 내립니다.</p>` +
+    ["직접 판정하기", "결과물을 열어 보고 직접 판정하세요", `<p>판정, 들인 시간, 고친 부분은 에이전트가 대신 적을 수 없습니다. 자체 점검은 참고만 하고 판정은 평가 기준으로 직접 내립니다. <a href="#p/l03">판정하는 방법 →</a></p><p>불합격이면 어긴 기준, 결과물의 위치, 원문 근거를 「사람이 고친 부분」에 한 줄로 적습니다. 예: 「수치가 원문과 일치」 위반. 2번 뉴스의 매출 증가율 8%를 원문대로 3%로 고침.</p>` +
     field(p + "rating", "결과물 평가", "", verdicts) +
     field(p + "time", "사람이 쓴 시간(분)", "10", "number") +
     '<p id="time-note" class="field-note" role="status"></p>' +
@@ -1636,6 +1599,7 @@ function plan() {
     `<div data-widen hidden>${field("widen", "무엇을 넓힐까요? 하나만 고릅니다", "", widens)}<p class="widen-ask" data-widen-ask></p></div>` +
     `<p class="plan-gap" data-gap role="status" hidden></p>` +
     field("returnTo", "돌아갈 단계", "", returns) +
+    `<p class="field-note">이번 결과물만 잘못됐다면 실행(교정 루프), 일하는 규칙이 잘못됐다면 채용(개정 루프), 판단의 기준이 잘못됐다면 증류(성찰 루프)를 고릅니다. <a href="#p/l09">세 가지 루프 보기 →</a></p>` +
     field(
       "fixPlan",
       "결정한 이유와 고칠 점",
@@ -1670,19 +1634,21 @@ const scoreFrame = () => window.AX_PAGES.criteria.sections.find((x) => x.frame).
 const cardScore = () => scoreState(scoreTask, scoreFrame(), (a, i) => d.score?.[a + "-" + i]);
 // 손익 기여는 인건비 비율로 묻는다. 바로 고를 수 있게 주 40시간 기준의 시간을 칸에 함께 적는다.
 const hours = (a, i, n) => (a || i ? "" : ["", "주 10시간 미만", "주 10~20시간", "주 20~40시간", "주 40시간 이상"][n]);
-function scoreCard(foot = "") {
+// marks를 주면 그 점수로 채운 읽기 전용 채점표를 그린다(샘플 페이지).
+function scoreCard(foot = "", marks) {
   const cols = [0, 1, 2, 3, 4];
-  const body = scoreFrame().axes.map((axis, a) => `<tbody class="ax${a}"><tr class="sk-axis"><th colspan="6" scope="rowgroup"><b>${axis.name}</b><span>${axis.ask} <small>기준 7점 이상${a ? ", 항목마다 2점 이상" : ""}</small>${a ? "" : '<small class="sk-hint">주 40시간 근무 기준</small>'}</span><em><i data-sum="${a}">　</i> / ${axis.max}점</em></th></tr>${axis.rows.map(([name, ask, levels], i) => `<tr><th scope="row"><b>${name}</b><span>${ask}</span></th>${cols.map((n) => levels[n] ? `<td data-n="${n}"><button type="button" data-mark="${a}-${i}-${n}" aria-pressed="false" aria-label="${name} ${n}점, ${levels[n]}${hours(a, i, n)}">${levels[n]}${hours(a, i, n) && `<small>${hours(a, i, n)}</small>`}</button></td>` : '<td class="none"></td>').join("")}</tr>`).join("")}</tbody>`).join("");
-  return `<div class="sk">${fmPlain}<div class="sk-head"><h3>업무 채점표</h3><p>줄마다 맞는 칸을 하나씩 누릅니다. 망설여지면 낮은 점수를 고릅니다.</p><a href="#p/criteria">채점 방법 보기 →</a></div><table><thead><tr><th scope="col">평가 항목</th>${cols.map((n) => `<th scope="col">${n}점</th>`).join("")}</tr></thead>${body}</table>${foot}</div>`;
+  const body = scoreFrame().axes.map((axis, a) => `<tbody class="ax${a}"><tr class="sk-axis"><th colspan="6" scope="rowgroup"><b>${axis.name}</b><span>${axis.ask} <small>기준 7점 이상${a ? ", 항목마다 2점 이상" : ""}</small>${a ? "" : '<small class="sk-hint">주 40시간 근무 기준</small>'}</span><em><i${marks ? "" : ` data-sum="${a}"`}>${marks ? sampleScore[a] : "　"}</i> / ${axis.max}점</em></th></tr>${axis.rows.map(([name, ask, levels], i) => `<tr><th scope="row"><b>${name}</b><span>${ask}</span></th>${cols.map((n) => levels[n] ? `<td data-n="${n}"${marks?.[a][i] === n ? ' class="on"' : ""}><button type="button" ${marks ? `disabled aria-pressed="${marks[a][i] === n}"` : `data-mark="${a}-${i}-${n}" aria-pressed="false"`} aria-label="${name} ${n}점, ${levels[n]}${hours(a, i, n)}">${levels[n]}${hours(a, i, n) && `<small>${hours(a, i, n)}</small>`}</button></td>` : '<td class="none"></td>').join("")}</tr>`).join("")}</tbody>`).join("");
+  return `<div class="sk">${fmPlain}<div class="sk-head"><h3>업무 채점표</h3><p>${marks ? "금색 칸이 줄마다 고른 점수입니다(가상 점수)." : "줄마다 맞는 칸을 하나씩 누릅니다. 망설여지면 낮은 점수를 고릅니다."}</p><a href="#p/criteria">채점 방법 보기 →</a></div><table><thead><tr><th scope="col">평가 항목</th>${cols.map((n) => `<th scope="col">${n}점</th>`).join("")}</tr></thead>${body}</table>${foot}</div>`;
 }
 // 채점표의 말랑이 사진(2026-12-27 사용자 결정). 여섯 조각은 채점표의 여섯 줄이고, 고른 점수가 높을수록 금색이 진하다.
 // 통과하면 같은 말랑이가 아래 직무기술서의 임시 사원증으로 이어진다.
 const scorePhoto = () => `<div class="sk-photo" aria-hidden="true"><i class="id-slot"></i><div class="id-face"><svg viewBox="0 0 88 72">${[0, 1, 2, 3, 4, 5].map((n) => `<rect class="id-tile" data-score-tile="${n < 3 ? 0 : 1}-${n % 3}" x="${(n % 3) * 29.33}" y="${n < 3 ? 0 : 36}" width="29.34" height="36"/>`).join("")}</svg><img src="assets/marks/mallang-body-ink.svg?v=2" alt=""></div></div>`;
+// 0점도 고른 답이므로 가장 옅게 칠한다. 같은 점수는 어느 줄에서나 같은 진하기다.
+const scoreTone = [0.15, 0.32, 0.54, 0.8, 1].map((o) => `rgba(226, 171, 58, ${o})`);
 function paintPhoto() {
   main.querySelectorAll("[data-score-tile]").forEach((t) => {
     const [a, i] = t.dataset.scoreTile.split("-"), n = d.score?.[a + "-" + i];
-    // 0점도 고른 답이므로 가장 옅게 칠한다. 같은 점수는 어느 줄에서나 같은 진하기다.
-    t.style.fill = n === undefined ? "" : `rgba(226, 171, 58, ${[0.15, 0.32, 0.54, 0.8, 1][n]})`;
+    t.style.fill = n === undefined ? "" : scoreTone[n];
   });
 }
 function paintCard() {
@@ -1756,6 +1722,25 @@ function startBox() {
   <div class="start-like"><p>비슷한 일을 고르면 예시가 채워집니다. 우리 일에 맞게 고쳐 쓰면 됩니다.</p><div>${jobs.map((j, i) => button("job" + i, j[0])).join("")}</div></div>
   ${dataRule}</div>`;
 }
+// 샘플의 점수가 2×2 매트릭스의 어느 칸인지 보여 준다(2026-12-27 사용자 요청). 판정과 점의 위치는 업무 선정 기준과 같은 식(scoreState, scorePos)을 쓴다.
+function sampleMap() {
+  const [b, del] = sampleScore, { verdict } = scoreState(0, scoreFrame(), (a, i) => sampleMarks[a][i]);
+  return `<figure class="start-map" role="img" aria-label="2×2 매트릭스. 사업 기여도 ${b}점, 위임 가능성 ${del}점이라 ${verdict} 칸입니다."><b class="map-y">↑ 사업 기여도 <em>${b}점</em></b>
+  <div>${["위임 준비", "본격 위임", "보류", "우선 실험"].map((n) => `<span${n === verdict ? ' class="here"' : ""}>${n}</span>`).join("")}<i style="left:${scorePos(del)}%;top:${100 - scorePos(b)}%"></i></div>
+  <b class="map-x">위임 가능성 <em>${del}점</em> →</b></figure>`;
+}
+// 샘플 페이지의 맡길 일. 위 상자와 같은 틀에 산업 뉴스 브리핑의 답을 채운다.
+function sampleStart() {
+  const tiles = sampleMarks.flat();
+  const photo = scorePhoto().replace(/<rect class="id-tile" data-score-tile="[\d-]+"/g, () => `<rect class="id-tile" style="fill:${scoreTone[tiles.shift()]}"`);
+  const [b, del] = sampleScore;
+  return `<div class="start-box start-sample"><div class="start-ask">
+  <p>매일 되풀이하는 일이고 공개 자료만 씁니다. 처음 맡기는 연습용 업무로 골랐습니다.</p>
+  <label>위임할 업무<input readonly value="${jobs[0][0]}"></label>
+  <label class="start-min">현재 1회 소요 시간(분)<input readonly value="${sampleMinuteText}"></label></div>
+  ${sampleMap()}
+  <div class="start-fit">${scoreCard(`<div class="sk-foot ready">${photo}<p id="fit-note">${trialNote({ b, d: del, biz: sampleMarks[0], del: sampleMarks[1] })}</p></div>`, sampleMarks)}</div></div>`;
+}
 // 다섯 작업 화면은 상세 페이지와 같은 틀(stagePage)을 쓴다. 목차 띠, 번호 붙은 종이 판, 이전·다음 순서다.
 function designPage(bottom) {
   const parts = [
@@ -1808,7 +1793,7 @@ function loopGuide() {
   const timed = /\d\s*시|매시|정오/.test(start);
   pop(
     "정해진 시각에 실행되게 하기",
-    `<p>Claude의 Cowork 예약 작업을 씁니다. Claude 데스크톱 앱과 유료 요금제(Pro 이상)가 필요합니다.</p><ol class="lesson"><li>컴퓨터에 폴더를 하나 만들고, 채용 단계에서 합격한 스킬 파일${publicWork() ? "을" : "과 연습 자료를"} 넣습니다. 이 폴더가 말랑이의 책상입니다. ${publicWork() ? "결과와 기록이 여기에 쌓입니다." : "새 자료는 날마다 하나씩 여기에 넣습니다."}</li><li>Claude 데스크톱 앱을 열고 사이드바에서 Scheduled를 누릅니다. 앱이 없으면 <a href="https://claude.ai/download" target="_blank" rel="noopener">내려받기 ↗</a>에서 먼저 설치합니다.</li><li>새 예약 작업을 만들고 아래 지시문을 붙여 넣은 뒤, 1번에서 만든 폴더를 고릅니다.</li><li>${timed ? `빈도와 시각을 정합니다. 직무기술서에 적은 시작 조건은 「${escapeText(start)}」입니다.` : `시각은 「매일 오후 5시」로 정합니다. 직무기술서에는 「${escapeText(start)}」라고 적었지만, 예약은 시각으로만 걸 수 있습니다. 새 자료가 없는 날에는 에이전트가 바로 마치도록 지시문에 적어 두었습니다.`}</li><li>한 번 바로 실행해, 폴더에 결과 파일(결과-날짜.md)과 수습일지.md가 생기는지 확인합니다.</li></ol><p class="notice">예약한 시각에 컴퓨터가 켜져 있고 앱이 열려 있어야 합니다. 메뉴 이름은 바뀔 수 있습니다.</p><div class="tools">${button("copyLoop", "예약 지시문 복사", "cta")}<a href="https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork" target="_blank" rel="noopener">공식 도움말(영문) ↗</a><a href="#p/l05">루프 강의에서 자세히 보기</a></div>`,
+    `<p>Claude Code의 예약 작업을 씁니다. Claude 데스크톱 앱의 Code 탭에서 만들고, 내 컴퓨터의 폴더에서 실행됩니다. 유료 요금제(Pro 이상)가 필요합니다.</p><ol class="lesson"><li>컴퓨터에 폴더를 하나 만들고, 채용 단계에서 합격한 스킬 파일${publicWork() ? "을" : "과 연습 자료를"} 넣습니다. 이 폴더가 말랑이의 책상입니다. ${publicWork() ? "결과와 기록이 여기에 쌓입니다." : "새 자료는 날마다 하나씩 여기에 넣습니다."}</li><li>Claude 데스크톱 앱의 Code 탭을 열고 사이드바에서 Scheduled를 누릅니다. Routines라고 적혀 있으면 그것을 누릅니다. 앱이 없으면 <a href="https://claude.ai/download" target="_blank" rel="noopener">내려받기 ↗</a>에서 먼저 설치합니다.</li><li>New task를 눌러 이름을 적고 아래 지시문을 붙여 넣습니다. Advanced settings에서 Only on this computer를 켜고, 1번에서 만든 폴더를 고릅니다. Local과 Cloud 가운데 고르는 메뉴가 먼저 나오면 Local을 고릅니다.</li><li>${timed ? `빈도와 시각을 정합니다. 직무기술서에 적은 시작 조건은 「${escapeText(start)}」입니다.` : `시각은 「매일 오후 5시」로 정합니다. 직무기술서에는 「${escapeText(start)}」라고 적었지만, 이 예약은 시각으로만 걸 수 있습니다. 새 자료가 없는 날에는 에이전트가 바로 마치도록 지시문에 적어 두었습니다.`}</li><li>Run now로 한 번 바로 실행합니다. 권한을 묻는 창이 뜨면 내용을 읽고, 날마다 허용해도 되는 일만 항상 허용으로 둡니다. 폴더에 결과 파일(결과-날짜.md)과 수습일지.md가 생기는지 확인합니다.</li></ol><p class="notice">예약한 시각에 컴퓨터가 켜져 있고 앱이 열려 있어야 합니다. 메뉴 이름은 바뀔 수 있습니다.</p><div class="tools">${button("copyLoop", "예약 지시문 복사", "cta")}<a href="https://code.claude.com/docs/en/desktop-scheduled-tasks" target="_blank" rel="noopener">공식 도움말(영문) ↗</a><a href="#p/l05">루프 강의에서 자세히 보기</a></div>`,
   );
 }
 const claudeLink = '<a href="https://claude.ai" target="_blank" rel="noopener">Claude 열기 ↗</a>';
@@ -1871,7 +1856,13 @@ function todoBox() {
   // 개선에서 이 단계로 돌아왔으면 적어 둔 고칠 점을 먼저 보인다.
   const fix = index < 4 && present("decision") && present("fixPlan") && String(d.returnTo || "").startsWith(stages[index][1])
     ? `<div class="todo-first"><p>개선에서 적은 고칠 점입니다. 「${escapeText(d.fixPlan)}」</p></div>` : "";
-  return `${present("task") ? `<div class="greet"><p>${stageSay[index]}</p></div>` : ""}${fix}${first || open}<ol class="todo${present("task") ? "" : " wait"}" aria-label="이 단계에서 할 일">${stageTodo[index]().map(([text, tools = ""]) => `<li><span>${text}</span>${tools}</li>`).join("")}</ol>`;
+  const items = stageTodo[index]();
+  const list = (rows, cls = "") => `<ol class="todo${present("task") ? "" : " wait"}${cls}" aria-label="이 단계에서 할 일">${rows.map(([text, tools = ""]) => `<li><span>${text}</span>${tools}</li>`).join("")}</ol>`;
+  // 스킬 시험은 준비, 1차, 2차로 묶어 어디까지 했는지 바로 보이게 한다.
+  const steps = index === 1
+    ? `<div class="todo-zones">${[["준비", 0, 3], ["1차 실행", 3, 5], ["2차 실행", 5, 7]].map(([name, a, b]) => `<section><h3>${name}</h3>${list(items.slice(a, b), " from-" + a)}</section>`).join("")}</div>`
+    : list(items);
+  return `${present("task") ? `<div class="greet"><p>${stageSay[index]}</p></div>` : ""}${fix}${first || open}${steps}`;
 }
 // 내 업무로 끝까지 왔을 때. 예시의 마지막 장면에 본인의 숫자를 넣는다.
 function ownEnd() {
@@ -1887,7 +1878,7 @@ function workspace() {
   const parts = [
     ["따라 하기", todoTitles[index], paper(todoBox())],
     ...stageForms[index]().map(([toc, h, html]) => [toc, h, paper(html, "stage-form")]),
-    ["저장하기", "다 적으셨으면 저장하세요", paper(`<div class="save-row"><div><small id="status"></small><div class="tools out-tools">${button("preview", "미리보기")}${button("print", "인쇄 · PDF 저장")}${button("markdown", "파일로 받기")}</div>${index === 4 ? `<div class="tools">${button("present", "발표문 보기")}${button("archive", "이번 계획 보관")}${button("history", "이전 계획과 비교")}</div>` : ""}</div>${badge()}</div>${bottom}`)],
+    ["저장하기", "다 적으셨으면 저장하세요", paper(`<div class="save-row${index === 1 ? " hire-save" : ""}"><div>${index === 1 ? "<p data-hire-note></p>" : ""}<small id="status"></small><div class="tools out-tools">${button("preview", "미리보기")}${button("print", "인쇄 · PDF 저장")}${button("markdown", "파일로 받기")}</div>${index === 4 ? `<div class="tools">${button("present", "발표문 보기")}${button("archive", "이번 계획 보관")}${button("history", "이전 계획과 비교")}</div>` : ""}</div>${index === 1 ? idCard() : badge()}</div>${bottom}`)],
   ];
   return stagePage({ scene: s[0], lead: stageLeads[index], parts, end: index === 4 ? '<div class="own-end"></div>' : "" });
 }
@@ -1930,6 +1921,12 @@ function refresh() {
   }
   const done = requirements();
   const hired = done[0] && done[1];
+  if (index === 1) {
+    markRuns();
+    markCard();
+    main.querySelector("[data-id-card]").classList.toggle("full", hired);
+    $("[data-hire-note]").textContent = hired ? "2차 실행에 합격해 정식 사원증이 나왔습니다." : "직무기술서를 다 쓰고 2차 실행에 합격하면 정식 사원증으로 바뀝니다.";
+  }
   document.querySelectorAll("[data-task]").forEach((el) => {
     el.textContent = present("task") ? d.task : "직무 미정";
     el.classList.toggle("long", el.textContent.length > 11);
@@ -2007,7 +2004,7 @@ function refresh() {
   }
   const out = main.querySelector(".out-tools");
   if (out) out.hidden = ![...main.querySelectorAll(".stage-form [data-key]")].some((el) => el.value);
-  const fit = $("#fit-note");
+  const fit = index === 0 && $("#fit-note");
   if (fit) {
     const n = criteria.filter((_, i) => d[fitKey(i)]).length;
     const score = paintCard();
@@ -2078,9 +2075,11 @@ const coverObserver = new ResizeObserver(() => {
   if (index === -1) main.style.setProperty("--trail-height", $(".trail").offsetHeight + "px");
 });
 // 페이지마다 별도 HTML 파일이 있다. 각 파일은 <body data-route>로 자기 경로를 알리고,
-// 예전 해시 주소(#p/l01, #design 등)는 해당 파일로 옮긴다. 홈 안의 #materials-N은 index.html에 남는다.
+// 예전 해시 주소(#p/l02, #design 등)는 해당 파일로 옮긴다. 홈 안의 #materials-N은 index.html에 남는다.
 // 파일 이름은 페이지에 크게 보이는 제목을 영어로 옮긴 것이다. 제목을 바꾸면 파일 이름도 맞춘다. 데이터 안의 id와 해시 주소는 그대로 둔다.
-const routeFiles = {"curriculum": "course-curriculum", "l00": "agentic-management-palette", "loops": "agentic-workflow-canvas", "find": "task-candidate-finder", "criteria": "task-selection-criteria", "distill": "know-how-distillation", "sample": "industry-news-briefing", "l01": "agentic-loop-requirements", "l02": "job-description-refinement-skill-creation", "l03": "first-run-evaluation-skill-improvement", "l04": "second-run-evaluation-skill-stabilization", "convert": "job-description-to-skill", "l05": "loop-setup-wrapup", "runcheck": "run-check", "rubric": "output-rubric", "troubleshoot": "loop-troubleshooting", "cherny": "boris-cherny-agent-operations", "l06": "advanced-assignment-review", "l07": "reviewer-agent-setup", "l08": "reviewer-agent-connection-test", "reviewer": "reviewer-agent-builder", "l09": "delegation-scope-90day-plan", "l10": "presentation-wrapup", "reassess": "reassess-after-90days", "glossary": "delegation-glossary", "references": "references", "design": "job-description", "hire": "skill", "trial": "trial-log", "review": "reviewer-agent", "plan": "operating-plan", "prep": "practice-prep"};
+const routeFiles = {"curriculum": "course-curriculum", "l00": "agentic-management-palette", "loops": "agentic-workflow-canvas", "find": "task-candidate-finder", "criteria": "task-selection-criteria", "distill": "know-how-distillation", "sample": "industry-news-briefing", "l02": "job-description-refinement-skill-creation", "l03": "skill-run-evaluation", "l05": "loop-setup-wrapup", "runcheck": "run-check", "cherny": "boris-cherny-agent-operations", "l06": "advanced-assignment-review", "l07": "reviewer-agent-setup-test", "l09": "improvement-loops-delegation-decision", "l10": "presentation-wrapup", "reassess": "reassess-after-90days", "glossary": "delegation-glossary", "references": "references", "design": "job-description", "hire": "skill", "trial": "trial-log", "review": "reviewer-agent", "plan": "operating-plan", "prep": "practice-prep"};
+// 다른 쪽에 합친 페이지. 예전 해시 주소를 합친 쪽으로 보낸다. 예전 HTML 파일에는 같은 곳으로 옮기는 안내만 남겼다.
+const movedPages = { l04: "l03", convert: "l02", rubric: "l03", troubleshoot: "runcheck", l08: "l07", reviewer: "l07" };
 const fileOf = (id) => (routeFiles[id] || id) + ".html";
 function routeFile(hash) {
   const h = (hash || "").replace(/^#/, "");
@@ -2088,6 +2087,7 @@ function routeFile(hash) {
   if (/^materials(-\d|-prep|-pick)?$/.test(h)) return ["index.html", "#" + h];
   if (h === "framework") return [fileOf("l00"), ""];
   const m = h.match(/^p\/([\w-]+)$/);
+  if (m && movedPages[m[1]]) return [fileOf(movedPages[m[1]]), ""];
   if (m && window.AX_PAGES?.[m[1]]) return [fileOf(m[1]), ""];
   if (h === "prep" || stages.some((st) => st[0] === h)) return [fileOf(h), ""];
   return null;
@@ -2160,6 +2160,7 @@ function render() {
     main.innerHTML = docPage(pageMatch[1]);
     paintScore();
     paintFind();
+    measureHeads();
     refresh();
     window.scrollTo(0, 0);
     showMenuItem();
@@ -2679,7 +2680,7 @@ const actions = {
     toast("모든 업무 기록을 파일로 받았습니다. 다른 브라우저에서 불러올 수 있습니다.");
   },
   loopGuide,
-  retryGuide: () => (location.hash = "#p/l04"),
+  retryGuide: () => (location.hash = "#p/l03"),
   sampleMinutes: () => download("가상-회의록.md", sampleMinutes),
   sampleMinutes2: () => download("가상-회의록-2.md", sampleMinutes2),
   copyFix: () => {

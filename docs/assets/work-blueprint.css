@@ -1,0 +1,178 @@
+/* 내 스킬(skill.html)과 루프 설정(loop-setup-wrapup.html)의 도면 모양. 두 HTML만 부른다(2026-12-27 사용자 요청).
+   흰 종이, 프러시안 블루 선, 금색은 지금 고를 것과 합격에만 쓴다. 색은 직무기술서 양식(jd-blueprint.css)과 같다. */
+body[data-route="hire"] {
+  --ln: #2b6490; --tx: #15304a; --sub: #35536c; --navy: #1d4f78; --band: #d6e4ef; --well: #f4f9fd; --rule: rgba(43, 100, 144, 0.32); --gd: #a87812; --gd-in: #fbeecb;
+}
+
+/* ===== 내 스킬: 할 일 ===== */
+body[data-route="hire"].board.board > main .doc-body .sheet.sheet { padding: 26px 30px; border: 1.5px solid var(--ln); border-radius: 2px; background: #fff; box-shadow: none; }
+body[data-route="hire"].board .doc-body .greet p { color: var(--tx); font-size: 18px; }
+body[data-route="hire"].board.board .doc-body .todo-first { margin: 0 0 22px; padding: 16px 20px; border: 1px solid var(--ln); border-radius: 0; background: var(--band); }
+body[data-route="hire"].board .doc-body .todo-first p { color: var(--tx); font-weight: 600; }
+body[data-route="hire"].board .doc-body .todo-next { margin: 0 0 14px; color: var(--tx); }
+.todo-zones > section { display: grid; grid-template-columns: 112px minmax(0, 1fr); border-top: 1.5px solid #2b6490; }
+.todo-zones > section:last-child { border-bottom: 1.5px solid #2b6490; }
+.board .doc-body .todo-zones h3 { margin: 0; padding: 19px 0 0; color: #1d4f78; font-size: 16px; font-weight: 800; line-height: 1.4; }
+body[data-route="hire"] .todo-zones .todo { margin: 0; border: 0; }
+.todo-zones .todo.from-3 { counter-reset: todo 3; }
+.todo-zones .todo.from-5 { counter-reset: todo 5; }
+body[data-route="hire"].board .doc-body .todo-zones .todo li { min-height: 64px; box-sizing: border-box; padding: 10px 0; border-top: 1px dashed var(--rule); color: var(--tx); font-size: 16px; }
+body[data-route="hire"].board .doc-body .todo-zones .todo li:first-child { border-top: 0; }
+body[data-route="hire"] .todo-zones .todo li::before { display: grid; place-items: center; box-sizing: border-box; width: 28px; height: 28px; border: 1.5px solid var(--ln); border-radius: 50%; color: var(--navy); font-size: 14px; }
+/* 단추: 바탕이 남색인 것은 다음에 누를 것 하나뿐이다 */
+body[data-route="hire"].board.board .sheet.sheet :is(.todo button, .todo > li > a, .out-tools button, .todo-first button, .bottom button) { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin: 0; padding: 8px 16px; border: 1.5px solid var(--navy); border-radius: 2px; background: #fff; color: var(--navy); box-shadow: none; font-size: 15px; font-weight: 700; text-decoration: none; }
+body[data-route="hire"].board.board .sheet.sheet :is(.todo button, .todo > li > a) { min-width: 158px; }
+body[data-route="hire"].board.board .sheet.sheet :is(.todo button, .todo > li > a, .out-tools button, .bottom button:not(.cta)):hover { background: var(--band); }
+body[data-route="hire"].board.board .sheet.sheet :is(.todo-first button, .bottom .cta) { background: var(--navy); color: #fff; }
+body[data-route="hire"].board.board .sheet.sheet :is(button, a):focus-visible { outline: 3px solid var(--gd); outline-offset: 2px; }
+
+/* ===== 내 스킬: 두 번의 시험 ===== */
+.run-sheet { display: grid; grid-template-columns: minmax(0, 1fr) 104px minmax(0, 1fr); }
+.run-cell { display: flex; flex-direction: column; padding: 16px 18px 18px; border: 1.5px solid #2b6490; background: linear-gradient(#cfe1ef, #cfe1ef) no-repeat 0 0 / 100% 0; transition: background-size 0.6s cubic-bezier(0.3, 0.7, 0.3, 1); }
+.run-cell.painted { background-size: 100% 100%; }
+.run-cell.painted.passed { background-image: linear-gradient(#fbeecb, #fbeecb); outline: 3px solid #a87812; outline-offset: -1.5px; }
+.board.board .run-cell h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; color: #15304a; font-size: 18px; font-weight: 800; }
+.run-cell h3 i { display: grid; place-items: center; box-sizing: border-box; width: 28px; height: 28px; border: 1.5px solid #15304a; border-radius: 50%; font-size: 14px; font-style: normal; }
+.run-cell.painted h3 i { background: #15304a; color: #fff; }
+.board.board .run-cell label { display: flex; flex-direction: column; gap: 8px; margin: 0; color: #15304a; font-size: 16px; font-weight: 700; }
+.board.board .run-cell label:first-of-type { flex: 1; }
+.board.board .run-cell label + label { margin-top: 14px; }
+.board.board .sheet .run-cell :is(textarea, select) { box-sizing: border-box; width: 100%; margin: 0; border: 1px solid #5f8fb3; border-radius: 2px; background-color: #fff; color: #15242f; font-size: 16px; font-weight: 500; }
+.board.board .sheet .run-cell textarea { flex: 1; min-height: 132px; padding: 12px 14px; line-height: 1.6; }
+.board.board .sheet .run-cell textarea::placeholder { color: #4b677d; opacity: 1; }
+.board.board .sheet .run-cell :is(textarea, select):focus { border-color: #1d4f78; outline: 2px solid #a87812; outline-offset: 0; }
+.board .run-next { position: relative; display: grid; place-items: center; margin: 0; }
+.run-next::before { content: ""; position: absolute; top: 50%; left: 0; right: 1px; height: 1.5px; background: #2b6490; }
+.run-next::after { content: ""; position: absolute; top: calc(50% - 4px); right: 1px; width: 8px; height: 8px; border: solid #2b6490; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
+.run-next span { position: absolute; bottom: calc(50% + 8px); color: #1d4f78; font-size: 14px; font-weight: 700; white-space: nowrap; }
+
+/* ===== 내 스킬: 사원증과 저장 ===== */
+.board.board > main .save-row.hire-save { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 36px; align-items: center; margin-bottom: 24px; }
+.hire-save .id-card { order: -1; grid-template-columns: 124px minmax(0, 1fr); gap: 16px; padding: 22px 16px 16px; }
+.board.board .hire-save [data-hire-note] { margin: 0 0 6px; color: #15304a; font-size: 18px; font-weight: 700; line-height: 1.5; word-break: keep-all; }
+.board.board .hire-save #status { margin: 0; color: #35536c; }
+.hire-save .out-tools { margin: 16px 0 0; }
+body[data-route="hire"].board .sheet .bottom { border-top: 1.5px solid var(--ln); }
+
+/* ===== 루프 설정: 시작 방식 세 가지와 종료 규칙 세 줄 ===== */
+.sb-ways ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sb.sb.sb.sb-ways li { display: grid; grid-template-rows: subgrid; grid-row: span 5; align-content: start; padding: 0 26px; border-left: 1px solid var(--rule); }
+.sb.sb.sb.sb-exits li { grid-row: span 4; }
+.sb.sb.sb.sb-ways li:first-child { padding-left: 0; border-left: 0; }
+.sb.sb.sb.sb-ways li:last-child { padding-right: 0; }
+.sb-ways .sb-art { width: 100%; max-width: 190px; margin: 0 auto 16px; }
+.sb.sb.sb.sb-ways small { color: var(--ln); font-size: 15px; font-weight: 800; line-height: 1.4; }
+.sb.sb.sb.sb-ways h3 { font-size: 18px; }
+.sb.sb.sb.sb-ways li > p { margin-top: 6px; }
+.sb.sb.sb.sb-ways li > .ex { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--rule); }
+.sb.sb.sb.sb-ways .ex b { display: block; margin: 0 0 2px; }
+.sb.sb.sb.sb-ways dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; align-content: start; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--rule); }
+.sb.sb.sb.sb-ways dt { white-space: nowrap; }
+.sb.sb-day ol { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sb.sb.sb + .doc-list { margin-top: 12px; }
+
+.deck-page .sb-ways .sb-art { max-width: 118px; margin-bottom: 8px; }
+.deck-page .sb.sb.sb.sb-ways :is(li > p, dd) { font-size: 14px; line-height: 1.45; }
+.deck-page .sb.sb.sb.sb-ways :is(dl, li > .ex) { margin-top: 8px; padding-top: 8px; }
+
+@media (max-width: 900px) {
+  .run-sheet { grid-template-columns: minmax(0, 1fr); }
+  .board .run-next { height: 64px; }
+  .run-next::before { top: 0; bottom: 1px; left: 32px; right: auto; width: 1.5px; height: auto; }
+  .run-next::after { top: auto; bottom: 1px; right: auto; left: 28.5px; transform: rotate(135deg); }
+  .run-next span { bottom: auto; left: 52px; }
+  .board.board > main .save-row.hire-save { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .hire-save .id-card { width: 100%; max-width: 340px; }
+}
+@media (max-width: 760px) {
+  body[data-route="hire"].board.board > main .doc-body .sheet.sheet { padding: 18px 16px; }
+  .todo-zones > section { grid-template-columns: minmax(0, 1fr); }
+  .board .doc-body .todo-zones h3 { padding: 14px 0 2px; }
+  body[data-route="hire"].board .doc-body .todo-zones .todo li { align-items: flex-start; gap: 10px 12px; }
+  body[data-route="hire"].board .doc-body .todo-zones .todo li span { flex: 1 1 calc(100% - 40px); }
+  body[data-route="hire"].board.board .sheet.sheet :is(.todo button, .todo > li > a) { margin-left: 40px; }
+  main .sb-ways ol { grid-template-columns: minmax(0, 1fr); }
+  main .sb.sb.sb.sb-ways li { display: block; padding: 20px 0; border-left: 0; border-top: 1px dashed var(--rule); }
+  main .sb.sb.sb.sb-ways li:first-child { padding-top: 0; border-top: 0; }
+  main .sb.sb.sb.sb-ways li:last-child { padding-bottom: 0; }
+  .sb.sb.sb.sb-ways small { display: block; }
+}
+@media (prefers-reduced-motion: reduce) { .run-cell { transition: none; } }
+.deck-page .sb-day .sb-art { max-width: 104px; }
+.deck-page .sb.sb.sb.sb-day li:not(:last-child)::after { top: 32px; }
+
+/* 가로 그림은 PC와 슬라이드, 세로 그림은 휴대폰에만 보인다 */
+.sb-art.tall { display: none; }
+
+/* ===== 세 가지 루프와 위임 결정(improvement-loops-delegation-decision.html): 개선에서 돌아가는 세 길 ===== */
+.sb-loops .sb-art { width: 100%; margin: 0 auto 24px; }
+.sb-loops .sb-art text { fill: var(--tx); text-anchor: middle; }
+.sb-loops .sb-art .no { fill: var(--ln); font-size: 14px; font-weight: 700; }
+.sb-loops .sb-art .nm { font-size: 20px; font-weight: 800; }
+.sb-loops .sb-art .r { stroke-width: 1.6; }
+.sb-loops .sb-art .tag { fill: #fff; stroke: none; }
+.sb-loops .sb-art .key { fill: var(--ln); stroke: none; }
+.sb-loops .sb-art .kt { fill: #fff; font-size: 14px; font-weight: 800; }
+.sb-loops .sb-art .ln { font-size: 18px; font-weight: 800; text-anchor: start; }
+.sb-loops ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-top: 22px; border-top: 1.4px solid var(--ln); }
+.sb.sb.sb.sb-loops li { display: grid; grid-template-rows: subgrid; grid-row: span 4; align-content: start; padding: 0 26px; border-left: 1px solid var(--rule); }
+.sb.sb.sb.sb-loops li:first-child { padding-left: 0; border-left: 0; }
+.sb.sb.sb.sb-loops li:last-child { padding-right: 0; }
+.sb.sb.sb.sb-loops h3 { display: flex; align-items: center; gap: 9px; font-size: 20px; }
+.board .sb.sb.sb.sb-loops h3 i { display: inline-block; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--ln); color: #fff; font-size: 15px; font-style: normal; font-weight: 800; line-height: 26px; text-align: center; }
+.sb.sb.sb.sb-loops li > b { margin-top: 8px; font-size: 16px; font-weight: 800; line-height: 1.45; }
+.sb.sb.sb.sb-loops li > p { margin-top: 6px; }
+.sb.sb.sb.sb-loops dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; align-content: start; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--rule); }
+.sb.sb.sb.sb-loops dt { white-space: nowrap; }
+/* 슬라이드 한 장에 세 루프를 모두 싣는다. 돌아갈 단계는 위 그림에 있어 뺀다. */
+.deck-page .sb-loops .sb-art { max-width: 600px; margin-bottom: 6px; }
+.deck-page .sb.sb.sb.sb-loops :is(dt, dd):nth-of-type(1) { display: none; }
+.deck-page .sb-loops ol { padding-top: 12px; }
+.deck-page .sb.sb.sb.sb-loops :is(li > p, dd, dt) { font-size: 14px; line-height: 1.45; }
+.deck-page .sb.sb.sb.sb-loops dl { margin-top: 8px; padding-top: 8px; }
+@media (max-width: 760px) {
+  main .sb-art.wide { display: none; }
+  main .sb-art.tall { display: block; max-width: 340px; }
+  main .sb-loops ol { grid-template-columns: minmax(0, 1fr); padding-top: 0; border-top: 0; }
+  main .sb.sb.sb.sb-loops li { display: block; padding: 20px 0; border-left: 0; border-top: 1px dashed var(--rule); }
+  main .sb.sb.sb.sb-loops li:first-child { padding-top: 0; border-top: 0; }
+  main .sb.sb.sb.sb-loops li:last-child { padding-bottom: 0; }
+  main .sb.sb.sb.sb-loops li > b { display: block; }
+}
+
+/* ===== 실행과 평가, 검수 에이전트: 흐름과 갈림 그림(pages/check-blueprint.js) ===== */
+.sb-map .sb-art { width: 100%; margin: 0 auto; }
+.sb-map .wide { max-width: 1046px; }
+.sb-map .sb-art text { fill: var(--tx); text-anchor: middle; }
+.sb-map .sb-art .nm { font-size: 18px; font-weight: 800; }
+.sb-map .sb-art .ds { fill: var(--sub); font-size: 15px; font-weight: 600; }
+.sb-map .sb-art .tg { font-size: 16px; font-weight: 700; }
+.sb-map .sb-art .tag { fill: #fff; stroke: none; }
+.sb-map .sb-art .p { fill: #fff; stroke-width: 1.25; stroke-opacity: 1; }
+.sb-map .sb-art .r { stroke-width: 1.5; }
+.sb-map .tall .nm { font-size: 16px; }
+.sb-map .tall :is(.ds, .tg) { font-size: 14px; }
+.board .doc-body .sb.sb.sb + :is(.doc-list, .doc-steps, .doc-table) { margin-top: 12px; }
+
+/* 결과물과 원문을 줄마다 잇는 대조 그림 */
+.sb-match .hd, .sb-match li { display: grid; grid-template-columns: minmax(0, 1fr) 210px minmax(0, 1fr); align-items: center; }
+.sb.sb.sb.sb-match .hd > b { padding-left: 16px; color: var(--ln); font-size: 15px; }
+.sb.sb.sb.sb-match li { margin-top: 10px; }
+.sb.sb.sb.sb-match li > :is(b, p) { box-sizing: border-box; height: 100%; padding: 12px 16px; border: 1px solid var(--ln); background: var(--pp); }
+.sb.sb.sb.sb-match li > b { display: flex; align-items: center; font-size: 16px; font-weight: 700; line-height: 1.45; }
+.sb.sb.sb.sb-match li p b { display: block; font-size: 16px; font-weight: 700; line-height: 1.45; }
+.sb.sb.sb.sb-match li p small { display: block; color: var(--sub); font-size: 14px; line-height: 1.5; }
+.sb.sb.sb.sb-match li > i { display: grid; place-items: center; background: linear-gradient(var(--ln), var(--ln)) center / 100% 1px no-repeat; }
+.sb.sb.sb.sb-match li > i > span { display: flex; align-items: center; gap: 5px; padding: 0 10px; background: #fff; font-size: 15px; font-weight: 800; white-space: nowrap; }
+.sb-match .sb-art { width: 22px; height: 22px; }
+.sb-match .sb-art path { stroke-width: 2.2; }
+.sb.sb.sb.sb-match .bad > :is(b, p) { border: 2px solid var(--tx); background: #fff; }
+@media (max-width: 760px) {
+  main .sb-match .hd { display: none; }
+  main .sb.sb.sb.sb-match li { grid-template-columns: minmax(0, 1fr); margin-top: 18px; }
+  main .sb.sb.sb.sb-match li:first-child { margin-top: 0; }
+  main .sb.sb.sb.sb-match li > b::before { content: "결과물"; flex: none; width: 56px; color: var(--sub); font-size: 14px; }
+  main .sb.sb.sb.sb-match li > p::before { content: "원문"; float: left; width: 56px; color: var(--sub); font-size: 14px; font-weight: 700; }
+  main .sb.sb.sb.sb-match li p :is(b, small) { margin-left: 56px; }
+  main .sb.sb.sb.sb-match li > i { min-height: 40px; background: linear-gradient(var(--ln), var(--ln)) center / 1px 100% no-repeat; }
+}

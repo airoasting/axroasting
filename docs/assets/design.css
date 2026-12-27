@@ -909,7 +909,8 @@ main .score-fig.frame-fig td.on button::before { content: ""; position: absolute
 .db-front { padding: 26px 24px 24px; background: var(--deep-face); color: #ecf2f7; }
 .db-front > i { display: grid; place-items: center; align-self: flex-start; padding: 7px 16px; border-radius: 100px; background: #dcc083; color: var(--fm-ink); font-style: normal; font-size: 16px; font-weight: 800; }
 .board .debate .db-front h3 { margin: auto 0; padding: 18px 0; color: #ecf2f7; font-size: 26px; font-weight: 800; line-height: 1.42; }
-.db-pick { display: grid; grid-template-columns: 2fr 3fr; gap: 8px; }
+.db-pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.db-card:only-child .db-pick { width: 100%; max-width: 480px; }
 .debate .db-pick button { min-height: 54px; border: 1px solid rgba(236, 242, 247, 0.7); border-radius: 10px; background: none; color: #ecf2f7; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
 .debate .db-pick button:hover { border-color: #dcc083; background: #dcc083; color: var(--fm-ink); opacity: 1; }
 .db-back { padding: 18px 20px 16px; border: 2px solid var(--fm-ink); background: #f4f8fb; color: var(--fm-ink); transform: rotateY(180deg); visibility: hidden; outline: none; overflow: hidden; }
@@ -1196,15 +1197,15 @@ body[data-route="prep"].board main details.answer > summary small::before { bord
 
 /* 다섯 작업 화면: 상세 페이지와 같은 번호 붙은 종이 판에 올린다. 나무틀은 직무기술서 양식에만 남긴다 */
 .board > main :is(.start-box, .doc-sec .sheet.sheet) { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
-body[data-route="design"] main .doc-sec .jd-editor { margin: 0; padding: 0; }
-body[data-route="design"] main .jd-editor .sheet > :not(.jd-bar) { margin-inline: 0; }
-body[data-route="design"] main .jd-bar { padding: 0 0 12px; }
-body[data-route="design"] main .jd-form { padding-top: 24px; }
-body[data-route="design"] main .jd-lead { margin: 0 0 18px; }
-body[data-route="design"] main .jd-board { margin-inline: 0; }
-body[data-route="design"] main .film-ticket { color: var(--ink); }
-body[data-route="design"] main .film-ticket .film-name small { color: var(--ink-soft); }
-body[data-route="design"] main .film-ticket .film-name strong { color: var(--green); }
+body:is([data-route="design"], [data-route="p/sample"]) main .doc-sec .jd-editor { margin: 0; padding: 0; }
+body:is([data-route="design"], [data-route="p/sample"]) main .jd-editor .sheet > :not(.jd-bar) { margin-inline: 0; }
+body:is([data-route="design"], [data-route="p/sample"]) main .jd-bar { padding: 0 0 12px; }
+body:is([data-route="design"], [data-route="p/sample"]) main .jd-form { padding-top: 24px; }
+body:is([data-route="design"], [data-route="p/sample"]) main .jd-lead { margin: 0 0 18px; }
+body:is([data-route="design"], [data-route="p/sample"]) main .jd-board { margin-inline: 0; }
+body:is([data-route="design"], [data-route="p/sample"]) main .film-ticket { color: var(--ink); }
+body:is([data-route="design"], [data-route="p/sample"]) main .film-ticket .film-name small { color: var(--ink-soft); }
+body:is([data-route="design"], [data-route="p/sample"]) main .film-ticket .film-name strong { color: var(--green); }
 .board .days { scroll-margin-top: 92px; }
 .board .doc-sec .todo { margin-bottom: 0; border-bottom: 0; }
 .board .sheet.stage-form > :first-child, .board .stage-form .log-group { margin-top: 0; padding-top: 0; border-top: 0; }
@@ -2557,3 +2558,22 @@ main .score-fig.frame-fig.frame-fig td.on button::before { content: none; }
   main .score-fig.frame-fig.frame-fig tbody td.on[data-head]::before { color: #15242f; }
   main .score-fig.frame-fig.frame-fig .sc-live { margin: 8px 0 0; }
 }
+
+/* 슬라이드의 표, 목록, 상자, 점검표도 웹과 같은 흰 상자에 담는다(2026-12-27). 나무 팔레트 표와 도식은 제 모양을 쓴다 */
+.board .deck-body .doc-sec > :is(.doc-table:not(.wood), ul.doc-list, .doc-box) { box-sizing: border-box; margin: 12px 0 0; padding: 14px 20px; border: 1px solid #c9d8e5; border-radius: 12px; background: #fff; box-shadow: none; }
+.board .deck-body .doc-sec > .doc-table:not(.wood) { padding-block: 4px; }
+.board .deck-body .doc-sec > ul.doc-list { padding-left: 42px !important; }
+.board .deck-body .doc-steps { gap: 8px; margin-top: 12px; }
+.board .deck-body .doc-steps > li { margin: 0; padding: 10px 18px; border: 1px solid #c9d8e5; border-radius: 12px; background: #fff; box-shadow: none; }
+/* 웹의 질문 카드도 답하기 전에는 앞면 높이만 쓴다 */
+.board > main .debate:not(:has(.db-card.open)) .db-back { display: none; }
+.board > main .debate:not(:has(.db-card.open)) .db-front { min-height: 340px; box-sizing: border-box; }
+.board > main .debate:not(:has(.db-card.open)) .db-card:only-child .db-front { min-height: 280px; }
+/* 슬라이드의 질문 카드는 답하기 전에 앞면 높이만 쓴다. 답하면 뒷면에 맞춰 다시 잰다 */
+.board .deck-body .debate:not(:has(.db-card.open)) .db-back { display: none; }
+.board .deck-body .debate:not(:has(.db-card.open)) .db-front { min-height: 320px; box-sizing: border-box; }
+.board .deck-body .doc-checklist label { border: 1px solid #c9d8e5; border-radius: 10px; background: #fff; }
+.board .deck-body .debate { padding: 0; border: 0; background: none; }
+.board .deck-body :is(.db-front, .db-back) { border-radius: 14px; }
+/* 휴대폰에서 표가 카드로 풀리면 첫 칸의 제목을 맨 위에 남긴다 */
+@media (max-width: 620px) { main .doc-table[data-first]::before { content: attr(data-first); display: block; padding: 4px 0 8px; color: var(--ink-acc, #26628f); font-size: 14px; font-weight: 700; } }
