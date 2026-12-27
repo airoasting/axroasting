@@ -3735,6 +3735,7 @@ dialog [data-action="close"] { min-width: 44px; min-height: 44px; }
   #print .week { margin-top: 14px; table-layout: fixed; }
   #print .week th { width: auto; }
   #print .week tr { break-inside: avoid; }
+  #print .print-gap { margin: 6px 0 0; padding: 6px 10px; border: 1.5px solid #333; font-size: 14px; }
   #print .print-lead { margin: 6px 0 14px; font-size: 18px; }
   #print .print-lead b { font-size: 26px; }
 }

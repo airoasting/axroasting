@@ -364,6 +364,7 @@ function issues(i) {
   } else {
     ask("decision", "위임 범위");
     if (d.decision === "확대") ask("widen", "무엇을 넓힐지");
+    ask("violation", "금지선을 어긴 적이 있는지");
     ask("returnTo", "돌아갈 단계");
     ask("fixPlan", "결정한 이유와 고칠 점");
     ask("next", "다음 업무 또는 중단 후 조치");
@@ -1521,15 +1522,38 @@ function totals() {
   );
 }
 // 09강의 결정 기준을 기록에 맞춰 본다. 결정은 사람이 한다.
-function advice() {
+function verdictNow() {
   const { ran, pass, time } = tally();
-  if (!ran || !validTime("minutes")) return "수습 기록이 쌓이면 유지, 확대, 중단 가운데 어느 쪽에 가까운지 여기에 나타납니다.";
+  if (!ran || !validTime("minutes")) return "";
   const before = pass * Number(d.minutes);
-  if (pass * 2 <= ran || time >= before || d.violation === "있음") return "지금 기록은 「중단」 기준에 해당합니다.";
-  if (!d.violation) return "아래 금지선 질문에 답하시면 지금 기록이 어느 쪽인지 알려 드립니다.";
-  if (pass === ran && time * 2 <= before && d.violation === "없음" && d.detected === "불합격 건을 잡아냈습니다.") return "지금 기록은 「확대」 기준을 모두 채웁니다. 물량, 범위, 권한 가운데 무엇을 넓힐지도 고릅니다.";
-  return "지금 기록은 「유지」에 해당합니다.";
+  if (pass * 2 <= ran || time >= before || d.violation === "있음") return "중단";
+  if (!d.violation) return "금지선 확인";
+  return pass === ran && time * 2 <= before && d.detected === "불합격 건을 잡아냈습니다." ? "확대" : "유지";
 }
+function advice() {
+  const v = verdictNow();
+  if (!v) return "수습 기록이 쌓이면 유지, 확대, 중단 가운데 어느 쪽에 가까운지 여기에 나타납니다.";
+  if (v === "금지선 확인") return "아래 금지선 질문에 답하시면 지금 기록이 어느 쪽인지 알려 드립니다.";
+  if (v === "확대") return "지금 기록은 「확대」 기준을 모두 채웁니다. 물량, 범위, 권한 가운데 무엇을 넓힐지도 고릅니다.";
+  return v === "중단" ? "지금 기록은 「중단」 기준에 해당합니다." : "지금 기록은 「유지」에 해당합니다.";
+}
+// 기록 없이 쓴 계획서와 기준에 못 미치는 확대를 구분해 화면, 문서, 발표문, 인쇄본에 표시한다.
+// 결정은 사람이 하므로 고르는 것을 막지는 않는다. 09강의 기준은 출발점이고, 워크숍에서는 미리 써 보기도 한다.
+function planGap() {
+  if (!present("decision")) return null;
+  const missing = [
+    [!validTime("minutes") || +d.minutes === 0, "위임 전 소요 시간", 0],
+    [issues(2).length, "일주일 수습 기록", 2],
+    [!present("detected"), "검수 시험 결과", 3],
+    [!present("violation"), "금지선 질문의 답", 4],
+  ].filter(([no]) => no);
+  if (missing.length)
+    return { name: "연습용 계획서", why: `아직 없는 기록: ${missing.map((x) => x[1]).join(", ")}`, go: missing[0][2] };
+  if (d.decision === "확대" && verdictNow() !== "확대")
+    return { name: "확대 기준 미충족", why: `지금 기록은 「${verdictNow()}」에 해당합니다. 그래도 확대한다면 이유를 「결정한 이유와 고칠 점」에 적습니다.`, go: 4 };
+  return null;
+}
+const gapLine = () => { const g = planGap(); return g ? `${g.name}　${g.why}` : ""; };
 function trial() {
   const p = prefix(day);
   return [
@@ -1609,6 +1633,7 @@ function plan() {
     field("violation", "일주일 동안 에이전트가 금지선을 어긴 적이 있나요?", "", ["없음", "있음"]) +
     field("decision", "위임 범위", "", "유지 확대 중단".split(" ")) +
     `<div data-widen hidden>${field("widen", "무엇을 넓힐까요? 하나만 고릅니다", "", widens)}<dl class="rule-card"><div><dt>물량</dt><dd>비용이 예상 안에 있고, 건수가 늘어도 합격률이 유지되는지 확인합니다.</dd></div><div><dt>범위</dt><dd>새로 맡길 일의 평가 기준을 따로 쓰고 수습을 다시 합니다.</dd></div><div><dt>권한</dt><dd>일주일 합격만으로 사람의 확인을 없애지 않습니다. 되돌릴 수 있는 일부터 표본 확인으로 바꿉니다.</dd></div></dl></div>` +
+    `<p class="plan-gap" data-gap role="status" hidden></p>` +
     field("returnTo", "돌아갈 단계", "", returns) +
     field(
       "fixPlan",
@@ -1825,7 +1850,7 @@ const stageTodo = {
     ["일지에서 되풀이된 오류를 찾아, 그 오류를 걸러 낼 검수 기준을 한 문장으로 적습니다. 되풀이된 오류가 없으면 스킬을 처음 실행했을 때의 오류나, 놓치면 손실이 가장 큰 오류를 씁니다."],
     ["아래 「시험에 쓸 불합격 사례」에 넣을 오류를 먼저 적습니다. 그 오류를 하나만 넣어 시험용 결과물을 만듭니다. 합격했던 결과물에서 숫자나 날짜 하나를 직접 바꿔도 되고, Claude에 부탁해도 됩니다. Claude가 바꾼 곳을 알려 준 줄은 지우고 씁니다.", button("copyTest", "오류 넣는 지시문 복사")],
     ["Claude에서 다른 대화를 열어 검수 지침 파일, 원문, 시험용 결과물을 첨부하고 판정을 받습니다. 결과물이 글로 있으면 붙여 넣어도 됩니다.", claudeLink + button("checker", "검수 지침 파일 받기") + button("copyCheck", "검수 지시문 복사")],
-    ["검수 에이전트가 오류를 잡아냈는지, 근거로 든 문장이 원문에 있는지 확인해 적습니다."],
+    ["검수 에이전트가 오류를 잡아냈는지, 근거로 든 문장이 원문에 있는지 확인해 적습니다. 기준을 고쳤다면 같은 오류로 다시 시험한 뒤, 기준을 고칠 때 쓰지 않은 새 오류로 한 번 더 시험합니다."],
   ],
   4: () => [
     ["일주일 기록을 결정 기준과 비교해 유지, 확대, 중단 가운데 하나를 고릅니다."],
@@ -1878,10 +1903,12 @@ function finishText() {
   // 하루치를 마쳤으면 다음 날 숙제를 앞세우지 않는다.
   if (index === 2 && left.length && left[0][2] > day && !dayIssues(day).length)
     return `<b class="done">${day + 1}일차 기록을 마쳤습니다. 오늘은 여기까지입니다.</b><span>내일 ${left[0][2] + 1}일차에서 뵙겠습니다.</span>${button("day" + left[0][2], `${left[0][2] + 1}일차 열기`)}`;
-  if (index === 4 && !left.length && $(".own-end")?.innerHTML)
+  if (index === 4 && !left.length && !planGap() && $(".own-end")?.innerHTML)
     return `<b class="done">${finishWords[4]}</b>${button("showEnd", "마지막 장면 보기 ↓")}`;
   if (left.length)
     return `<b>다음 할 일</b><span>${index === 2 ? left[0][2] + 1 + "일차, " : ""}${escapeText(left[0][1])}</span>${button("fixFirst", "쓰러 가기 →")}`;
+  const gap = index === 4 && planGap();
+  if (gap) return `<b class="done">${gap.name}${gap.go === 4 ? "입니다." : "를 다 쓰셨습니다."}</b><span>${gap.why}</span>${gap.go === 4 ? "" : button("go" + gap.go, stages[gap.go][1] + " 단계로 가기")}`;
   const later = index ? 0 : cells.filter(([k]) => d[k + "Later"]).length;
   if (later) return `<b class="done">거의 다 쓰셨습니다.</b><span>아직 못 정한 ${later}칸은 문서에도 그렇게 표시됩니다. 채용 단계에서 실행하기 전에 마저 정합니다.</span>${button("copyJD", "문서 복사")}`;
   return `<b class="done">${finishWords[index]}</b>${index ? "" : `<span>복사해 두면 어디서든 다시 쓸 수 있습니다. 워크숍에 참가하시면 이 문서를 사전 과제로 제출합니다.</span>${button("copyJD", "문서 복사")}`}`;
@@ -1961,6 +1988,11 @@ function refresh() {
     });
   }
   document.querySelectorAll("[data-advice]").forEach((el) => { el.textContent = advice(); });
+  document.querySelectorAll("[data-gap]").forEach((el) => {
+    const g = planGap(), html = g ? `<b>${g.name}</b><span>${g.why}</span>` : "";
+    el.hidden = !g;
+    if (el.innerHTML !== html) el.innerHTML = html;
+  });
   document.querySelectorAll("[data-widen]").forEach((el) => { el.hidden = d.decision !== "확대"; });
   const end = $(".own-end");
   if (end) {
@@ -2324,6 +2356,7 @@ function documentText(i) {
       ].join("\n\n"),
     () =>
       [
+        ...(planGap() ? [gapLine()] : []),
         totals(),
         line("검수", "detected"),
         ...(present("violation") ? [line("금지선 위반", "violation")] : []),
@@ -2530,6 +2563,7 @@ function presentation() {
     ? "위임 결정　" + decided()
     : "위임 범위를 검토하고 있습니다.";
   const notes = [
+    gapLine(),
     intro,
     totals(),
     present("test") ? "검수 근거　" + d.test : d.detected,
@@ -2710,7 +2744,7 @@ function printRows(row) {
     3: [["검수 기준", v("rules")], ["시험에 쓴 불합격 사례", v("bad")], ["시험 결과", v("test")], ["판정", v("detected")]],
     4: [["이유와 고칠 점", v("fixPlan")], ["돌아갈 단계", v("returnTo")], ["금지선 위반", v("violation")], ["검수 시험", v("detected")], ["다음 업무 또는 조치", v("next")], ...[30, 60, 90].map((n) => [n + "일 안에 할 일", v("p" + n)])],
   }[index];
-  return `${index === 4 ? `<p class="print-lead">위임 결정　<b>${escapeText(present("decision") ? decided() : "미작성")}</b></p>` : ""}<table>${[...(index === 4 ? top : top.slice(0, 1)), ...rows].map((r) => row(...r)).join("")}</table>`;
+  return `${index === 4 && planGap() ? `<p class="print-gap"><b>${planGap().name}</b> ${escapeText(planGap().why)}</p>` : ""}${index === 4 ? `<p class="print-lead">위임 결정　<b>${escapeText(present("decision") ? decided() : "미작성")}</b></p>` : ""}<table>${[...(index === 4 ? top : top.slice(0, 1)), ...rows].map((r) => row(...r)).join("")}</table>`;
 }
 function printDoc() {
   if (index < 0) return;
