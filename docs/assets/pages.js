@@ -738,7 +738,7 @@ function matrixFigure(m) {
 // 앞뒷면을 같은 칸에 겹쳐 두어 뒤집어도 높이가 변하지 않는다.
 function debateCards(list) {
   return `<div class="debate">${list.map((d, i) => `<article class="db-card" data-answer="${d.a}">
-<div class="db-front"><i>명제 ${i + 1}</i><h3>${pageText(d.q)}</h3><div class="db-pick"><button type="button" data-debate="yes">동의한다</button><button type="button" data-debate="no">동의하지 않는다</button></div></div>
+<div class="db-front"><i>명제${list.length > 1 ? " " + (i + 1) : ""}</i><h3>${pageText(d.q)}</h3><div class="db-pick"><button type="button" data-debate="yes">동의한다</button><button type="button" data-debate="no">동의하지 않는다</button></div></div>
 <div class="db-back" tabindex="-1"><p class="db-verdict"><b></b><span>명제는 연구 근거와 ${d.a === "yes" ? "일치" : "불일치"}</span></p><p class="db-q">${pageText(d.q)}</p>${d.bars
     ? `<ul class="db-bars">${d.bars.map(([l, n, w]) => `<li><span>${pageText(l)}</span><b>${pageText(n)}</b><i style="width:${Number(w)}%"></i></li>`).join("")}</ul>`
     : `<strong class="db-big${d.big.length > 4 ? " long" : ""}">${pageText(d.big)}</strong>`}<small class="db-cap">${pageText(d.cap)}</small><p>${pageText(d.t)}</p><p class="db-but"><b>한계</b>${pageText(d.but)}</p><p class="db-so"><b>적용</b>${pageText(d.so)}</p><div class="db-foot"><a href="${pageText(d.url)}" target="_blank" rel="noopener">${pageText(d.by)} ↗</a><span>${pageText(d.ev)}</span><button type="button" data-debate="reset">다시 답하기</button></div></div></article>`).join("")}</div>`;

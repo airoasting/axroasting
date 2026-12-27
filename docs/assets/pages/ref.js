@@ -141,7 +141,7 @@ window.AX_PAGES.references = {
   stage: 5,
   tag: "참고",
   title: "근거 자료",
-  lead: "각 강의의 근거가 된 원문 23개를 주제별로 정리했습니다.",
+  lead: "각 강의의 근거가 된 원문 29개를 주제별로 정리했습니다.",
   summary: [
     "주 근거는 Anthropic, OpenAI, Microsoft, McKinsey의 글과 arXiv 논문입니다. a16z, Thoughtworks, DigitalOcean 글은 「보조 근거」로 표시했습니다.",
     "자료마다 요지를 한 문장으로 적고, 어느 강의에서 쓰는지 밝혔습니다.",
@@ -243,6 +243,23 @@ window.AX_PAGES.references = {
       cite: [23],
     },
     {
+      h: "이 과정의 방법에도 한계가 있습니다",
+      toc: "방법의 한계",
+      p: "이 과정의 방법과 어긋나거나 그 한계를 보여 주는 연구와 글을 모았습니다. 내 업무에 그대로 맞는지 판단할 때 함께 봅니다.",
+      table: {
+        head: ["이 과정의 방법", "알려진 한계", "과정에서 보완하는 방법"],
+        rows: [
+          ["에이전트를 직원처럼 채용합니다", "AI를 이미 조직도에 올린 회사의 관리자는 「AI 직원」이 쓴 문서라고 들었을 때 자신의 책임을 더 작게 보았습니다(Wiles 외, 동료 심사 전).", "직무기술서와 사원증에 책임자의 이름을 적습니다"],
+          ["숙련자의 노하우를 증류합니다", "확신이 강하다고 해서 판단이 맞는 것은 아닙니다(Kahneman, Klein).", "지난 판단의 결과를 기록에서 확인합니다"],
+          ["사람이 작업 순서를 정합니다", "에이전트끼리 스스로 일을 나누기도 합니다. 일을 조직하는 것도 AI가 배울 수 있다는 주장이 있습니다(Mollick).", "새 모델이 나오면 지침을 덜어내고 다시 시험합니다"],
+          ["사람이 마지막에 확인합니다", "자동화를 믿고 확인을 소홀히 하는 일은 초보자와 전문가 모두에게 나타났고, 단순한 연습으로는 없어지지 않았습니다(Parasuraman, Manzey).", "기준마다 원문과 대조하고 근거를 적습니다"],
+          ["검수 에이전트를 따로 둡니다", "AI 평가자는 자기가 쓴 글에 더 높은 점수를 주는 경향이 있습니다(Panickssery 외).", "일부러 오류를 넣은 결과물로 검수 에이전트를 시험합니다"],
+          ["아낀 시간을 잽니다", "덴마크 조사에서 AI 챗봇은 시간을 평균 3%쯤 줄였지만, 임금과 근로 시간에는 뚜렷한 변화가 없었습니다(Humlum, Vestergaard).", "90일 평가에서 아낀 시간을 어디에 썼는지 적습니다"],
+        ],
+      },
+      cite: [24, 25, 26, 27, 28, 29],
+    },
+    {
       h: "인용할 때는 이 점을 조심합니다",
       toc: "인용할 때",
       p: "강의 자료와 사이트에 근거를 옮길 때 아래 네 가지 규칙을 지킵니다.",
@@ -291,6 +308,12 @@ window.AX_PAGES.references = {
     { t: "Andrej Karpathy on Software 3.0: Software in the Age of AI", by: "Latent Space 정리본, YC AI Startup School 강연", date: "2025-06-17", url: "https://www.latent.space/p/s3" },
     { t: "Automate work with scheduled tasks", by: "Claude Code Docs", date: "2026-12", url: "https://code.claude.com/docs/en/routines" },
     { t: "Boris Cherny: We Cut 80% of Claude Code's Prompt", by: "Y Combinator 대담", date: "2026-07-27", url: "https://youtu.be/qyPCVqFUyDo", note: "숫자는 모두 대담 발언입니다." },
+    { t: "Putting AI on the Org Chart", by: "Emma Wiles 외", date: "2026", url: "https://www.emmawiles.com/collection-archive/", note: "동료 심사를 거치기 전의 연구입니다." },
+    { t: "Conditions for Intuitive Expertise: A Failure to Disagree", by: "Daniel Kahneman, Gary Klein", date: "2009", url: "https://doi.org/10.1037/a0016755" },
+    { t: "The Dot and the Swarm", by: "Ethan Mollick, One Useful Thing", date: "2026-10-01", url: "https://www.oneusefulthing.org/p/the-dot-and-the-swarm", note: "개인 의견을 담은 글입니다." },
+    { t: "Complacency and Bias in Human Use of Automation: An Attentional Integration", by: "Raja Parasuraman, Dietrich Manzey", date: "2010", url: "https://doi.org/10.1177/0018720810376055", note: "생성형 AI 이전의 자동화 연구를 종합한 논문입니다." },
+    { t: "LLM Evaluators Recognize and Favor Their Own Generations", by: "Panickssery, Bowman, Feng (arXiv 2404.13076)", date: "2024-04-15", url: "https://arxiv.org/abs/2404.13076", note: "GPT-4와 Llama 2 등으로 한 실험입니다." },
+    { t: "Large Language Models, Small Labor Market Effects", by: "Anders Humlum, Emilie Vestergaard", date: "2025", url: "https://bfi.uchicago.edu/working-paper/large-language-models-small-labor-market-effect/", note: "덴마크 11개 직업을 조사한 워킹페이퍼입니다." },
   ],
   cta: { label: "프레임워크 보기", href: "#framework" },
 };

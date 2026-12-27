@@ -363,6 +363,7 @@ function issues(i) {
       ]);
   } else {
     ask("decision", "위임 범위");
+    if (d.decision === "확대") ask("widen", "무엇을 넓힐지");
     ask("returnTo", "돌아갈 단계");
     ask("fixPlan", "결정한 이유와 고칠 점");
     ask("next", "다음 업무 또는 중단 후 조치");
@@ -1356,7 +1357,7 @@ const paintNote = () => {
     : "여덟 칸을 모두 칠했습니다. 위임할 업무도 적어 주세요.";
 };
 // 에이전트 사원증(2026-12-27 사용자 결정). 얼굴 뒤의 여덟 조각은 양식의 여덟 칸과 자리가 같고, 답을 쓴 칸의 색이 찬다.
-// 업무 이름과 작성자는 양식에 적은 글을 그대로 옮긴다. 얼굴은 사이트의 말랑이 온몸 선화다. 같은 내용이 양식에 있으므로 화면 낭독기에는 읽히지 않게 한다.
+// 업무 이름과 책임자는 양식에 적은 글을 그대로 옮긴다. 얼굴은 사이트의 말랑이 온몸 선화다. 같은 내용이 양식에 있으므로 화면 낭독기에는 읽히지 않게 한다.
 const idCard = () => `<div class="id-card" data-id-card aria-hidden="true"><i class="id-slot"></i><div class="id-face"><svg viewBox="0 0 88 72">${cells.map(([k], n) => `<rect class="id-tile k-${k}" data-id-tile="${k}" x="${(n % 4) * 22}" y="${n < 4 ? 0 : 36}" width="22" height="36"/>`).join("")}</svg><img src="assets/marks/mallang-body-ink.svg?v=2" alt=""></div><div><small data-id-kind></small><b data-id-name></b><span data-id-by></span></div></div>`;
 // 채점을 통과하기 전에는 금색을 쓰지 않는다. 금색 바탕은 통과와 완성의 뜻이다.
 const heldBack = () => Boolean(cardScore().verdict) && !fitReady();
@@ -1368,7 +1369,7 @@ function markCard() {
     // 정식 사원증은 두 번째 시험에 합격해야 나온다. 그 전에는 임시다.
     card.querySelector("[data-id-kind]").textContent = requirements().slice(0, 2).every(Boolean) ? "정식 사원증" : "임시 사원증";
     card.querySelector("[data-id-name]").textContent = present("task") ? String(d.task).trim() : "업무 이름을 적으면 새겨집니다";
-    card.querySelector("[data-id-by]").textContent = present("author") ? "작성자 " + String(d.author).trim() : "";
+    card.querySelector("[data-id-by]").textContent = "책임자 " + (present("author") ? String(d.author).trim() : "미정");
   });
 }
 // 여덟 칸을 다 쓴 순간의 마무리. 양식 맨 아래에 다음 할 일을 바로 붙인다.
@@ -1526,7 +1527,7 @@ function advice() {
   const before = pass * Number(d.minutes);
   if (pass * 2 <= ran || time >= before || d.violation === "있음") return "지금 기록은 「중단」 기준에 해당합니다.";
   if (!d.violation) return "아래 금지선 질문에 답하시면 지금 기록이 어느 쪽인지 알려 드립니다.";
-  if (pass === ran && time * 2 <= before && d.violation === "없음" && d.detected === "불합격 건을 잡아냈습니다.") return "지금 기록은 「확대」 기준을 모두 채웁니다.";
+  if (pass === ran && time * 2 <= before && d.violation === "없음" && d.detected === "불합격 건을 잡아냈습니다.") return "지금 기록은 「확대」 기준을 모두 채웁니다. 물량, 범위, 권한 가운데 무엇을 넓힐지도 고릅니다.";
   return "지금 기록은 「유지」에 해당합니다.";
 }
 function trial() {
@@ -1591,6 +1592,9 @@ function review() {
     "</div></div>"],
   ];
 }
+// 확대는 세 가지로 나눠 고른다. 넓히기 전에 확인할 것이 서로 다르다(09강의 표와 같다).
+const widens = ["물량 · 같은 일을 더 많이 맡기기", "범위 · 이어지는 일까지 맡기기", "권한 · 사람의 확인을 줄이기"];
+const decided = () => (d.decision === "확대" && present("widen") ? "확대(" + d.widen + ")" : valueOf("decision"));
 const returns = [
   "선정 · 새 업무 고르기",
   "증류 · 목표와 평가 기준 수정",
@@ -1604,6 +1608,7 @@ function plan() {
     `<dl class="rule-card"><div><dt>확대</dt><dd>실행한 날 모두 합격했고, 사람이 쓴 시간이 위임 전의 절반 이하로 줄었고, 금지선을 어기지 않았고, 검수 시험도 통과했습니다.</dd></div><div><dt>중단</dt><dd>합격한 날이 절반 이하이거나, 사람이 쓴 시간이 줄지 않았거나, 에이전트가 금지선을 어겼습니다. 하나라도 해당하면 중단을 검토합니다.</dd></div><div><dt>유지</dt><dd>확대에도 중단에도 해당하지 않습니다.</dd></div></dl>${'<p class="advice" data-advice></p>'}` +
     field("violation", "일주일 동안 에이전트가 금지선을 어긴 적이 있나요?", "", ["없음", "있음"]) +
     field("decision", "위임 범위", "", "유지 확대 중단".split(" ")) +
+    `<div data-widen hidden>${field("widen", "무엇을 넓힐까요? 하나만 고릅니다", "", widens)}<dl class="rule-card"><div><dt>물량</dt><dd>비용이 예상 안에 있고, 건수가 늘어도 합격률이 유지되는지 확인합니다.</dd></div><div><dt>범위</dt><dd>새로 맡길 일의 평가 기준을 따로 쓰고 수습을 다시 합니다.</dd></div><div><dt>권한</dt><dd>일주일 합격만으로 사람의 확인을 없애지 않습니다. 되돌릴 수 있는 일부터 표본 확인으로 바꿉니다.</dd></div></dl></div>` +
     field("returnTo", "돌아갈 단계", "", returns) +
     field(
       "fixPlan",
@@ -1956,6 +1961,7 @@ function refresh() {
     });
   }
   document.querySelectorAll("[data-advice]").forEach((el) => { el.textContent = advice(); });
+  document.querySelectorAll("[data-widen]").forEach((el) => { el.hidden = d.decision !== "확대"; });
   const end = $(".own-end");
   if (end) {
     const full = issues(4).length === 0 && done.every(Boolean);
@@ -2242,8 +2248,9 @@ function jdSections() {
     title: labels[i],
     value: valueOf(key),
   }));
-  // 작성자는 예시(jobs)에 없는 칸이라 fields에 넣지 않고 여기서 맨 앞에 붙인다.
-  sections.unshift({ key: "author", title: "작성자", value: valueOf("author") });
+  // 책임자는 결과를 책임지는 사람이다. 예전 이름은 작성자이고, 저장된 기록을 이어 쓰려고 키(author)는 그대로 둔다.
+  // 책임자는 예시(jobs)에 없는 칸이라 fields에 넣지 않고 여기서 맨 앞에 붙인다.
+  sections.unshift({ key: "author", title: "책임자", value: valueOf("author") });
   sections.splice(2, 0, {
     key: "criteria",
     title: "업무 선정 기준",
@@ -2320,7 +2327,7 @@ function documentText(i) {
         totals(),
         line("검수", "detected"),
         ...(present("violation") ? [line("금지선 위반", "violation")] : []),
-        line("결정", "decision"),
+        "결정　" + decided(),
         line("돌아갈 단계", "returnTo"),
         line("이유와 개선점", "fixPlan"),
         line("다음 업무 또는 조치", "next"),
@@ -2520,7 +2527,7 @@ function presentation() {
     ? "이번에 맡긴 업무는 ‘" + d.task + "’입니다."
     : "위임할 업무를 먼저 정합니다.";
   const result = present("decision")
-    ? "위임 결정　" + d.decision
+    ? "위임 결정　" + decided()
     : "위임 범위를 검토하고 있습니다.";
   const notes = [
     intro,
@@ -2703,7 +2710,7 @@ function printRows(row) {
     3: [["검수 기준", v("rules")], ["시험에 쓴 불합격 사례", v("bad")], ["시험 결과", v("test")], ["판정", v("detected")]],
     4: [["이유와 고칠 점", v("fixPlan")], ["돌아갈 단계", v("returnTo")], ["금지선 위반", v("violation")], ["검수 시험", v("detected")], ["다음 업무 또는 조치", v("next")], ...[30, 60, 90].map((n) => [n + "일 안에 할 일", v("p" + n)])],
   }[index];
-  return `${index === 4 ? `<p class="print-lead">위임 결정　<b>${escapeText(v("decision"))}</b></p>` : ""}<table>${[...(index === 4 ? top : top.slice(0, 1)), ...rows].map((r) => row(...r)).join("")}</table>`;
+  return `${index === 4 ? `<p class="print-lead">위임 결정　<b>${escapeText(present("decision") ? decided() : "미작성")}</b></p>` : ""}<table>${[...(index === 4 ? top : top.slice(0, 1)), ...rows].map((r) => row(...r)).join("")}</table>`;
 }
 function printDoc() {
   if (index < 0) return;

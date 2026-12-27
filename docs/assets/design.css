@@ -920,6 +920,8 @@ main .score-fig.frame-fig td.on button::before { content: ""; position: absolute
 .db-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; margin-top: auto; padding-top: 8px; font-size: 14px; }
 .db-foot a { color: #1d527b; font-weight: 700; }
 .debate .db-foot button { min-height: 40px; margin-left: auto; padding: 0 4px; border: 0; background: none; color: #304d63; font: inherit; text-decoration: underline; cursor: pointer; }
+/* 명제가 하나뿐이면 카드가 판의 폭을 채운다 */
+main .debate:has(> .db-card:only-child), .deck-body .debate:has(> .db-card:only-child) { grid-template-columns: minmax(0, 1fr); }
 .deck-body .debate { padding: 20px 20px 24px; gap: 12px; margin-top: 10px; }
 @media (max-width: 900px) {
   main .debate { grid-template-columns: 1fr; padding: 22px 14px 28px; border-radius: 4px; }
