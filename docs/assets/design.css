@@ -322,6 +322,15 @@ dialog.board-modal .jd-board { margin: 16px 0 22px; }
 .rule-card div { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; padding: 11px 0; border-bottom: 1.5px dashed rgba(29, 49, 63, 0.42); }
 .rule-card dt { font-size: 17px; font-weight: 800; color: var(--green); }
 .rule-card dd { margin: 0; font-size: 16px; line-height: 1.55; word-break: keep-all; }
+/* 접어 둔 근거 자료 */
+.board > main .doc-body > details.doc-refs { margin: 48px 0 0; padding: 0; border: 0; border-top: 1px solid #b4c8d8; background: none; }
+.board > main .doc-refs > summary { display: flex; align-items: center; gap: 8px; min-height: 52px; color: #304d63; font-size: 15px; font-weight: 700; list-style: none; cursor: pointer; }
+.board > main .doc-refs > summary::-webkit-details-marker { display: none; }
+.board > main .doc-refs > summary::after { content: "+"; font-size: 18px; font-weight: 500; }
+.board > main .doc-refs[open] > summary::after { content: "−"; }
+.board > main .doc-refs > ol { gap: 0; margin: 0; padding: 0 0 8px !important; list-style: none; }
+.board .widen-ask { margin: -10px 0 22px; font-size: 15px; }
+.board .widen-ask:empty { display: none; }
 /* 기록 없이 쓴 계획서와 기준에 못 미치는 확대를 알리는 띠 */
 .board .plan-gap { display: grid; gap: 4px; margin: 0 0 22px; padding: 12px 16px; border-left: 4px solid #a8741a; background: #f8efd9; color: #33241b; font-size: 15px; line-height: 1.5; }
 .board .plan-gap[hidden] { display: none; }

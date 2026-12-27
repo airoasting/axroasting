@@ -251,7 +251,7 @@ const axBreaks = [
   ["상품은 어떻게", "바꾸고 수익은", "어디서 낼까?"],
   ["고객의 에이전트가", "우리를 고르도록", "무엇을 바꿀까?"],
   ["고객의 에이전트와", "어떤 거래까지", "직접 할까?"],
-  ["어떤 일을 없애고,", "어떤 일을", "맡길까?"],
+  ["어떤 일을 없애고,", "어떤 일을", "에이전트에게", "위임할까?"],
   ["어떤 경험과", "판단 기준을", "조직에 남길까?"],
   ["사람과 에이전트는", "언제, 어떻게 일을", "주고받을까?"],
   ["성과를 어떻게", "검증하고,", "무엇을 바꿀까?"],
@@ -305,7 +305,8 @@ function axHalf(fs, plain) {
   let g = "";
   for (let i = 0; i < 8; i++) {
     const [a1, a2] = axCell(i), course = Boolean(F.courseScope[i]);
-    const [x, y] = axPolar(i === 2 || i === 5 ? 637 : 627, (a1 + a2) / 2);
+    const [x, y0] = axPolar(i === 2 || i === 5 ? 637 : 627, (a1 + a2) / 2);
+    const y = y0 - (!plain && axBreaks[i].length > 3 ? 15 * k : 0); // 네 줄이면 반 줄 올려 칸 가운데에 맞춘다.
     g += `<g class="axm-cell ${axTone(F.questions[i].role)}" role="img" aria-label="${axNum(i)} ${pageText(F.questions[i].title)}${course ? " (워크숍 범위)" : ""}"><path d="${axDaub(515, a1 + 0.35, a2 - 0.35, i)}"/>${axGlint(a1)}${plain ? axText(x, y + 24, [axNum(i)], "axm-no", 0) : axText(x, y - 48 * k, [axNum(i)], "axm-no", 0) + axText(x, y - 7 * k, axBreaks[i], "axm-q", 35 * k)}</g>`;
   }
   if (plain) return `${g}<path class="axm-pink" d="M287 881 A513 513 0 0 1 1313 881 Z"/><path class="axm-line" d="M800 368 V646"/><path class="axm-core" d="M565 881 A235 235 0 0 1 1035 881 Z"/>${axRoleText(540, 664, "사업 재설계", "axm-role", 58)}${axRoleText(1060, 664, "업무 재설계", "axm-role", 58)}${axText(800, 820, ["전략 의도"], "axm-core-t", 0)}`;
@@ -393,7 +394,7 @@ function axScope() {
 // 에이전트 업무 캔버스: 6단계와 3개의 개선 루프. 질문마다 답하는 단계를 묶는다.
 // 묶음마다 [질문들 [번호(0부터), 줄바꿈], 단계들 [번호, 이름, 산출물]]. 줄을 이어 붙이면 AX_FRAMEWORK의 질문과 같아야 한다.
 const axFlow = [
-  [[[4, ["어떤 일을 없애고,", "어떤 일을 맡길까?"]]], [[1, "선정", ["맡길 업무 하나"]]]],
+  [[[4, ["어떤 일을 없애고, 어떤 일을", "에이전트에게 위임할까?"]]], [[1, "선정", ["맡길 업무 하나"]]]],
   [[[5, ["어떤 경험과 판단 기준을", "조직에 남길까?"]]], [[2, "증류", ["에이전트 직무기술서"]]]],
   [[[6, ["사람과 에이전트는 언제,", "어떻게 일을 주고받을까?"]]], [[3, "채용", ["작업 지침(스킬)"]], [4, "실행", ["수습 일지"]]]],
   [[[7, ["성과를 어떻게 검증하고,", "무엇을 바꿀까?"]]], [[5, "검증", ["검수 에이전트", "시험 결과"]], [6, "개선", ["운영 계획서"]]]],
@@ -817,6 +818,13 @@ function docBlock(s) {
     html += `<a class="doc-link" href="${pageText(s.link.href)}">${pageText(s.link.label)} →</a>`;
   return html;
 }
+// 근거 자료는 접어 두고 펼쳐 본다(2026-12-27 사용자 요청: 설명보다 여백). 근거 자료 페이지의 원문 목록만 펼친 채로 둔다.
+const sourceList = (sources) => `<ol>${sources
+              .map(
+                (s, k) =>
+                  `<li id="doc-src-${k + 1}" tabindex="-1"><span class="doc-src-num">${k + 1}</span><div><a href="${pageText(s.url)}" target="_blank" rel="noopener">${pageText(s.t)} ↗</a><small>${pageText([s.by, s.date].filter(Boolean).join(" · "))}</small>${s.note ? `<p>${pageText(s.note)}</p>` : ""}</div></li>`,
+              )
+              .join("")}</ol>`;
 function docPage(id) {
   const p = window.AX_PAGES[id];
   const stage = p.stage;
@@ -828,7 +836,7 @@ function docPage(id) {
     ...sections.map((s, k) => ["doc-sec-" + k, s.toc || s.h, s.h]),
     p.checklist ? ["doc-check", "실행 점검표"] : null,
     p.mistakes ? ["doc-mistakes", "흔한 실수"] : null,
-    p.sources ? ["doc-sources", id === "references" ? "원문 목록" : "근거 자료"] : null,
+    p.sources && id === "references" ? ["doc-sources", "원문 목록"] : null,
   ].filter(Boolean);
   const board = boardOf(id);
   // 머리에는 제목과 한 줄 설명만 둔다(2026-12-27 사용자 요청)
@@ -855,7 +863,7 @@ function docPage(id) {
               .join("")}</ul></section>`
           : ""
       }
-      ${p.summary ? midCta : ""}
+      ${midCta}
       ${sections
         .map(
           (s, k) =>
@@ -880,14 +888,11 @@ function docPage(id) {
           : ""
       }
       ${
-        p.sources
-          ? `<section class="doc-sec doc-sources" id="doc-sources" tabindex="-1"><h2>${id === "references" ? "원문 목록" : "근거 자료"}</h2><ol>${p.sources
-              .map(
-                (s, k) =>
-                  `<li id="doc-src-${k + 1}" tabindex="-1"><span class="doc-src-num">${k + 1}</span><div><a href="${pageText(s.url)}" target="_blank" rel="noopener">${pageText(s.t)} ↗</a><small>${pageText([s.by, s.date].filter(Boolean).join(" · "))}</small>${s.note ? `<p>${pageText(s.note)}</p>` : ""}</div></li>`,
-              )
-              .join("")}</ol></section>`
-          : ""
+        !p.sources
+          ? ""
+          : id === "references"
+            ? `<section class="doc-sec doc-sources" id="doc-sources" tabindex="-1"><h2>원문 목록</h2>${sourceList(p.sources)}</section>`
+            : `<details class="doc-sources doc-refs" id="doc-sources"><summary>근거 자료 ${p.sources.length}개</summary>${sourceList(p.sources)}</details>`
       }
     </div>
   </div>`;

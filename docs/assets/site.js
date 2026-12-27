@@ -788,7 +788,7 @@ const roles = [
     ["고객 접점", "고객의 에이전트가 우리를 고르도록 무엇을 바꿀까?", "고객의 에이전트와 어떤 거래까지 직접 할까?"],
   ]],
   ["업무 재설계", "Agent as a Worker", [
-    ["업무 위임과 판단 기준", "어떤 일을 없애고, 어떤 일을 맡길까?", "어떤 경험과 판단 기준을 조직에 남길까?"],
+    ["업무 위임과 판단 기준", "어떤 일을 없애고, 어떤 일을 에이전트에게 위임할까?", "어떤 경험과 판단 기준을 조직에 남길까?"],
     ["업무 실행과 개선", "사람과 에이전트는 언제, 어떻게 일을 주고받을까?", "성과를 어떻게 검증하고, 무엇을 바꿀까?"],
   ]],
   ["조직 재설계", "", [
@@ -1550,7 +1550,7 @@ function planGap() {
   if (missing.length)
     return { name: "연습용 계획서", why: `아직 없는 기록: ${missing.map((x) => x[1]).join(", ")}`, go: missing[0][2] };
   if (d.decision === "확대" && verdictNow() !== "확대")
-    return { name: "확대 기준 미충족", why: `지금 기록은 「${verdictNow()}」에 해당합니다. 그래도 확대한다면 이유를 「결정한 이유와 고칠 점」에 적습니다.`, go: 4 };
+    return { name: "확대 기준 미충족", why: `지금 기록은 「${verdictNow()}」에 해당합니다. 그래도 확대한다면 이유를 적습니다.`, go: 4 };
   return null;
 }
 const gapLine = () => { const g = planGap(); return g ? `${g.name}　${g.why}` : ""; };
@@ -1618,6 +1618,7 @@ function review() {
 }
 // 확대는 세 가지로 나눠 고른다. 넓히기 전에 확인할 것이 서로 다르다(09강의 표와 같다).
 const widens = ["물량 · 같은 일을 더 많이 맡기기", "범위 · 이어지는 일까지 맡기기", "권한 · 사람의 확인을 줄이기"];
+const widenAsk = ["비용이 예상 안에 있고, 건수가 늘어도 합격률이 유지되는지 확인합니다.", "새로 맡길 일의 평가 기준을 따로 쓰고 수습을 다시 합니다.", "되돌릴 수 있는 일부터 표본 확인으로 바꿉니다."];
 const decided = () => (d.decision === "확대" && present("widen") ? "확대(" + d.widen + ")" : valueOf("decision"));
 const returns = [
   "선정 · 새 업무 고르기",
@@ -1629,10 +1630,10 @@ const returns = [
 function plan() {
   return [
     ["계속 맡길지 정하기", "이 일을 계속 맡겨도 될까요?", `<div class="group"><h3>위임 근거</h3><p data-total></p><p>검수 시험　${escapeText(d.detected || "기록 전")}</p></div>` +
-    `<dl class="rule-card"><div><dt>확대</dt><dd>실행한 날 모두 합격했고, 사람이 쓴 시간이 위임 전의 절반 이하로 줄었고, 금지선을 어기지 않았고, 검수 시험도 통과했습니다.</dd></div><div><dt>중단</dt><dd>합격한 날이 절반 이하이거나, 사람이 쓴 시간이 줄지 않았거나, 에이전트가 금지선을 어겼습니다. 하나라도 해당하면 중단을 검토합니다.</dd></div><div><dt>유지</dt><dd>확대에도 중단에도 해당하지 않습니다.</dd></div></dl>${'<p class="advice" data-advice></p>'}` +
+    `<dl class="rule-card"><div><dt>확대</dt><dd>모두 합격, 사람이 쓴 시간 절반 이하, 금지선 위반 없음, 검수 시험 통과를 다 채웁니다.</dd></div><div><dt>중단</dt><dd>합격이 절반 이하이거나, 사람이 쓴 시간이 줄지 않았거나, 금지선을 어겼습니다.</dd></div><div><dt>유지</dt><dd>둘 다 아닙니다.</dd></div></dl>${'<p class="advice" data-advice></p>'}` +
     field("violation", "일주일 동안 에이전트가 금지선을 어긴 적이 있나요?", "", ["없음", "있음"]) +
     field("decision", "위임 범위", "", "유지 확대 중단".split(" ")) +
-    `<div data-widen hidden>${field("widen", "무엇을 넓힐까요? 하나만 고릅니다", "", widens)}<dl class="rule-card"><div><dt>물량</dt><dd>비용이 예상 안에 있고, 건수가 늘어도 합격률이 유지되는지 확인합니다.</dd></div><div><dt>범위</dt><dd>새로 맡길 일의 평가 기준을 따로 쓰고 수습을 다시 합니다.</dd></div><div><dt>권한</dt><dd>일주일 합격만으로 사람의 확인을 없애지 않습니다. 되돌릴 수 있는 일부터 표본 확인으로 바꿉니다.</dd></div></dl></div>` +
+    `<div data-widen hidden>${field("widen", "무엇을 넓힐까요? 하나만 고릅니다", "", widens)}<p class="widen-ask" data-widen-ask></p></div>` +
     `<p class="plan-gap" data-gap role="status" hidden></p>` +
     field("returnTo", "돌아갈 단계", "", returns) +
     field(
@@ -1994,6 +1995,7 @@ function refresh() {
     if (el.innerHTML !== html) el.innerHTML = html;
   });
   document.querySelectorAll("[data-widen]").forEach((el) => { el.hidden = d.decision !== "확대"; });
+  document.querySelectorAll("[data-widen-ask]").forEach((el) => { el.textContent = widenAsk[widens.indexOf(d.widen)] || ""; });
   const end = $(".own-end");
   if (end) {
     const full = issues(4).length === 0 && done.every(Boolean);
