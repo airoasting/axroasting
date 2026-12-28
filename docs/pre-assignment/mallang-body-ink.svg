@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="22 6 208 270">
+<title>AX Roasting · 말랑이 · 온몸 선화</title>
+<!-- 얼굴은 mallang-pose-ink.svg와 같되 턱을 둥글게 닫았고, 몸은 영상 속 입체 말랑이(forest/act-arrive-tall.webp)의 비례를 따른다. -->
+<defs>
+ <pattern id="etch" width="4" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(33)"><path d="M1 0v5" stroke="#1f1d1a" stroke-width=".7"/></pattern>
+ <pattern id="rust" width="3.5" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M1 0v6" stroke="#b5532c" stroke-width="1.2"/></pattern>
+</defs>
+<g fill="none" stroke="#1f1d1a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+ <g fill="#fbf8f1">
+ <ellipse cx="102" cy="254" rx="21" ry="15"/>
+ <ellipse cx="150" cy="254" rx="21" ry="15"/>
+ <ellipse cx="73" cy="204" rx="14" ry="29" transform="rotate(30 73 204)"/>
+ <ellipse cx="189" cy="190" rx="31" ry="13.5" transform="rotate(-10 189 190)"/>
+ <ellipse cx="126" cy="201" rx="49" ry="49"/>
+ </g>
+ <path fill="url(#etch)" stroke="none" d="M80 215Q92 240 128 240 160 238 174 206 172 249 126 250 86 248 80 215ZM85 262Q102 268 119 260 114 269 102 269 90 269 85 262ZM133 262Q150 268 168 260 164 269 150 269 138 269 133 262Z"/>
+ <path fill="url(#etch)" stroke="none" d="M82 176Q126 194 170 174L172 184Q126 202 80 186Z"/>
+ <path stroke="#b5532c" stroke-width="2.6" d="M96 172L108 197M156 172L144 197"/>
+ <path fill="#fff" d="M99 197H153V231H99Z"/>
+ <path fill="#b5532c" stroke="none" d="M100 198H152V207H100Z"/>
+ <path stroke-width="3" d="M111 215H141M117 223H135"/>
+ <g transform="rotate(-4 126 110)">
+ <path d="M124 54Q117 33 142 23M128 51Q123 35 143 25"/>
+ <circle cx="148" cy="21" r="9.7" fill="#b5532c" stroke="#b5532c"/>
+ <path d="M142 20q1-4 5-5" stroke="#fbf8f1" stroke-width="2"/>
+ <path d="M51 103Q35 101 35 114v15q1 13 17 11M201 103q16-2 16 11v15q-1 13-17 11" fill="url(#rust)"/>
+ <path d="M40 113v16m172-16v16"/>
+ <path fill="#fbf8f1" stroke-width="2.1" d="M44 132C43 82 73 45 126 45C180 44 208 80 208 128C208 162 174 178 126 178C78 178 44 164 44 132Z"/>
+ <path fill="url(#rust)" stroke="none" d="M47 112Q62 45 128 45Q176 43 199 91Q170 50 128 52Q66 53 47 112"/>
+ <path fill="url(#etch)" stroke="none" d="M48 138Q58 166 130 165Q198 162 206 114Q212 176 126 176Q52 176 48 138"/>
+ <path d="M57 96Q65 74 86 63M91 60l7-3M198 97q5 13 5 28" stroke-width=".95"/>
+ <path fill="#fbf8f1" stroke-width="1.85" d="M61 124C61 88 90 68 126 68S191 88 191 124Q191 159 126 159T61 124Z"/>
+ <path d="M64 123Q66 83 110 73M116 72l8-.5M139 155q37-1 46-20" stroke-width=".85"/>
+ <path stroke-width="8.5" d="M80 120l13-23q2-3 4 0l13 23M143 96l25 24m0-24-25 24"/>
+ <g stroke="#b5532c" stroke-width="2.7"><path d="M76 136l5-7m1 9 6-9m0 10 6-8m64 5 5-7m1 9 6-9m0 10 6-8"/></g>
+ </g>
+</g></svg>

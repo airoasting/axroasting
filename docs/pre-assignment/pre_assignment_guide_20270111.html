@@ -1,0 +1,1139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>사전 과제 안내 · 에이전트 경영: 업무 위임 실전 워크숍</title>
+<style>
+@font-face{font-family:Pretendard;src:url("../assets/fonts/PretendardVariable.woff2") format("woff2");font-weight:45 920;font-display:swap}
+:root{--ink:#30211c;--muted:#625047;--copper:#914d37;--deep:#743c2c;--line:#ddcdc0;--soft:#f4ebe2;--paper:#fff;--card:#fff}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#e8e0d7;color:var(--ink);font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;padding:32px 0 96px;display:flex;flex-direction:column;align-items:center;gap:32px}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+
+/* 슬라이드 틀: 1280 x 720, 칩·헤드라인·본문·각주 위치를 모든 장에서 같게 둔다 */
+.slide{position:relative;width:1280px;height:720px;flex:none;overflow:hidden;background:var(--paper);box-shadow:0 10px 34px rgba(48,33,28,.16);zoom:var(--view-scale,1)}
+.chip{position:absolute;left:72px;top:56px;display:inline-flex;align-items:center;height:30px;padding:0 14px;border:1px solid #d9b9a8;border-radius:999px;background:#fff;color:var(--copper);font-size:14px;font-weight:750;letter-spacing:-.01em}
+.phases{position:absolute;left:72px;top:56px;display:flex;gap:6px;margin:0;padding:0;list-style:none}
+.phases li{display:inline-flex;align-items:center;justify-content:center;width:84px;height:30px;padding:0;border:1px solid var(--line);border-radius:999px;background:#fff;color:#b39b8e;font-size:14px;font-weight:700;letter-spacing:-.01em}
+.phases li.on{border-color:var(--deep);background:var(--deep);color:#fff8ef}
+.headline{position:absolute;left:72px;right:72px;top:98px;font-size:41px;line-height:1.3;font-weight:820;letter-spacing:-.045em;color:var(--ink)}
+.body{position:absolute;left:72px;right:72px;top:196px;bottom:84px}
+.foot{position:absolute;left:72px;right:72px;bottom:34px;display:flex;justify-content:space-between;align-items:baseline;gap:24px;font-size:12px;line-height:1.5;color:var(--muted)}
+.foot .pg{flex:none;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+
+/* 공통 요소 */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.label{display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:999px;background:var(--soft);color:var(--deep);font-size:13px;font-weight:750}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills li{white-space:nowrap;padding:3px 12px;border:1px solid #d7b5a3;border-radius:999px;background:#fff;color:var(--deep);font-size:14px;font-weight:700;line-height:1.4}
+.em{color:var(--deep);font-weight:750}
+
+/* 표지와 뒷표지 */
+.cover,.back{background:radial-gradient(circle at 86% 12%,rgba(255,226,206,.16),transparent 42%),linear-gradient(118deg,#512b23 0%,#713b2e 56%,#8b4733 100%);color:#fff8ef}
+.cover .edition{position:absolute;right:88px;top:84px;padding:9px 2px;border-top:1px solid rgba(255,248,239,.55);border-bottom:1px solid rgba(255,248,239,.55);font-size:15px;font-weight:700;letter-spacing:.02em;color:#fff8ef}
+.cover .kicker{position:absolute;left:88px;top:92px;font-size:17px;font-weight:700;color:#ffeadc;letter-spacing:-.01em}
+.cover h1{position:absolute;left:88px;right:88px;top:136px;font-size:64px;line-height:1.18;font-weight:840;letter-spacing:-.05em}
+.cover .en{position:absolute;left:88px;top:222px;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:24px;color:#ffe9dc}
+.cover .tagline{position:absolute;left:88px;right:88px;top:292px;font-size:24px;font-weight:700;line-height:1.45;letter-spacing:-.03em}
+.cover .intro{position:absolute;left:88px;right:88px;top:350px;font-size:17px;line-height:1.75;color:#ffe9dc}
+.cover .intro b{color:#fff8ef}
+.facts{position:absolute;left:88px;right:88px;bottom:72px;display:grid;grid-template-columns:1.1fr 1.25fr .6fr 1.05fr;border-top:1px solid rgba(255,255,255,.3);padding-top:22px}
+.facts div+div{padding-left:28px}
+.facts dt{font-size:13px;color:#ffe9dc;font-weight:650;margin-bottom:6px}
+.facts dd{font-size:17px;font-weight:750;line-height:1.4}
+.back{display:flex;flex-direction:column;justify-content:center;padding:0 88px}
+.back p{font-size:17px;color:#ffeadc;font-weight:700;margin-bottom:18px}
+.back h2{font-size:52px;line-height:1.2;font-weight:840;letter-spacing:-.05em}
+.back .en{margin:14px 0 0;font-weight:400;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:22px;color:#ffe9dc}
+
+/* 2. 기획 배경: 왼쪽 가상 고객 목소리, 오른쪽 빈 곳과 이 과정의 답. 세 줄의 높이를 맞춘다 */
+.why{display:grid;grid-template-columns:380px 1fr;gap:28px}
+.why-col{display:grid;grid-template-rows:44px repeat(4,1fr);gap:10px;height:440px}
+.vcap{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.bubble{position:relative;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:0 24px;background:#fff;border:1px solid var(--line);border-radius:18px}
+.bubble::after{content:"";position:absolute;right:-8px;top:50%;width:14px;height:14px;margin-top:-7px;background:#fff;border-top:1px solid var(--line);border-right:1px solid var(--line);transform:rotate(45deg)}
+.bubble q{quotes:"“" "”";font-size:16.5px;line-height:1.55;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.bubble .who{font-size:13px;color:var(--muted)}
+.strength{display:flex;align-items:center;gap:14px;padding:0 22px;border-radius:14px;background:var(--soft)}
+.strength .label{background:#fff;flex:none}
+.strength p{font-size:14.5px;line-height:1.45}
+.strength b{color:var(--deep)}
+.need{display:grid;grid-template-columns:104px 1fr 1fr;align-items:center;gap:0 22px;padding:0 24px}
+.need h3{font-size:19px;letter-spacing:-.03em;color:var(--deep)}
+.need .k{display:block;margin-bottom:3px;font-size:12.5px;font-weight:750;color:var(--muted)}
+.need .gap p{font-size:14px;line-height:1.55;color:var(--muted)}
+.need .fix{padding-left:22px;border-left:1px solid var(--line)}
+.need .fix .k{color:var(--copper)}
+.need .fix p{font-size:14px;line-height:1.55;font-weight:650}
+
+/* 3. 과정 소개 */
+.ov{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.ov-col{display:grid;grid-template-rows:52px 1fr;gap:12px;min-height:0}
+.ov-col>.outcomes,.ov-col>.info{min-height:0}
+.outcomes{display:grid;grid-template-rows:repeat(3,1fr);gap:14px}
+.outcomes>li{display:flex;flex-direction:column;justify-content:center;gap:7px;padding:0 28px}
+.outcomes .stage{display:inline-flex;align-items:center;height:22px;margin-left:10px;padding:0 9px;border-radius:999px;background:var(--soft);font-size:12px;font-style:normal;font-weight:750;letter-spacing:0;color:var(--deep);vertical-align:3px}
+.kws{display:flex;flex-wrap:wrap;gap:6px}
+.kws li{padding:1px 10px;border:1px solid #d7b5a3;border-radius:999px;font-size:12.5px;font-weight:700;line-height:1.6;color:var(--copper);white-space:nowrap}
+.outcomes strong{font-size:20px;letter-spacing:-.03em;color:var(--deep)}
+.outcomes span{font-size:16px;line-height:1.6;color:var(--muted)}
+.info{padding:10px 30px;display:flex;flex-direction:column;justify-content:center}
+.info div{display:grid;grid-template-columns:86px 1fr;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
+.info div:last-child{border-bottom:0}
+.info dt{font-size:14px;font-weight:750;color:var(--copper);padding-top:1px;white-space:nowrap}
+.info dd{font-size:16px;line-height:1.6}
+.dd-list{display:grid;gap:2px}
+.dd-list li{position:relative;padding-left:14px}
+.dd-list li::before{content:"";position:absolute;left:2px;top:.72em;width:4px;height:4px;border-radius:50%;background:var(--copper)}
+
+/* 4. 커리큘럼 흐름: 단계를 위에서 아래로, 1일차·2일차는 핵심 네 칸 */
+.rows{display:grid;grid-template-rows:58px 144px 58px 144px;gap:12px}
+.row{display:grid;grid-template-columns:206px 1fr 196px;align-items:center;gap:20px;padding:0 22px;border-radius:16px}
+.row.slim{background:#fff;border:1px solid var(--line)}
+.row.day{background:var(--soft)}
+.row .stage{display:flex;flex-direction:column;gap:6px}
+.row .stage .label{align-self:flex-start;background:var(--soft);white-space:nowrap}
+.row.day .stage .label{background:var(--deep);color:#fff8ef}
+.row .stage h3{font-size:17px;line-height:1.35;letter-spacing:-.03em}
+.row .stage small{font-size:13px;color:var(--muted)}
+.row.slim .stage{flex-direction:row;align-items:center;gap:10px}
+.row.slim .stage{display:none}
+.row.slim .slimhead{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.row.slim .slimhead h3{font-size:16px;letter-spacing:-.03em}
+.row.slim{grid-template-columns:auto 1fr 196px}
+.row .what{font-size:15px;line-height:1.55;color:var(--muted)}
+.row .out{display:flex;flex-direction:column;gap:3px;padding-left:18px;border-left:1px solid var(--line)}
+.row.day .out{border-left-color:#e2cfc0}
+.row .out dt{font-size:12.5px;font-weight:750;color:var(--copper)}
+.row .out dd{font-size:15px;line-height:1.45;font-weight:700}
+.cores{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;height:126px}
+.cores.five{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.cores.five .core{padding:13px 10px 0 11px}
+.cores.five .core strong{font-size:17px;white-space:nowrap}
+.core{display:flex;flex-direction:column;justify-content:flex-start;gap:5px;padding:13px 16px 0;background:#fff;border:1px solid #e2cfc0;border-radius:12px}
+.core .n{align-self:flex-start;padding:1px 9px;border:1px solid #d7b5a3;border-radius:999px;font-size:12px;font-weight:750;line-height:1.5;color:var(--copper);font-variant-numeric:tabular-nums}
+.core strong{font-size:19px;line-height:1.25;letter-spacing:-.035em;color:var(--ink)}
+.core span{font-size:13.5px;line-height:1.45;color:var(--muted)}
+
+/* 시간표 */
+.schedule{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.schedule th,.schedule td{text-align:left;vertical-align:middle;padding:0 24px;height:77px;border-bottom:1px solid var(--line);font-size:16px;line-height:1.55}
+.schedule thead th{height:48px;background:var(--soft);color:var(--deep);font-size:14px;font-weight:750}
+.schedule.day1 tbody th{width:150px}
+.schedule.day1 td.lec{width:360px;white-space:nowrap}
+.schedule tbody tr:last-child th,.schedule tbody tr:last-child td{border-bottom:0}
+.schedule tbody th{width:170px;white-space:nowrap;font-weight:650;color:var(--muted);font-variant-numeric:tabular-nums}
+.schedule td.lec{width:330px;font-weight:750;font-size:17px;letter-spacing:-.02em}
+.schedule td.lec span{color:var(--copper);margin-right:10px;font-variant-numeric:tabular-nums}
+.schedule .lec-row{display:flex;align-items:center;white-space:nowrap}
+.schedule .lec-row .lp-tags{margin-left:10px;gap:4px;flex-wrap:nowrap}
+.schedule .lec-row .lp-tags li{padding:1px 8px;font-size:12.5px;font-weight:700;letter-spacing:0}
+
+/* 5. 심화 과제 */
+.week{display:grid;grid-template-columns:1.35fr 1fr;gap:28px}
+.week ol{display:grid;grid-template-rows:repeat(3,1fr);gap:14px}
+.week ol li{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:8px;padding:0 28px}
+.week ol li b{font-size:15px;color:var(--copper)}
+.week ol li p{font-size:17px;line-height:1.6}
+.basis{padding:32px 32px;display:flex;flex-direction:column;justify-content:center;gap:16px;background:var(--soft);border-color:transparent}
+.basis h3{font-size:20px;letter-spacing:-.03em;color:var(--deep)}
+.basis p{font-size:16px;line-height:1.7}
+
+/* 6. 검증 */
+.checks{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;height:214px}
+.checks li{padding:26px 26px}
+.checks .num{font-size:14px;font-weight:750;color:var(--copper);font-variant-numeric:tabular-nums}
+.checks strong{display:block;margin:8px 0 10px;font-size:20px;letter-spacing:-.03em}
+.checks p{font-size:15.5px;line-height:1.65;color:var(--muted)}
+.record{margin-top:20px;height:206px;display:grid;grid-template-columns:auto 1fr 1fr;gap:32px;align-items:center;padding:0 32px;background:var(--soft);border-color:transparent}
+.record .label{background:#fff}
+.record p{font-size:16px;line-height:1.7}
+
+/* 8. 프레임워크 */
+.stages{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.stages li{padding:16px 18px 18px;height:140px}
+.stages .sp{display:flex;align-items:baseline;gap:8px}
+.stages .n{font-size:13px;font-weight:750;color:var(--copper);font-variant-numeric:tabular-nums}
+.stages strong{font-size:19px;letter-spacing:-.03em}
+.stages p{margin-top:8px;font-size:14px;line-height:1.55;color:var(--muted)}
+.stages li.active{background:var(--deep);border-color:var(--deep);color:#fff8ef}
+.stages li.active .n,.stages li.active p{color:#ffe9dc}
+.stage-cap{display:flex;align-items:center;gap:12px;margin-bottom:12px;color:var(--muted)}
+.stage-cap b{color:var(--ink);font-size:20px;font-weight:800;letter-spacing:-.03em}
+.stage-cap .sc-tag{padding:3px 12px;border:1px solid #d7b5a3;border-radius:999px;background:#fff;color:var(--deep);font-size:13px;font-weight:750}
+.stem{position:relative;height:22px}
+.stem.span3::before{display:none}
+.stem.span3 svg{display:block}
+.stem.span3 path{fill:none;stroke:#c99a84;stroke-width:2}
+.stem::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px solid #c99a84}
+.hub{padding:18px 20px 20px;background:var(--soft);border-color:transparent}
+.hub-title{display:flex;align-items:baseline;gap:14px;margin-bottom:14px}
+.hub-title h3{font-size:18px;color:var(--deep);letter-spacing:-.03em}
+.hub-title span{font-size:13px;color:var(--muted)}
+.branches{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.branches>li{padding:16px 18px;height:132px;display:flex;flex-direction:column;gap:8px}
+.branches strong{font-size:17px;letter-spacing:-.03em}
+.branches p{font-size:14px;line-height:1.5;color:var(--muted)}
+.branches .pills{margin-top:auto}
+.branches .pills li{padding:1px 10px;font-size:13px}
+
+/* 9. 작성 기준 표 */
+.mapping{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.mapping th,.mapping td{text-align:left;vertical-align:middle;padding:0 24px;height:78px;border-bottom:1px solid var(--line);font-size:16px;line-height:1.6}
+.mapping thead th{white-space:nowrap;height:48px;background:var(--soft);color:var(--deep);font-size:14px;font-weight:750}
+.mapping tbody tr:last-child th,.mapping tbody tr:last-child td{border-bottom:0}
+.mapping tbody th{width:210px;font-size:17px;font-weight:780}
+.mapping td.terms{width:250px}
+.mapping td.terms .pills{flex-wrap:nowrap}
+
+/* 10. 경계 */
+.bounds{display:grid;grid-template-columns:1fr 1fr;gap:20px;height:214px}
+.bounds .card{padding:28px 30px}
+.bounds h3{font-size:21px;letter-spacing:-.035em;color:var(--deep);margin-bottom:14px}
+.bounds p{font-size:17px;line-height:1.75}
+.example{margin-top:20px;height:206px;padding:26px 30px;background:var(--soft);border-color:transparent;display:grid;grid-template-columns:auto 1fr;gap:10px 28px;align-content:center}
+.example .label{background:#fff;align-self:start;margin-top:2px}
+.example h3{font-size:20px;letter-spacing:-.03em}
+.example p{grid-column:2;font-size:17px;line-height:1.7;color:var(--muted)}
+
+/* 11. 사전 과제 기준 */
+.pa{display:grid;grid-template-rows:auto 1fr;gap:22px}
+.pa-col{display:grid;grid-template-rows:30px auto;gap:12px;min-height:0}
+.pa-col:last-child{grid-template-rows:30px 1fr}
+.pa-crit{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pa-crit li{display:flex;align-items:center;gap:14px;height:64px;padding:0 24px}
+.pa-crit .num{font-size:13px;font-weight:750;color:var(--copper)}
+.pa-crit strong{font-size:19px;letter-spacing:-.03em}
+.pa-tasks{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;min-height:0}
+.pa-task{display:flex;flex-direction:column;gap:8px;padding:22px 22px}
+.pa-task .meta{font-size:12.5px;font-weight:700;color:var(--muted)}
+.pa-task h3{font-size:18px;letter-spacing:-.03em;color:var(--deep);margin-bottom:6px}
+.pa-task dl{display:grid;gap:10px}
+.pa-task dt{font-size:12.5px;font-weight:750;color:var(--copper);margin-bottom:2px}
+.pa-task dd{font-size:15px;line-height:1.55}
+.fit{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;height:180px}
+.fit li{padding:26px 26px;display:flex;flex-direction:column;gap:10px}
+.fit .num{font-size:14px;font-weight:750;color:var(--copper)}
+.fit strong{font-size:22px;letter-spacing:-.035em}
+.fit span{font-size:17px;line-height:1.6;color:var(--muted)}
+.tips{margin-top:20px;display:grid;grid-template-columns:1.4fr 1fr;gap:20px;height:240px}
+.tips .card{padding:26px 28px;background:var(--soft);border-color:transparent}
+.tips h3{font-size:18px;color:var(--deep);letter-spacing:-.03em;margin-bottom:12px}
+.tips p{font-size:16.5px;line-height:1.75}
+
+/* 12. 과제 예시 */
+.tasks{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.task{padding:22px 20px;display:flex;flex-direction:column}
+.task .meta{font-size:13px;color:var(--muted);font-weight:650}
+.task h3{margin:8px 0 14px;font-size:18px;line-height:1.4;letter-spacing:-.035em;min-height:50px}
+.task dl{display:flex;flex-direction:column;gap:16px}
+.task dt{font-size:13px;font-weight:750;color:var(--copper);margin-bottom:3px}
+.task dd{font-size:15px;line-height:1.65}
+
+/* 13. 완성 예시 */
+.wmeta{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
+.wmeta div{display:flex;align-items:baseline;gap:14px;padding:14px 22px;background:var(--soft);border-radius:12px}
+.wmeta dt{font-size:13px;font-weight:750;color:var(--copper)}
+.wmeta dd{font-size:16px;font-weight:700}
+.wgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;height:364px}
+.wgrid section{padding:20px 20px}
+.wgrid h4{display:flex;align-items:baseline;gap:8px;font-size:17px;letter-spacing:-.03em;color:var(--deep);padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.wgrid dl{display:flex;flex-direction:column;gap:16px}
+.wgrid dt{font-size:13px;font-weight:750;color:var(--copper);margin-bottom:3px}
+.wgrid dd{font-size:15px;line-height:1.65}
+
+/* 14. 양식 이미지 */
+.sheets{display:grid;grid-template-columns:820px 1fr;gap:24px;align-items:stretch;height:100%}
+.jdf{display:flex;flex-direction:column;gap:6px;padding:10px 28px}
+.jdf-head{display:flex;align-items:center;justify-content:space-between}
+.jdf-head h3{font-size:21px;font-weight:820;letter-spacing:-.04em}
+.hl-tag{position:absolute;right:72px;top:104px;padding:7px 20px;border:1.5px solid var(--deep);border-radius:999px;color:var(--deep);font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.jdf-meta{display:grid;grid-template-columns:.8fr 1.1fr 1.5fr 1fr;gap:8px}
+.jdf-meta div{display:flex;flex-direction:column;gap:3px}
+.jdf dt{font-size:12px;font-weight:750;color:var(--copper);letter-spacing:-.01em}
+.jdf-meta dd{padding:3px 9px;border:1px solid var(--line);border-radius:6px;font-size:13px;white-space:nowrap}
+.jdf-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"m p" "r w" "r l";gap:5px 24px;align-items:start}
+.jdf-grid h4{padding-bottom:3px;margin-bottom:4px;border-bottom:1px solid var(--line);font-size:15px;font-weight:800;letter-spacing:-.03em}
+.jdf-grid dl{display:grid;gap:4px}
+.jdf-col{display:flex;flex-direction:column;gap:11px}
+.jdf-inline dl div,.jdf-grid dl div.inl{display:flex;align-items:baseline;gap:8px}
+.jdf-inline dt,.jdf-grid dl div.inl dt{flex:none}
+.jdf-legend{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--muted)}
+.jdf-legend i{width:22px;height:13px;border-radius:4px;background:#e3eef8}
+.jdf-grid .hl{background:#e3eef8;border-radius:8px;padding:2px 10px 3px;margin:0 -10px}
+.jdf-grid section.hl{padding:5px 10px 6px}
+.jdf-grid dd{font-size:13px;line-height:1.45;color:var(--ink)}
+.sheets figure{display:flex;flex-direction:column;gap:10px}
+.sheets figcaption{font-size:14px;font-weight:750;color:var(--deep)}
+.sheets img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);border-radius:12px;background:#fff}
+.sheet-note{display:flex;flex-direction:column;justify-content:center;padding:28px 30px;background:var(--soft);border-color:transparent}
+.sheet-note .dd-list{gap:14px;font-size:16.5px;line-height:1.65}
+
+/* 15. 수강 안내 */
+.guide{display:grid;grid-template-columns:1.75fr 1fr;gap:24px}
+.guide dl{padding:6px 30px;display:flex;flex-direction:column;justify-content:center}
+.guide dl div{display:grid;grid-template-columns:100px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.guide dl div:last-child{border-bottom:0}
+.guide dt{font-size:14px;font-weight:750;color:var(--copper);padding-top:1px}
+.guide dd{font-size:16px;line-height:1.6}
+.pending{padding:30px 30px;background:var(--soft);border-color:transparent}
+.pending h3{font-size:19px;color:var(--deep);letter-spacing:-.03em;margin-bottom:18px}
+.pending li{position:relative;padding:12px 0 12px 20px;border-bottom:1px solid #e6d6c8;font-size:16px}
+.pending li:last-child{border-bottom:0}
+.pending li::before{content:"";position:absolute;left:2px;top:22px;width:7px;height:7px;border-radius:50%;background:var(--copper)}
+
+/* 발표 모드와 이동 버튼 */
+.deck-ctrl{position:fixed;right:20px;bottom:20px;z-index:1000;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(48,33,28,.88);color:#fff;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+.deck-ctrl button{display:flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:transparent;color:#fff;cursor:pointer}
+.deck-ctrl button:hover{background:rgba(255,255,255,.16)}
+.deck-ctrl button:disabled{opacity:.3;cursor:default;background:transparent}
+.deck-ctrl svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.deck-ctrl .deck-num{min-width:58px;text-align:center;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.deck-ctrl .deck-sep{width:1px;height:18px;margin:0 3px;background:rgba(255,255,255,.25)}
+body.is-present{background:#000;padding:0;display:block;overflow:hidden;height:100vh}
+body.is-present .slide{display:none;position:fixed;left:50%;top:50%;margin:0;box-shadow:none;zoom:1;transform:translate(-50%,-50%) scale(var(--deck-scale,1))}
+body.is-present .slide.is-active{display:block}
+body.is-present .slide.back.is-active{display:flex}
+body.is-present .deck-ctrl{opacity:.25}
+body.is-present .deck-ctrl:hover{opacity:1}
+
+@page{size:13.333in 7.5in;margin:0}
+@media print{
+  body{background:none;padding:0;display:block}
+  .slide{zoom:1;box-shadow:none;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .deck-ctrl{display:none}
+}
+
+/* 루프의 구성 (2일차 intro_2nd 41장에서 옮김) */
+.lp{position:relative;width:1136px;height:440px}
+.lp svg{position:absolute;left:0;top:0;overflow:visible}
+.lp .lp-con .el{position:relative}
+.lp-side{z-index:1}
+.lp .lp-dots{position:absolute;left:0;top:0;z-index:2;overflow:visible;pointer-events:none}
+.lp-wheel{position:absolute;left:0;top:0;width:1136px;height:440px;transform-origin:492px 220px;transform:translateX(-61.2px) scale(.9)}
+.lp .bg{fill:var(--soft);stroke:var(--line);stroke-width:1.5}
+.lp .el path{fill:none;stroke:var(--deep);stroke-width:2;stroke-linejoin:round}
+.lp .el .d{fill:var(--deep)}
+.lp .ring{fill:none;stroke:var(--deep);stroke-width:3;stroke-dasharray:0 9;stroke-linecap:round}
+.lp line{stroke:var(--deep);stroke-width:1.5;stroke-dasharray:4 5;opacity:.35}
+.lp .llm{position:absolute;width:156px;height:156px;border-radius:50%;background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 10px #fff}
+.lp .llm strong{font-size:36px;font-weight:900;letter-spacing:-1px;line-height:1}
+.lp .llm span{margin-top:8px;font-size:14px;font-weight:700;color:rgba(255,255,255,.75)}
+.lp .nd{position:absolute;width:112px;height:112px;border-radius:50%;background:var(--deep);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.lp .nd b{font-size:14px;font-weight:900;opacity:.7;line-height:1}
+.lp .nd strong{margin-top:3px;font-size:18px;font-weight:850;letter-spacing:-.4px;line-height:1.1}
+.lp .nd span{margin-top:3px;font-size:14px;font-weight:700;color:#f3e3d8;line-height:1.1}
+.lp-side{position:absolute;right:0;top:0;width:560px;height:440px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.lp-side .tag{align-self:flex-start;background:var(--deep);color:#fff8ef;font-size:14px;font-weight:800;padding:5px 15px;border-radius:999px;margin-bottom:4px}
+.lp-side .c{display:flex;align-items:center;gap:18px;padding:20px 24px;background:#fff;border:1.5px solid var(--deep);border-radius:16px}
+.lp-side .c>i{font-style:normal;flex:none;width:40px;height:40px;border-radius:50%;background:var(--deep);color:#fff;font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.lp-side b{display:block;font-size:21px;font-weight:800;color:var(--ink);letter-spacing:-.5px}
+.lp-side span{display:block;margin-top:4px;font-size:15.5px;font-weight:700;color:var(--muted)}
+.lp-side em{display:block;margin-top:6px;font-style:normal;font-size:14px;font-weight:600;color:var(--copper)}
+.lp-side .mid{margin:0;text-align:center;font-size:14px;font-weight:800;color:var(--copper)}
+
+/* 표지: IGM 발표 자료(20261207) 표지의 건물 그림과 배치를 옮김 */
+.cover.igmc{background:#fff;color:#1a1a1a}
+.igmc .ic-logo{position:absolute;left:76px;top:110px;height:45px;width:auto}
+.igmc h1{position:absolute;left:76px;top:196px;font-size:54px;line-height:1.2;font-weight:800;letter-spacing:-.045em;color:#1a1a1a}
+.igmc .ic-en{position:absolute;left:78px;top:340px;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:21px;color:#6f7880}
+.igmc .ic-sub{position:absolute;left:76px;top:434px;font-size:21px;font-weight:500;line-height:1.5;letter-spacing:-.01em;color:#6f7880}
+.igmc .ic-bar{position:absolute;left:76px;top:528px;width:39px;height:4px;background:#00a5e6}
+.igmc .ic-art{position:absolute;left:600px;top:40px;width:660px;height:660px}
+.igmc .ic-art svg{width:100%;height:100%;display:block}
+.igmc .ic-by{position:absolute;left:76px;top:574px;display:flex;flex-direction:column;gap:14px}
+.igmc .ic-by span{font-size:20px;font-weight:700;color:#1a1a1a}
+.igmc .ic-foot{position:absolute;left:77px;top:380px;font-size:20px;font-weight:600;color:#4b5258;letter-spacing:-.02em}
+.igmc .ic-by .ic-date{font-size:14px;font-weight:600;letter-spacing:.08em;color:#0784c6}
+
+/* 표지 건물 그림 스타일 (IGM 20261207 표지에서 옮김, 애니메이션은 끝난 상태로 고정) */
+.igmc .ic-art .ca-bd{fill: none; stroke: #2e2a27; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1;}
+.igmc .ic-art .ca-bd-o{stroke-width: 1.05;}
+.igmc .ic-art .ca-bd-d{stroke-width: .7;}
+.igmc .ic-art .ca-bd-h{stroke-width: .5; stroke: #6d6762;}
+.igmc .ic-art .ca-bd-f{fill: #2e2a27; opacity: 0;}
+.igmc .ic-art .ca-bd-c{fill: none; stroke: #2e2a27; stroke-width: .7; opacity: 0;}
+.igmc .ic-art .igm-f{opacity: 0;}
+.igmc .ic-art .igm-f-mass{fill: url(#igm-mass);}
+.igmc .ic-art .igm-f-thick{fill: #4f555e;}
+.igmc .ic-art .igm-f-tower{fill: #3a3f46;}
+.igmc .ic-art .igm-f-beam{fill: #4b3e34;}
+.igmc .ic-art .igm-f-glass{fill: #c9d5e1;}
+.igmc .ic-art .igm-f-glass2{fill: url(#igm-glass);}
+.igmc .ic-art .igm-f-win{fill: #8a8580;}
+.igmc .ic-art .igm-f-shutter{fill: #fffbf2;}
+.igmc .ic-art .igm-f-cap{fill: #b9b8b4;}
+.igmc .ic-art .igm-f-board{fill: #dcdbd7;}
+.igmc .ic-art .igm-f-stone{fill: #878a8e;}
+.igmc .ic-art .igm-f-post{fill: #e4e2de;}
+.igmc .ic-art .igm-f-open{fill: #66625e;}
+.igmc .ic-art .igm-f-gwin{fill: #6a6e75;}
+.igmc .ic-art .igm-f-pier{fill: #474b51;}
+.igmc .ic-art .igm-f-wood{fill: #6e5440;}
+.igmc .ic-art .igm-f-lcream{fill: #efe2c9;}
+.igmc .ic-art .igm-f-wood2{fill: #8a6a4c;}
+.igmc .ic-art .igm-f-wall{fill: #a3a4a6;}
+.igmc .ic-art .ca-igm .ca-bd-k{stroke-width: .5; stroke: #2e3033;}
+.igmc .ic-art .ca-igm .ca-bd-s{stroke-width: .45; stroke: #7a7f86; opacity: .6;}
+.igmc .ic-art .ca-igm .ca-bd-j{stroke-width: .5; stroke: #b9ad9c;}
+.igmc .ic-art .ca-igm .ca-bd-sj{stroke-width: .55; stroke: #4f5154;}
+.igmc .ic-art .igm-lt{opacity: 0;}
+.igmc .ic-art .igm-glow{fill: url(#igm-glow);}
+.igmc .ic-art .igm-core{fill: #fff7e4;}
+.igmc .ic-art .igm-wash{fill: url(#igm-wash);}
+.igmc .ic-art .igm-pool{fill: url(#igm-pool);}
+.igmc .ic-art .igm-spill{fill: url(#igm-spill);}
+.igmc .ic-art .igm-lobby{fill: url(#igm-lobby);}
+.igmc .ic-art .igm-band{fill: url(#igm-band);}
+.igmc .ic-art .igm-fan{fill: url(#igm-fan);}
+.igmc .ic-art .igm-arch{fill: url(#igm-arch);}
+.igmc .ic-art .igm-f-ww0{fill: rgba(242, 196, 126, .12);}
+.igmc .ic-art .igm-f-ww1{fill: rgba(242, 196, 126, .06);}
+.igmc .ic-art .igm-f-ww2{fill: rgba(242, 196, 126, .07);}
+.igmc .ic-art .igm-f-glassd{fill: #8a94a1;}
+.igmc .ic-art .igm-f-doorgl{fill: #f2d7a4;}
+.igmc .ic-art .igm-f-gstone{fill: url(#igm-gstone);}
+.igmc .ic-art .igm-f-wshade{fill: #4b4f55;}
+.igmc .ic-art .igm-f-edge{fill: #dcdddd;}
+.igmc .ic-art .igm-f-sof1{fill: #eceae6;}
+.igmc .ic-art .igm-f-sof2{fill: #e2ddd5;}
+.igmc .ic-art .igm-f-bwin{fill: #6e7b8a;}
+.igmc .ic-art .igm-cream{fill: #f7ead0;}
+.igmc .ic-art .igm-under{fill: #f2cc8e;}
+.igmc .ic-art .igm-upwash{fill: url(#igm-up);}
+.igmc .ic-art .igm-soffit{fill: #f2cf95;}
+.igmc .ic-art .igm-sign text{fill: #edd9a6; stroke: #5d4c2e; stroke-width: .35; paint-order: stroke; font-family: Pretendard, 'Pretendard Variable', sans-serif;}
+.igmc .ic-art{left: 600px; top: 40px; width: 660px; height: 660px;}
+.igmc .ic-art svg{width: 100%; height: 100%; overflow: visible;}
+.igmc .ic-art .ca-pp{fill: #fff; opacity: 0;}
+.igmc .ic-art .ca-ground{stroke: #bdb8b2;}
+.igmc .ic-art .ca-ln, .igmc .ic-art .ca-ring{fill: none; stroke: #1c1c1c; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1;}
+.igmc .ic-art .ca-shoe{fill: #1c1c1c; fill-opacity: 0;}
+.igmc .ic-art .ca-limb, .igmc .ic-art .ca-limb-pp{fill: none; stroke-linecap: butt; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1;}
+.igmc .ic-art .ca-limb{stroke: #1c1c1c;}
+.igmc .ic-art .ca-limb-pp{stroke: #fff;}
+.igmc .ic-art .ca-ring{stroke-width: 1.2;}
+.igmc .ic-art .ca-ring-front.ca-ring-p{stroke-width: 1.8; stroke: #1c1c1c;}
+.igmc .ic-art .ca-ring-front.ca-ring-a{stroke: #5f5a55; stroke-width: 1.5;}
+.igmc .ic-art .ca-ring-back{stroke: #aaa49d; stroke-width: 1.2;}
+.igmc .ic-art .ca-ring-front{stroke: #1c1c1c;}
+.igmc .ic-art .ca-shadow{fill: #1c1c1c; opacity: 0;}
+.igmc .ic-art .ca-hair{fill: #1c1c1c; opacity: 0;}
+.igmc .ic-art .ca-fl{fill: none; stroke: #1c1c1c; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1;}
+.igmc .ic-art .ca-brush{fill: #1c1c1c;}
+.igmc .ic-art .ca-mk{fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1;}
+.igmc .ic-art .ca-sil{fill: #fff;}
+.igmc .ic-art .ca-mk-all{fill: #fff; opacity: 0;}
+.igmc .ic-art .ca-ag-pp{fill: #fff;}
+.igmc .ic-art .ca-fig{stroke-width: 2.42;}
+.igmc .ic-art .ca-blot{fill: #1c1c1c; opacity: 0;}
+.igmc .ic-art .ca-part{fill: none; stroke: #fff; stroke-width: 1.05; stroke-linecap: round; opacity: 0;}
+.igmc .ic-art .ca-part.thin{stroke-width: .6;}
+.igmc .ic-art .ca-glow{opacity: 0;}
+.igmc .ic-art .ca-node{opacity: 0;}
+.igmc .ic-art .ca-ag{fill: #00a5e6;}
+.igmc .ic-art .ca-ag-h{fill: #00a5e6; opacity: .14;}
+.igmc .ic-art .ca-nodes-back{opacity: .5;}
+.igmc .ic-art .ca-ag-ring{fill: none; stroke: #00a5e6; stroke-width: 1.2;}
+.igmc .ic-art .ca-ag-glow{opacity: .9;}
+.igmc .ic-art .ca-pe-c{fill: #1c1c1c;}
+.igmc .ic-art .ca-hand-ag{opacity: 0;}
+.igmc .ic-art .ca-pe{fill: #fff; stroke: #1c1c1c; stroke-width: 2.3;}
+.igmc .ic-art .ca-ag-fl, .igmc .ic-art .ca-ag-wave, .igmc .ic-art .ca-ag-ring, .igmc .ic-art .ca-ag-glow, .igmc .ic-art .ca-ag-shd{transform-box: fill-box; transform-origin: center;}
+.igmc .ic-art .ca-ag-fl{transform-box: view-box;}
+.igmc .ic-art .ca-ag-shd{fill: #1c1c1c; opacity: .16;}
+.igmc .ic-art .ca-ag-wave{fill: none; stroke: #00a5e6; stroke-width: 1; opacity: 0;}
+.igmc .ic-art .ca-bd,.igmc .ic-art .ca-ln,.igmc .ic-art .ca-ring,.igmc .ic-art .ca-fl,.igmc .ic-art .ca-mk,.igmc .ic-art .ca-limb,.igmc .ic-art .ca-limb-pp{stroke-dashoffset:0}
+.igmc .ic-art .ca-bd-f,.igmc .ic-art .ca-bd-c{opacity:.88}
+.igmc .ic-art .igm-f,.igmc .ic-art .igm-lt{opacity:var(--o,1)}
+.igmc .ic-art .ca-glow{opacity:.45}
+.igmc .ic-art{left:600px;top:40px;width:660px;height:660px}
+.igmc .ic-art svg{overflow:visible}
+
+/* 뒷표지: 흰 바탕 (표지와 맞춤) */
+.slide.back{background:#fff;color:#1a1a1a}
+.slide.back p{color:#6f7880}
+.slide.back h2{color:#1a1a1a}
+.slide.back .en{color:#6f7880}
+.slide.back .back-logo{align-self:flex-start;height:45px;width:auto;margin-bottom:44px}
+
+/* 심화 과제 한 장 (2026-12-09) */
+.hw{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.hw-link{position:absolute;left:0;top:0;width:1136px;height:440px;overflow:visible;pointer-events:none}
+.hw-link path{fill:none;stroke:#c99a84;stroke-width:1.5;stroke-dasharray:4 4}
+.hw-link circle{fill:#c99a84}
+.hw-col{display:flex;flex-direction:column;gap:12px;min-height:0}
+.hw-steps{display:grid;grid-template-rows:repeat(3,1fr);gap:12px;flex:1}
+.hw-steps li{display:flex;align-items:center;gap:20px;padding:0 26px}
+.hw-steps .num{flex:none;font-size:15px;font-weight:750;color:var(--copper);font-variant-numeric:tabular-nums}
+.hw-steps strong{display:block;margin-bottom:4px;font-size:19px;letter-spacing:-.03em}
+.hw-bul{font-size:15.5px;line-height:1.6;color:var(--muted)}
+.hw-bul li{position:relative;padding-left:14px}
+.hw-bul li::before{content:"";position:absolute;left:2px;top:.72em;width:4px;height:4px;border-radius:50%;background:var(--copper)}
+.hw-rec{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:18px 28px 16px;background:var(--soft);border-color:transparent}
+.hw-list li{display:grid;grid-template-columns:118px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5}
+.hw-list li div{display:flex;flex-direction:column;gap:3px}
+.hw-list em{font-style:normal;font-size:14px;font-weight:650;color:var(--copper)}
+.hw-note{font-size:12.5px;color:var(--muted)}
+.hw-list li:first-child{padding-top:0}
+.hw-list b{color:var(--deep);font-weight:750}
+.hw-ex{display:flex;flex-direction:column;gap:8px;padding:14px 18px;background:#fff;border-radius:12px;font-size:15.5px;font-weight:650}
+.hw-ex .label{align-self:flex-start}
+
+/* 아젠다 (2026-12-09) */
+.agenda{display:grid;grid-template-rows:repeat(6,1fr);gap:12px;height:100%}
+.agenda li{display:grid;grid-template-columns:72px 220px 1fr 90px;align-items:center;padding:0 32px}
+.agenda .num{font-size:22px;font-weight:800;color:var(--copper);font-variant-numeric:tabular-nums}
+.agenda strong{font-size:24px;letter-spacing:-.03em}
+.agenda .ag-desc{font-size:17px;color:var(--muted)}
+.agenda .ag-pg{justify-self:end;font-size:15px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* 목차 내비(왼쪽)와 과정 단계(오른쪽), 2026-12-09 */
+.steps{position:absolute;right:72px;top:56px;display:flex;align-items:center;height:30px;margin:0;padding:0;list-style:none}
+.steps li{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:#b39b8e;letter-spacing:-.01em}
+.steps li+li::before{content:"";width:20px;height:1px;background:#d9c7bc;margin:0 10px}
+.steps i{width:9px;height:9px;border-radius:50%;border:1.5px solid #c9b2a5;background:#fff}
+.steps li.on{color:var(--deep)}
+.steps li.on i{background:var(--deep);border-color:var(--deep)}
+
+/* 수료 후 남는 것 (2026-12-09) */
+.takeaway{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;height:100%;margin:0;padding:0;list-style:none}
+.takeaway>li{display:flex;flex-direction:column;padding:34px 32px}
+.takeaway .num{font-size:22px;font-weight:800;color:var(--copper);font-variant-numeric:tabular-nums}
+.takeaway strong{margin-top:18px;font-size:26px;letter-spacing:-.03em}
+.takeaway p{margin:14px 0 0;font-size:17px;line-height:1.6;color:var(--muted)}
+.tk-list{margin:auto 0 0;padding:20px 0 0;list-style:none;border-top:1px solid var(--line)}
+.tk-list li{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:17px;font-weight:700}
+.tk-list li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--copper);flex:none}
+
+/* 다섯 색 검토 반영 (2026-12-09) */
+.guide.solo{grid-template-columns:1fr}
+.guide.solo dl{justify-content:flex-start;padding:14px 36px}
+.guide.solo dl div{grid-template-columns:120px 1fr;padding:22px 0}
+.guide.solo dd{font-size:17px}
+.tk-top{display:flex;align-items:center;justify-content:space-between}
+.tk-day{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:var(--soft);font-size:12.5px;font-style:normal;font-weight:750;color:var(--deep)}
+.takeaway p{font-size:17.5px}
+.pa-task{gap:10px;padding:24px 22px}
+.pa-task h3{font-size:19px}
+.pa-task dl{gap:16px}
+.pa-task dd{font-size:15.5px}
+.back{padding:0 76px}
+
+.guide.solo dl{display:grid;grid-template-columns:1fr;grid-auto-rows:auto;align-content:stretch;height:100%;padding:6px 36px}
+.guide.solo dl div{align-items:center;padding:0}
+.guide.solo dt{padding-top:0}
+.guide.solo .dd-list{gap:4px;font-size:17px;line-height:1.55}
+.takeaway strong{margin-top:22px;font-size:27px}
+.takeaway p{margin-top:16px;font-size:18px}
+.tk-list li{padding:9px 0;font-size:18px}
+
+.phases li{width:96px}
+
+/* 소제목 높이 통일 (2026-12-09) */
+.vcap{height:30px;flex:none;align-self:start}
+.branches>li{height:138px}
+
+/* ===== 사전 과제 안내(앞 6장)와 백업 구분 장 ===== */
+.as a{color:var(--copper);font-weight:750;text-underline-offset:3px}
+.as h3{margin:0}
+.as .body{top:176px;bottom:72px}
+.as-brief{display:flex;flex-direction:column;gap:16px}
+.as .body.as-brief{top:164px;bottom:66px}
+.as-lead{font-size:20px;line-height:1.5;letter-spacing:-.02em}
+.as-lead b{color:var(--deep)}
+.as-tasks{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:20px;min-height:0}
+.as-tasks article{display:flex;flex-direction:column;justify-content:center;padding:0 28px}
+.as-tasks h3{font-size:24px;letter-spacing:-.035em;color:var(--deep)}
+.as-tasks p{margin:6px 0 10px;font-size:18px;line-height:1.45;letter-spacing:-.015em}
+.as-tasks .dd-list{gap:5px;font-size:18px;line-height:1.45;letter-spacing:-.015em}
+.as-refs{flex:none;padding:14px 28px 16px;background:var(--soft);border-color:transparent}
+.as-refs h3{margin-bottom:8px;font-size:18px;letter-spacing:-.03em;color:var(--deep)}
+.as-refs ul{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:0 20px}
+.as-refs li{display:flex;flex-direction:column;gap:1px;font-size:15px;line-height:1.45;letter-spacing:-.02em}
+.as-refs li a{align-self:flex-start;font-size:15.5px}
+.as-refs li b{display:flex;align-items:center;gap:8px;min-height:26px;white-space:nowrap}
+.as-refs li a.as-pill{align-self:auto;padding:2px 11px;border-radius:999px;background:var(--deep);color:#fff8ef;font-size:13px;font-weight:750;line-height:1.55;text-decoration:none}
+.as-refs li a.as-pill:hover{background:var(--copper)}
+.as-refs span{font-size:14px;color:var(--muted)}
+.as-two{display:grid;grid-template-columns:432px 1fr;gap:28px}
+.as-two.half{grid-template-columns:1fr 1fr}
+.as-steps{display:grid;grid-auto-rows:1fr;gap:12px}
+.as-steps li{display:flex;align-items:center;gap:18px;padding:0 24px}
+.as-steps .num{flex:none;font-size:15px;font-weight:750;color:var(--copper);font-variant-numeric:tabular-nums}
+.as-steps strong{display:block;margin-bottom:3px;font-size:19px;letter-spacing:-.03em}
+.as-steps p{font-size:15.5px;line-height:1.55;color:var(--muted)}
+.as-right{display:flex;flex-direction:column;gap:10px;min-height:0}
+.as-right .vcap small{font-size:14px;font-weight:500;letter-spacing:0;color:var(--muted)}
+.as-table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;font-size:15.5px}
+.as-table th,.as-table td{height:37px;padding:0 8px;border-bottom:1px solid var(--line);text-align:center;line-height:1.35}
+.as-table thead th{background:var(--soft);color:var(--deep);font-size:14px;font-weight:750}
+.as-table th:first-child,.as-table td:first-child{padding-left:20px;text-align:left}
+.as-table tr.ex td{color:var(--muted)}
+.as-table tbody:last-child tr:last-child>*{border-bottom:0}
+.as-gate{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;margin-top:6px;padding:0 24px;border-radius:16px;background:var(--deep);color:#fff8ef}
+.as-gate h3{font-size:18px;letter-spacing:-.03em}
+.as-gate h3 span{margin-left:4px;font-size:14.5px;font-weight:500;color:#ffe9dc}
+.as-gate ul{display:grid;gap:6px}
+.as-gate li{display:flex;align-items:center;gap:11px;font-size:16px}
+.as-gate li::before{content:"";flex:none;width:15px;height:15px;border:1.5px solid #ffe9dc;border-radius:4px}
+.as-qs{flex:1;display:grid;grid-auto-rows:1fr;overflow:hidden}
+.as-qs div{display:grid;grid-template-columns:104px 1fr;align-items:center;gap:14px;padding:0 22px}
+.as-qs div+div{border-top:1px solid var(--line)}
+.as-qs dt{font-size:14.5px;font-weight:750;color:var(--copper)}
+.as-qs dd{font-size:15.5px}
+.as-qs .hl{background:#e3eef8}
+.as-qs .hl dd{font-size:14.5px}
+.as-keep{font-size:15px}
+.as-keep b{color:var(--deep)}
+/* 4쪽과 6쪽: axroasting.com의 업무 채점표, 에이전트 직무기술서와 같은 색과 모양 */
+.bp{border:1.5px solid #2b6490;border-radius:2px;background:#fff;color:#15242f;letter-spacing:-.03em}
+.as i{font-style:normal}
+.dab{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.face{position:relative}
+.face svg{display:block;width:100%;border:1px solid #1d4f78}
+.face img{position:absolute;left:50%;top:3%;height:94%;transform:translateX(-50%)}
+.slot{position:absolute;width:26px;height:5px;border:1px solid #1d4f78;border-radius:3px}
+.as .body.as-form,.as .body.as-rub{top:158px;bottom:62px}
+.jd{display:grid;grid-template-columns:1fr 262px;grid-template-rows:112px 1fr;gap:8px 16px;height:100%;padding:12px 22px 14px}
+.jd-top{display:grid;grid-template-rows:32px 38px 24px;gap:9px}
+.jd .nm{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid #8fb1cc;font-size:14px;font-weight:600;color:#1d4f78}
+.jd .nm b{font-size:21px;font-weight:800;letter-spacing:-.045em;color:#15304a}
+.jd .nm small{margin-left:auto;font-size:14px;letter-spacing:0;color:#35536c}
+.jd .flds{display:grid;grid-template-columns:auto 1fr auto 1.9fr auto .55fr;align-items:center;gap:10px}
+.jd .flds b,.jd .crit b{font-size:16px;font-weight:800;color:#15304a;letter-spacing:-.045em}
+.jd .flds i{height:36px;border:1.5px solid #5f8fb3}
+.jd .crit{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:#15304a}
+.jd .crit span{display:flex;align-items:center;gap:6px}
+.jd .crit i{width:18px;height:18px;border:1.5px solid #2b6490;border-radius:50%}
+.jd .crit u{width:30px;height:17px;border-bottom:1.5px solid #2b6490;text-decoration:none}
+.idc{position:relative;display:grid;grid-template-columns:110px 1fr;align-items:center;gap:10px;padding:0 9px;border:1.5px solid #a87812;border-radius:5px;background:#fbeecb;color:#35536c;font-size:14px;line-height:1.4}
+.idc .slot{right:12px;top:8px}
+.idc small,.idc b,.idc span{display:block;font-size:14px}
+.idc small{font-weight:600}
+.idc b{font-size:16px;font-weight:800;color:#6d8294}
+.wells{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:22px 1fr 22px 1fr;gap:6px 12px;min-height:0}
+.wells h3{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:800;letter-spacing:-.045em;color:#15304a}
+.wells h3::before{content:"";width:14px;height:14px;border:1.5px solid #2b6490;border-radius:50%;background:var(--p)}
+.well{position:relative;display:flex;flex-direction:column;padding:8px 13px 11px;border:1.5px solid #2b6490;min-height:0}
+.well.key{border:3px solid #a87812;padding:6.5px 11.5px 9.5px}
+.well>*:not(.dab){position:relative}
+.well .dab path{fill:var(--p)}
+.well h4{display:flex;align-items:center;gap:6px;font-size:16.5px;font-weight:800;letter-spacing:-.045em}
+.well h4 i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#15242f;color:#fff;font-size:14px;letter-spacing:0}
+.well.key h4 i{color:#ecd197}
+.well h4 em{font-size:14px;font-style:normal;font-weight:600;letter-spacing:-.01em}
+.well p{min-height:38px;margin:2px 0 5px;font-size:13.5px;font-weight:500;line-height:1.4}
+.well .write{flex:1;border:1px solid rgba(21,36,47,.3);background:#fff}
+.as-rub{display:grid;grid-template-columns:212px 1fr;gap:20px;color:#15242f;letter-spacing:-.03em}
+.ask{display:flex;flex-direction:column;font-size:14.5px;line-height:1.5}
+.ask>b{margin:10px 0 4px;font-size:15px}
+.ask>i{min-height:39px;padding:7px 12px;border:1.5px solid #688296;border-radius:6px;background:#f9fbfc;font-size:16px}
+.ask>i.s{width:130px}
+.map{margin-top:auto;font-size:14px;color:#1a2f45}
+.map em{font-style:normal;color:#1d4f78}
+.map>div{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:88px;gap:4px;margin:4px 0}
+.map span{padding:6px 9px;border:1.5px solid #3f6b92;background:#fff;font-weight:600;color:#3a5066}
+.map .here{border-color:#a87a10;background:#e6c463;font-weight:800;color:#1a2f45}
+.map>div i{position:absolute;left:66.7%;top:78.6%;width:18px;height:18px;margin:-9px;border:3px solid #fff;border-radius:50%;background:#1a2f45;box-shadow:0 0 0 2px #1a2f45}
+.map .x{display:block;text-align:right}
+.sk{display:flex;flex-direction:column;justify-content:space-between;padding:8px 18px 12px}
+.sk .grid{display:grid;grid-template-columns:192px repeat(5,minmax(0,1fr));gap:4px 5px;font-size:13px;line-height:1.28}
+.sk .hd{align-self:end;text-align:center;font-size:14px;font-weight:700;color:#35536c}
+.sk .hd.first{text-align:left}
+.sk .hd b{font-size:20px;font-weight:800;letter-spacing:-.045em;color:#15304a}
+.sk .ax{grid-column:1/-1;display:flex;align-items:center;gap:10px;height:27px;padding:0 12px;border:1px solid #2b6490;background:#d6e4ef;font-size:13.5px;color:#35536c}
+.sk .ax b{font-size:16px;font-weight:800;color:#15304a}
+.sk .ax strong{color:#1d4f78}
+.sk .ax em{margin-left:auto;font-style:normal;font-weight:700;color:#15304a}
+.sk .ax em i{display:inline-block;width:36px;border-bottom:1.5px solid #2b6490;text-align:center;font-size:16px;font-weight:800;line-height:1.2;color:#1d4f78}
+.sk .rh{align-self:center;padding-left:6px;color:#35536c}
+.sk .rh b{display:block;font-size:15px;font-weight:800;color:#15304a}
+.sk .c{position:relative;display:grid;place-items:center;min-height:44px;padding:2px 5px;border:1px solid #2b6490;text-align:center;font-weight:500;color:#35536c}
+.sk .c p{position:relative}
+.sk .c small{display:block;font-size:13px;font-weight:700;color:#1d4f78}
+.sk .on{border-color:#a87812;font-weight:700;color:#15242f}
+.sk .on small{color:#15242f}
+.sk .on .dab path{fill:#ecc261}
+.sk .res{display:flex;align-items:center;gap:14px;height:70px;padding:0 10px;border:1.5px solid #a87812;background:#fbeecb}
+.sk .ph{position:relative;width:70px;padding:9px 4px 4px;border:1.5px solid #a87812;border-radius:4px;background:#fff}
+.sk .ph .slot{left:50%;top:2px;width:16px;height:4px;margin-left:-8px}
+.sk .res b{display:block;font-size:17px;font-weight:800;color:#15304a}
+.sk .res span{font-size:14px;color:#35536c}
+.bpx i{font-style:normal}
+.slide .body.bpx{top:158px;bottom:62px}
+.filled{grid-template-rows:106px 1fr;gap:5px 16px;padding:10px 22px 11px}
+.filled .jd-top{gap:6px}
+.filled .flds i{display:flex;align-items:center;padding:0 12px;font-size:15px}
+.filled .crit i{display:grid;place-items:center;font-size:12px;font-weight:900}
+.filled .crit i.ok{border-color:#ecc261;background:#ecc261}
+.filled .crit em{font-style:normal;font-weight:800;color:#1d4f78}
+.idc b.n{color:#15304a}
+.filled .wells{grid-template-rows:21px 1.04fr 21px 1fr;gap:4px 12px}
+.filled .well{padding:6px 10px 8px}
+.filled .well.key{padding:4.5px 8.5px 6.5px}
+.filled .well p{min-height:34px;margin:1px 0 4px;font-size:13px;line-height:1.3}
+.filled .write{padding:3px 8px;font-size:12.5px;font-weight:500;line-height:1.3}
+.as a.as-dl{position:absolute;right:72px;top:56px;display:inline-flex;align-items:center;height:30px;padding:0 18px;border-radius:999px;background:var(--deep);color:#fff8ef;font-size:14px;font-weight:700;letter-spacing:-.01em;text-decoration:none}
+.as a.as-dl:hover{background:var(--copper)}
+.as a.as-dl:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<section class="slide cover igmc" aria-label="사전 과제 안내 표지">
+  <img class="ic-logo" src="logo-igm.png" alt="IGM세계경영연구원">
+  <h1>에이전트 경영:<br>사전 과제 안내</h1>
+  <p class="ic-en" lang="en">Agent Delegation in Practice</p>
+  <p class="ic-sub">맡길 업무 하나를 정하고,<br>에이전트 직무기술서를 한 장으로 씁니다</p>
+  <div class="ic-bar" aria-hidden="true"></div>
+  <div class="ic-art" aria-hidden="true"><svg viewBox="0 0 660 660"><defs><clipPath id="ca-back" clipPathUnits="userSpaceOnUse"><rect x="0" y="-200" width="520" height="351"/></clipPath><clipPath id="ca-front" clipPathUnits="userSpaceOnUse"><rect x="0" y="151" width="520" height="400"/></clipPath><radialGradient id="ca-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#cfdff0"/><stop offset=".55" stop-color="#e3ecf6" stop-opacity=".7"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient><filter id="ca-ink" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="1" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0.45" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.12"/></filter></defs><circle class="ca-glow" cx="418" cy="306" r="285.6" fill="url(#ca-glow)"/><g><!-- igm-building:start --><defs><radialGradient id="igm-glow"><stop offset="0" stop-color="#ffd27e" stop-opacity=".95"/><stop offset=".45" stop-color="#f6b95a" stop-opacity=".5"/><stop offset="1" stop-color="#f6b95a" stop-opacity="0"/></radialGradient><radialGradient id="igm-pool" cy=".3" r=".7"><stop offset="0" stop-color="#f0b458" stop-opacity=".75"/><stop offset=".5" stop-color="#f0b458" stop-opacity=".3"/><stop offset="1" stop-color="#f0b458" stop-opacity="0"/></radialGradient><linearGradient id="igm-gstone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e8d8"/><stop offset="1" stop-color="#faf6ef"/></linearGradient><radialGradient id="igm-spill"><stop offset="0" stop-color="#ffd48a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd48a" stop-opacity="0"/></radialGradient><linearGradient id="igm-wash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></linearGradient><linearGradient id="igm-lobby" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6b4"/><stop offset="1" stop-color="#f0bd68"/></linearGradient><linearGradient id="igm-band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdc7bd"/><stop offset="1" stop-color="#c0b8ab"/></linearGradient><radialGradient id="igm-arch"><stop offset="0" stop-color="#fff0d2"/><stop offset=".35" stop-color="#f8e0b2" stop-opacity=".9"/><stop offset=".7" stop-color="#f0d3a0" stop-opacity=".4"/><stop offset="1" stop-color="#f3d39c" stop-opacity="0"/></radialGradient><linearGradient id="igm-fan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe2ad"/><stop offset="1" stop-color="#f7d9a0" stop-opacity="0"/></linearGradient><linearGradient id="igm-mass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#626b78"/><stop offset=".45" stop-color="#4e545d"/><stop offset=".8" stop-color="#4a5058"/><stop offset="1" stop-color="#8b847c"/></linearGradient><linearGradient id="igm-up" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e9b872" stop-opacity=".3"/><stop offset="1" stop-color="#e9b872" stop-opacity="0"/></linearGradient><linearGradient id="igm-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3d0dd"/><stop offset="1" stop-color="#dfe7ef"/></linearGradient><clipPath id="igm-wclip"><path d="M3.6 171.6 L320.6 171.6 L320.6 630.8 L3.6 630.8Z"/></clipPath></defs><path class="ca-sil" d="M98.8 468.6 L320.6 270.2 L320.6 503.1 L371 496.3 L371 595 L98.8 591.8Z"/><path class="ca-sil" d="M320.6 472.7 L320.6 133.5 L356.4 82 L526.6 216.1 L526.6 190.2 L547.9 175 L595 218.2 L602.8 577.4 L563.6 580.4 L563.6 501.2Z"/><path class="ca-sil" d="M125.7 449.9 L563.6 501.2 L563.6 580.4 L125.7 613.5Z"/><g class="igm-lights"><path class="igm-lt igm-spill" style="--d:2.80s;--o:.9" d="M300.4 599.4a168 22.4 0 1 0 336 0a168 22.4 0 1 0 -336 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.60s;--o:0.9;--b:0.61s" d="M155.2 472.5a15.2 5.7 0 1 0 30.5 0a15.2 5.7 0 1 0 -30.5 0Z"/><path class="igm-lt igm-wash" style="--d:2.65s;--o:0.35" d="M167.5 469.7 L173.5 469.7 L179 489.9 L161.9 489.9Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.68s;--o:0.9;--b:1.42s" d="M255.6 484.4a16.8 6.3 0 1 0 33.6 0a16.8 6.3 0 1 0 -33.6 0Z"/><path class="igm-lt igm-wash" style="--d:2.73s;--o:0.35" d="M269.1 481.6 L275.7 481.6 L281.8 501.8 L263 501.8Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.76s;--o:0.9;--b:2.01s" d="M328.4 493.1a17.9 6.7 0 1 0 35.8 0a17.9 6.7 0 1 0 -35.8 0Z"/><path class="igm-lt igm-wash" style="--d:2.81s;--o:0.35" d="M342.8 490.3 L349.8 490.3 L356.4 510.5 L336.2 510.5Z"/><path class="igm-lt igm-band" style="--d:2.35s;" d="M372.1 491.6 L530 510.1 L530 531.1 L372.1 531.1Z"/><path class="igm-lt igm-lobby" style="--d:2.40s;--o:.95" d="M372.1 531.1 L530 531.1 L530 575.9 L372.1 575.9Z"/><path class="igm-lt igm-cream" style="--d:2.42s;" d="M530 510.1 L563.6 514 L563.6 575.9 L530 575.9Z"/><path class="igm-lt igm-arch" style="--d:2.50s;" d="M375.4 504.9a14.6 25.4 0 1 0 29.1 0a14.6 25.4 0 1 0 -29.1 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.50s;--o:0.55;--b:2.36s" d="M376.6 494.8a13.4 4.5 0 1 0 26.9 0a13.4 4.5 0 1 0 -26.9 0Z"/><path class="igm-lt igm-arch" style="--d:2.56s;" d="M420.2 508.6a14.6 21.9 0 1 0 29.1 0a14.6 21.9 0 1 0 -29.1 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.56s;--o:0.55;--b:2.71s" d="M421.4 500.1a13.4 4.5 0 1 0 26.9 0a13.4 4.5 0 1 0 -26.9 0Z"/><path class="igm-lt igm-arch" style="--d:2.62s;" d="M456.1 511.5a14.6 19 0 1 0 29.1 0a14.6 19 0 1 0 -29.1 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.62s;--o:0.55;--b:3.00s" d="M457.2 504.3a13.4 4.5 0 1 0 26.9 0a13.4 4.5 0 1 0 -26.9 0Z"/><path class="igm-lt igm-arch" style="--d:2.68s;" d="M489.7 514.3a14.6 16.3 0 1 0 29.1 0a14.6 16.3 0 1 0 -29.1 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.68s;--o:0.55;--b:3.26s" d="M490.8 508.2a13.4 4.5 0 1 0 26.9 0a13.4 4.5 0 1 0 -26.9 0Z"/><path class="igm-lt igm-arch" style="--d:2.74s;" d="M517.7 516.6a14.6 14.1 0 1 0 29.1 0a14.6 14.1 0 1 0 -29.1 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.74s;--o:0.55;--b:3.48s" d="M518.8 511.5a13.4 4.5 0 1 0 26.9 0a13.4 4.5 0 1 0 -26.9 0Z"/></g><g class="ca-igm" filter="url(#ca-ink)"><path class="ca-bd ca-bd-o" pathLength="1" style="--d:0.10s" d="M112.2 592 L371 595 L611.8 576.8"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.12s" d="M112.2 614.5 L371 595"/><path class="ca-bd ca-bd-o" pathLength="1" style="--d:0.27s" d="M320.6 522.2 L194 533.6 L194 592.9 L371 595 L371 491.5"/><path class="igm-f igm-f-gstone" style="--d:0.64s" d="M194 533.6 L371 517.6 L371 595 L194 592.9Z"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.30s" d="M194 549.9 L371 521.3"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.32s" d="M194 560.6 L371 539.7"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.33s" d="M194 571.4 L371 558.1"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.24s" d="M194 582.2 L371 576.5"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.26s" d="M329.6 521.3 L329.6 528"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.27s" d="M296.1 524.4 L296.1 533.4"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.29s" d="M268.6 526.9 L268.6 537.8"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.30s" d="M245.4 528.9 L245.4 541.6"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.32s" d="M225.7 530.7 L225.7 544.7"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.33s" d="M208.8 532.2 L208.8 547.5"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.24s" d="M349.1 524.8 L349.1 542.3"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.26s" d="M312 530.8 L312 546.7"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.27s" d="M281.7 535.7 L281.7 550.3"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.29s" d="M256.5 539.8 L256.5 553.2"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.30s" d="M235.2 543.2 L235.2 555.8"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.32s" d="M216.9 546.2 L216.9 557.9"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.33s" d="M201.1 548.7 L201.1 559.8"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.24s" d="M329.6 544.6 L329.6 561.2"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.26s" d="M296.1 548.6 L296.1 563.7"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.27s" d="M268.6 551.8 L268.6 565.8"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.29s" d="M245.4 554.6 L245.4 567.5"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.30s" d="M225.7 556.9 L225.7 569"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.32s" d="M208.8 558.9 L208.8 570.3"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.33s" d="M349.1 559.8 L349.1 577.2"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.24s" d="M312 562.5 L312 578.4"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.26s" d="M281.7 564.8 L281.7 579.4"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.27s" d="M256.5 566.7 L256.5 580.2"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.29s" d="M235.2 568.3 L235.2 580.9"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.30s" d="M216.9 569.7 L216.9 581.4"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.32s" d="M201.1 570.9 L201.1 581.9"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.33s" d="M329.6 577.9 L329.6 594.5"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.24s" d="M296.1 578.9 L296.1 594.1"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.26s" d="M268.6 579.8 L268.6 593.8"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.27s" d="M245.4 580.5 L245.4 593.5"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.29s" d="M225.7 581.2 L225.7 593.3"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.30s" d="M208.8 581.7 L208.8 593.1"/><path class="igm-f igm-f-ww0" style="--d:0.67s" d="M194 535.6 L320.6 525.1 L320.6 526.8 L194 536.8Z"/><path class="igm-f igm-f-ww1" style="--d:0.68s" d="M194 536.8 L320.6 526.8 L320.6 528.5 L194 538Z"/><path class="igm-f igm-f-ww2" style="--d:0.59s" d="M194 538 L320.6 528.5 L320.6 530.2 L194 539.2Z"/><path class="igm-f igm-f-gwin" style="--d:0.60s" d="M204.1 536.7 L220.9 536.5 L220.9 560.2 L204.1 560.2Z"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.27s" d="M204.1 536.7 L220.9 536.5 L220.9 560.2 L204.1 560.2Z"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.29s" d="M205.8 538.4 L219.2 538.2 L219.2 558.6 L205.8 558.6Z"/><path class="igm-f igm-f-wshade" style="--d:0.65s" d="M205.8 538.4 L219.2 538.2 L219.2 540.6 L205.8 540.9Z"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.32s" d="M212.5 538.4 L212.5 558.6"/><path class="igm-f igm-f-gwin" style="--d:0.68s" d="M245.5 534.5 L270.2 534.3 L270.2 561.4 L245.5 561.4Z"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.24s" d="M245.5 534.5 L270.2 534.3 L270.2 561.4 L245.5 561.4Z"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.26s" d="M247.2 536.2 L268.5 535.9 L268.5 559.7 L247.2 559.7Z"/><path class="igm-f igm-f-wshade" style="--d:0.62s" d="M247.2 536.2 L268.5 535.9 L268.5 538.4 L247.2 538.6Z"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.29s" d="M257.8 536.2 L257.8 559.7"/><path class="igm-f igm-f-gwin" style="--d:0.65s" d="M303.8 530 L341.8 529.8 L341.8 562.5 L303.8 562.5Z"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.32s" d="M303.8 530 L341.8 529.8 L341.8 562.5 L303.8 562.5Z"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.33s" d="M305.4 531.7 L340.2 531.5 L340.2 560.8 L305.4 560.8Z"/><path class="igm-f igm-f-wshade" style="--d:0.59s" d="M305.4 531.7 L340.2 531.5 L340.2 533.9 L305.4 534.1Z"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.26s" d="M322.8 531.7 L322.8 560.8"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.27s" d="M98.8 542.2 L98.8 591.8"/><path class="igm-f igm-f-open" style="--d:0.64s" d="M147 540.1 L164.9 538.4 L164.9 592.6 L147 592.4Z"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.30s" d="M147 540.1 L164.9 538.4 L164.9 592.6 L147 592.4Z"/><path class="igm-f igm-f-shutter" style="--d:0.67s" d="M169.4 539 L195.1 537.8 L195.1 592.9 L169.4 592.6Z"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.33s" d="M169.4 539 L195.1 537.8 L195.1 592.9 L169.4 592.6Z"/><path class="igm-f igm-f-cap" style="--d:0.59s" d="M171.6 540.6 L192.9 540.1 L192.9 546.2 L171.6 546.8Z"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.26s" d="M171.6 540.6 L192.9 540.1 L192.9 546.2 L171.6 546.8Z"/><path class="ca-bd ca-bd-o" pathLength="1" style="--d:0.34s" d="M98.8 473.1 L320.6 274.6"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.36s" d="M98.8 468.6 L320.6 270.2"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.37s" d="M320.6 270.2 L320.6 274.6"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.39s" d="M261.8 322.8 L261.8 327.2"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.40s" d="M220.3 359.8 L220.3 364.3"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.31s" d="M189.6 387.4 L189.6 391.8"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.33s" d="M165.8 408.6 L165.8 413.1"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.34s" d="M146.9 425.5 L146.9 430"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.36s" d="M131.5 439.3 L131.5 443.8"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.37s" d="M118.8 450.7 L118.8 455.2"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.39s" d="M108 460.3 L108 464.8"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.40s" d="M98.8 468.6 L98.8 473.1"/><path class="ca-bd ca-bd-o" pathLength="1" style="--d:0.31s" d="M98.8 473.1 L98.8 542.2"/><path class="igm-f igm-f-glass" style="--d:0.74s" d="M320.6 276.3 L308.7 286.9 L308.7 316.1 L320.6 307.1Z"/><path class="igm-f igm-f-glass" style="--d:0.76s" d="M308.7 286.9 L287.3 306.1 L287.3 332.4 L308.7 316.1Z"/><path class="igm-f igm-f-glass" style="--d:0.77s" d="M287.3 306.1 L268.5 322.9 L268.5 346.7 L287.3 332.4Z"/><path class="igm-f igm-f-glass" style="--d:0.79s" d="M268.5 322.9 L251.9 337.8 L251.9 359.3 L268.5 346.7Z"/><path class="igm-f igm-f-glass" style="--d:0.80s" d="M251.9 337.8 L237.1 351 L237.1 370.5 L251.9 359.3Z"/><path class="igm-f igm-f-glass" style="--d:0.82s" d="M237.1 351 L223.8 362.9 L223.8 380.6 L237.1 370.5Z"/><path class="igm-f igm-f-glass" style="--d:0.73s" d="M223.8 362.9 L211.8 373.6 L211.8 389.7 L223.8 380.6Z"/><path class="igm-f igm-f-glass" style="--d:0.74s" d="M211.8 373.6 L201 383.3 L201 397.9 L211.8 389.7Z"/><path class="igm-f igm-f-glass" style="--d:0.76s" d="M201 383.3 L191.1 392.1 L191.1 405.4 L201 397.9Z"/><path class="igm-f igm-f-glass" style="--d:0.77s" d="M191.1 392.1 L182.1 400.2 L182.1 412.2 L191.1 405.4Z"/><path class="igm-f igm-f-glass" style="--d:0.79s" d="M182.1 400.2 L173.8 407.6 L173.8 418.5 L182.1 412.2Z"/><path class="igm-f igm-f-glass" style="--d:0.80s" d="M173.8 407.6 L166.2 414.4 L166.2 424.3 L173.8 418.5Z"/><path class="igm-f igm-f-glass" style="--d:0.82s" d="M166.2 414.4 L159.2 420.7 L159.2 429.7 L166.2 424.3Z"/><path class="igm-f igm-f-glass" style="--d:0.73s" d="M159.2 420.7 L152.7 426.5 L152.7 434.6 L159.2 429.7Z"/><path class="igm-f igm-f-glass" style="--d:0.74s" d="M152.7 426.5 L146.6 432 L146.6 439.2 L152.7 434.6Z"/><path class="igm-f igm-f-glass" style="--d:0.76s" d="M146.6 432 L141 437 L141 443.5 L146.6 439.2Z"/><path class="igm-f igm-f-glass" style="--d:0.77s" d="M141 437 L135.7 441.7 L135.7 447.5 L141 443.5Z"/><path class="igm-f igm-f-glass" style="--d:0.79s" d="M135.7 441.7 L130.7 446.2 L130.7 451.3 L135.7 447.5Z"/><path class="igm-f igm-f-glass" style="--d:0.80s" d="M130.7 446.2 L126.1 450.3 L126.1 454.8 L130.7 451.3Z"/><path class="igm-f igm-f-glass" style="--d:0.82s" d="M126.1 450.3 L121.8 454.2 L121.8 458.1 L126.1 454.8Z"/><path class="igm-f igm-f-glass" style="--d:0.73s" d="M121.8 454.2 L117.7 457.9 L117.7 461.2 L121.8 458.1Z"/><path class="igm-f igm-f-glass" style="--d:0.74s" d="M117.7 457.9 L113.8 461.3 L113.8 464.1 L117.7 461.2Z"/><path class="igm-f igm-f-glass" style="--d:0.76s" d="M113.8 461.3 L110.1 464.6 L110.1 466.9 L113.8 464.1Z"/><path class="igm-f igm-f-glass" style="--d:0.77s" d="M110.1 464.6 L106.7 467.7 L106.7 469.5 L110.1 466.9Z"/><path class="igm-f igm-f-glass" style="--d:0.79s" d="M106.7 467.7 L103.4 470.6 L103.4 472 L106.7 469.5Z"/><path class="igm-f igm-f-glass" style="--d:0.80s" d="M103.4 470.6 L100.3 473.4 L100.3 474.4 L103.4 472Z"/><path class="igm-f igm-f-glass" style="--d:0.82s" d="M100.3 473.4 L98.8 474.7 L98.8 475.5 L100.3 474.4Z"/><path class="igm-f igm-f-glassd" style="--d:0.73s" d="M201 383.3 L191.1 392.1 L191.1 405.4 L201 397.9Z"/><path class="igm-f igm-f-glassd" style="--d:0.74s" d="M173.8 407.6 L166.2 414.4 L166.2 424.3 L173.8 418.5Z"/><path class="igm-f igm-f-glassd" style="--d:0.76s" d="M159.2 420.7 L152.7 426.5 L152.7 434.6 L159.2 429.7Z"/><path class="igm-f igm-f-glassd" style="--d:0.77s" d="M141 437 L135.7 441.7 L135.7 447.5 L141 443.5Z"/><path class="igm-f igm-f-glassd" style="--d:0.79s" d="M126.1 450.3 L121.8 454.2 L121.8 458.1 L126.1 454.8Z"/><path class="igm-f igm-f-glassd" style="--d:0.80s" d="M121.8 454.2 L117.7 457.9 L117.7 461.2 L121.8 458.1Z"/><path class="igm-f igm-f-glassd" style="--d:0.82s" d="M110.1 464.6 L106.7 467.7 L106.7 469.5 L110.1 466.9Z"/><path class="igm-f igm-f-glass2" style="--d:0.73s" d="M320.6 311.6 L297.6 329 L297.6 371.8 L320.6 359.8Z"/><path class="igm-f igm-f-glass2" style="--d:0.74s" d="M297.6 329 L277.6 344.2 L277.6 382.4 L297.6 371.8Z"/><path class="igm-f igm-f-glass2" style="--d:0.76s" d="M277.6 344.2 L259.9 357.7 L259.9 391.7 L277.6 382.4Z"/><path class="igm-f igm-f-glass2" style="--d:0.77s" d="M259.9 357.7 L244.2 369.6 L244.2 399.9 L259.9 391.7Z"/><path class="igm-f igm-f-glass2" style="--d:0.79s" d="M244.2 369.6 L230.2 380.2 L230.2 407.3 L244.2 399.9Z"/><path class="igm-f igm-f-glass2" style="--d:0.80s" d="M230.2 380.2 L217.7 389.7 L217.7 413.9 L230.2 407.3Z"/><path class="igm-f igm-f-glassd" style="--d:0.82s" d="M217.7 389.7 L206.3 398.4 L206.3 419.9 L217.7 413.9Z"/><path class="igm-f igm-f-glass2" style="--d:0.73s" d="M206.3 398.4 L196 406.2 L196 425.3 L206.3 419.9Z"/><path class="igm-f igm-f-glass2" style="--d:0.74s" d="M196 406.2 L186.5 413.4 L186.5 430.3 L196 425.3Z"/><path class="igm-f igm-f-glassd" style="--d:0.76s" d="M186.5 413.4 L177.9 419.9 L177.9 434.8 L186.5 430.3Z"/><path class="igm-f igm-f-glass2" style="--d:0.77s" d="M177.9 419.9 L170 426 L170 439 L177.9 434.8Z"/><path class="igm-f igm-f-glassd" style="--d:0.79s" d="M170 426 L162.6 431.5 L162.6 442.9 L170 439Z"/><path class="igm-f igm-f-glass2" style="--d:0.80s" d="M162.6 431.5 L155.9 436.7 L155.9 446.4 L162.6 442.9Z"/><path class="igm-f igm-f-glass2" style="--d:0.82s" d="M155.9 436.7 L149.6 441.4 L149.6 449.7 L155.9 446.4Z"/><path class="igm-f igm-f-glassd" style="--d:0.73s" d="M149.6 441.4 L143.7 445.9 L143.7 452.8 L149.6 449.7Z"/><path class="igm-f igm-f-glass2" style="--d:0.74s" d="M143.7 445.9 L138.3 450 L138.3 455.7 L143.7 452.8Z"/><path class="igm-f igm-f-glass2" style="--d:0.76s" d="M138.3 450 L133.2 453.9 L133.2 458.4 L138.3 455.7Z"/><path class="igm-f igm-f-glassd" style="--d:0.77s" d="M133.2 453.9 L128.4 457.5 L128.4 460.9 L133.2 458.4Z"/><path class="igm-f igm-f-glassd" style="--d:0.79s" d="M128.4 457.5 L123.9 460.9 L123.9 463.3 L128.4 460.9Z"/><path class="igm-f igm-f-glass2" style="--d:0.80s" d="M123.9 460.9 L119.7 464.1 L119.7 465.5 L123.9 463.3Z"/><path class="igm-f igm-f-glass2" style="--d:0.82s" d="M119.7 464.1 L115.7 467.2 L115.7 467.6 L119.7 465.5Z"/><path class="igm-f igm-f-glassd" style="--d:0.73s" d="M115.7 467.2 L111.9 470 L111.9 469.6 L115.7 467.6Z"/><path class="igm-f igm-f-glass2" style="--d:0.74s" d="M111.9 470 L108.4 472.7 L108.4 471.4 L111.9 469.6Z"/><path class="igm-f igm-f-glass2" style="--d:0.76s" d="M108.4 472.7 L105 475.3 L105 473.2 L108.4 471.4Z"/><path class="igm-f igm-f-glass2" style="--d:0.77s" d="M105 475.3 L101.8 477.7 L101.8 474.9 L105 473.2Z"/><path class="igm-f igm-f-glassd" style="--d:0.79s" d="M101.8 477.7 L98.8 480 L98.8 476.5 L101.8 474.9Z"/><path class="igm-f igm-f-glassd" style="--d:0.80s" d="M242.2 346.5 L252.2 337.4 L252.2 359 L242.2 366.7Z"/><path class="igm-f igm-f-glassd" style="--d:0.82s" d="M275.8 316.4 L290.3 303.4 L290.3 330.1 L275.8 341.1Z"/><path class="igm-f igm-f-glassd" style="--d:0.73s" d="M252.2 363.5 L263.4 355 L263.4 389.8 L252.2 395.7Z"/><path class="igm-f igm-f-glassd" style="--d:0.74s" d="M285.8 338 L291.4 333.7 L291.4 375.1 L285.8 378Z"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.41s" d="M290.3 303.4 L290.3 330.1"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.42s" d="M301.5 293.4 L301.5 321.6"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.44s" d="M311.6 284.3 L311.6 313.9"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.46s" d="M274.1 346.9 L274.1 384.2"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.47s" d="M308.7 286.9 L308.7 316.1"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.38s" d="M287.3 306.1 L287.3 332.4"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.40s" d="M268.5 322.9 L268.5 346.7"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.41s" d="M251.9 337.8 L251.9 359.3"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.42s" d="M237.1 351 L237.1 370.5"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.44s" d="M223.8 362.9 L223.8 380.6"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.46s" d="M211.8 373.6 L211.8 389.7"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.47s" d="M201 383.3 L201 397.9"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.38s" d="M191.1 392.1 L191.1 405.4"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.40s" d="M182.1 400.2 L182.1 412.2"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.41s" d="M173.8 407.6 L173.8 418.5"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.42s" d="M166.2 414.4 L166.2 424.3"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.44s" d="M159.2 420.7 L159.2 429.7"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.46s" d="M152.7 426.5 L152.7 434.6"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.47s" d="M146.6 432 L146.6 439.2"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.38s" d="M141 437 L141 443.5"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.40s" d="M135.7 441.7 L135.7 447.5"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.41s" d="M130.7 446.2 L130.7 451.3"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.42s" d="M126.1 450.3 L126.1 454.8"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.44s" d="M121.8 454.2 L121.8 458.1"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.46s" d="M117.7 457.9 L117.7 461.2"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.47s" d="M113.8 461.3 L113.8 464.1"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.38s" d="M110.1 464.6 L110.1 466.9"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.40s" d="M106.7 467.7 L106.7 469.5"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.41s" d="M103.4 470.6 L103.4 472"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.42s" d="M100.3 473.4 L100.3 474.4"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.44s" d="M297.6 329 L297.6 371.8"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.46s" d="M277.6 344.2 L277.6 382.4"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.47s" d="M259.9 357.7 L259.9 391.7"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.38s" d="M244.2 369.6 L244.2 399.9"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.40s" d="M230.2 380.2 L230.2 407.3"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.41s" d="M217.7 389.7 L217.7 413.9"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.42s" d="M206.3 398.4 L206.3 419.9"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.44s" d="M196 406.2 L196 425.3"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.46s" d="M186.5 413.4 L186.5 430.3"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.47s" d="M177.9 419.9 L177.9 434.8"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.38s" d="M170 426 L170 439"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.40s" d="M162.6 431.5 L162.6 442.9"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.41s" d="M155.9 436.7 L155.9 446.4"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.42s" d="M149.6 441.4 L149.6 449.7"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.44s" d="M143.7 445.9 L143.7 452.8"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.46s" d="M138.3 450 L138.3 455.7"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.47s" d="M133.2 453.9 L133.2 458.4"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.38s" d="M128.4 457.5 L128.4 460.9"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.40s" d="M123.9 460.9 L123.9 463.3"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.41s" d="M119.7 464.1 L119.7 465.5"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.42s" d="M115.7 467.2 L115.7 467.6"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.44s" d="M111.9 470 L111.9 469.6"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.46s" d="M108.4 472.7 L108.4 471.4"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.47s" d="M105 475.3 L105 473.2"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.38s" d="M101.8 477.7 L101.8 474.9"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.40s" d="M98.8 475.5 L320.6 307.1"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.41s" d="M98.8 480 L320.6 311.6"/><path class="igm-f igm-f-pier" style="--d:0.77s" d="M185 397.6 L187.7 395.2 L187.7 429.7 L185 431.1Z"/><path class="igm-f igm-f-pier" style="--d:0.79s" d="M229.8 357.5 L233.5 354.2 L233.5 405.6 L229.8 407.5Z"/><path class="igm-f igm-f-pier" style="--d:0.80s" d="M252.2 337.4 L254.5 335.4 L254.5 394.5 L252.2 395.7Z"/><path class="igm-f igm-f-pier" style="--d:0.82s" d="M285.8 307.4 L288.8 304.8 L288.8 376.5 L285.8 378Z"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.38s" d="M264.3 376.1 L272.3 361"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.40s" d="M209.1 410 L214.2 400.4"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.41s" d="M145.2 449 L147.8 445.8"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.42s" d="M112.9 468.6 L114.6 468.6"/><path class="igm-f igm-f-wall" style="--d:0.86s" d="M98.8 492.2 L320.6 378.8 L320.6 433.7 L98.8 508.7Z"/><path class="igm-f igm-f-ww0" style="--d:0.88s" d="M98.8 493.1 L320.6 381.7 L320.6 387.5 L98.8 494.8Z"/><path class="igm-f igm-f-ww1" style="--d:0.89s" d="M98.8 494.8 L320.6 387.5 L320.6 393.3 L98.8 496.5Z"/><path class="igm-f igm-f-ww2" style="--d:0.80s" d="M98.8 496.5 L320.6 393.3 L320.6 399 L98.8 498.3Z"/><path class="igm-f igm-f-bwin" style="--d:0.89s" d="M151.4 473.1 L160.4 469 L160.4 486.2 L151.4 489.3Z"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.55s" d="M151.4 473.1 L160.4 469 L160.4 486.2 L151.4 489.3Z"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.57s" d="M155.9 471.1 L155.9 487.8"/><path class="igm-f igm-f-bwin" style="--d:0.93s" d="M173.8 462.8 L185 457.7 L185 477.6 L173.8 481.5Z"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.59s" d="M173.8 462.8 L185 457.7 L185 477.6 L173.8 481.5Z"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.61s" d="M179.4 460.3 L179.4 479.6"/><path class="igm-f igm-f-bwin" style="--d:0.87s" d="M213 444.9 L224.2 439.7 L224.2 463.9 L213 467.8Z"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.54s" d="M213 444.9 L224.2 439.7 L224.2 463.9 L213 467.8Z"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.55s" d="M218.6 442.3 L218.6 465.9"/><path class="igm-f igm-f-bwin" style="--d:0.92s" d="M247.8 429 L280.2 414.1 L280.2 444.4 L247.8 455.7Z"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.58s" d="M247.8 429 L280.2 414.1 L280.2 444.4 L247.8 455.7Z"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.59s" d="M255.9 425.2 L255.9 452.9"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.61s" d="M264 421.5 L264 450.1"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.52s" d="M272.1 417.8 L272.1 447.2"/><path class="igm-f igm-f-bwin" style="--d:0.89s" d="M308.2 401.2 L317.2 397.1 L317.2 431.5 L308.2 434.6Z"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.55s" d="M308.2 401.2 L317.2 397.1 L317.2 431.5 L308.2 434.6Z"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.57s" d="M312.7 399.2 L312.7 433.1"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.65s" d="M98.8 501 L320.6 407.9"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.67s" d="M98.8 503.3 L320.6 415.6"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.68s" d="M98.8 505.6 L320.6 423.2"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.59s" d="M98.8 507.9 L320.6 430.9"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.61s" d="M284.8 422.9 L284.8 445.8"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.62s" d="M255.8 435.1 L255.8 455.6"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.64s" d="M231.9 445.1 L231.9 463.7"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.65s" d="M211.8 453.5 L211.8 470.5"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.67s" d="M194.7 460.7 L194.7 476.3"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.68s" d="M180 466.9 L180 481.2"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.59s" d="M167.2 472.3 L167.2 485.6"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.61s" d="M155.9 477 L155.9 489.4"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.62s" d="M145.9 481.2 L145.9 492.8"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.64s" d="M137 484.9 L137 495.8"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.65s" d="M129 488.3 L129 498.5"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.67s" d="M121.8 491.3 L121.8 500.9"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.68s" d="M115.2 494.1 L115.2 503.2"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.59s" d="M109.3 496.6 L109.3 505.2"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.61s" d="M103.8 498.9 L103.8 507"/><path class="igm-f igm-f-wall" style="--d:0.83s" d="M98.8 520 L320.6 451.6 L320.6 503.1 L98.8 533.1Z"/><path class="igm-f igm-f-ww0" style="--d:0.84s" d="M98.8 520.7 L320.6 454.5 L320.6 459.9 L98.8 522.1Z"/><path class="igm-f igm-f-ww1" style="--d:0.86s" d="M98.8 522.1 L320.6 459.9 L320.6 465.3 L98.8 523.5Z"/><path class="igm-f igm-f-ww2" style="--d:0.88s" d="M98.8 523.5 L320.6 465.3 L320.6 470.7 L98.8 524.8Z"/><path class="igm-f igm-f-bwin" style="--d:0.96s" d="M151.4 509.5 L160.4 507.2 L160.4 521.2 L151.4 522.6Z"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.52s" d="M151.4 509.5 L160.4 507.2 L160.4 521.2 L151.4 522.6Z"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.54s" d="M155.9 508.4 L155.9 521.9"/><path class="igm-f igm-f-bwin" style="--d:0.90s" d="M173.8 503.7 L185 500.7 L185 517.2 L173.8 519Z"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.57s" d="M173.8 503.7 L185 500.7 L185 517.2 L173.8 519Z"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.58s" d="M179.4 502.2 L179.4 518.1"/><path class="igm-f igm-f-bwin" style="--d:0.94s" d="M207.4 494.8 L222 491 L222 511.2 L207.4 513.6Z"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.61s" d="M207.4 494.8 L222 491 L222 511.2 L207.4 513.6Z"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.52s" d="M211.1 493.9 L211.1 513"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.54s" d="M214.7 492.9 L214.7 512.4"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.55s" d="M218.4 491.9 L218.4 511.8"/><path class="igm-f igm-f-bwin" style="--d:0.92s" d="M247.8 484.2 L271.3 478 L271.3 503.2 L247.8 507Z"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.58s" d="M247.8 484.2 L271.3 478 L271.3 503.2 L247.8 507Z"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.59s" d="M253.6 482.7 L253.6 506.1"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.61s" d="M259.5 481.1 L259.5 505.1"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.52s" d="M265.4 479.6 L265.4 504.2"/><path class="igm-f igm-f-bwin" style="--d:0.89s" d="M306 468.9 L316.1 466.2 L316.1 496 L306 497.6Z"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.55s" d="M306 468.9 L316.1 466.2 L316.1 496 L306 497.6Z"/><path class="ca-bd ca-bd-j" pathLength="1" style="--d:0.57s" d="M311 467.5 L311 496.8"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.65s" d="M98.8 525.7 L320.6 474"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.67s" d="M98.8 527.9 L320.6 482.8"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.68s" d="M98.8 530.2 L320.6 491.5"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.59s" d="M98.8 532.4 L320.6 500.3"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.61s" d="M284.8 482.3 L284.8 508"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.62s" d="M255.8 489.1 L255.8 511.9"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.64s" d="M231.9 494.7 L231.9 515.1"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.65s" d="M211.8 499.3 L211.8 517.8"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.67s" d="M194.7 503.3 L194.7 520.1"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.68s" d="M180 506.8 L180 522.1"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.59s" d="M167.2 509.8 L167.2 523.9"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.61s" d="M155.9 512.4 L155.9 525.4"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.62s" d="M145.9 514.7 L145.9 526.8"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.64s" d="M137 516.8 L137 528"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.65s" d="M129 518.7 L129 529"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.67s" d="M121.8 520.3 L121.8 530"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.68s" d="M115.2 521.9 L115.2 530.9"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.59s" d="M109.3 523.3 L109.3 531.7"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.61s" d="M103.8 524.5 L103.8 532.5"/><path class="igm-f igm-f-edge" style="--d:0.83s" d="M98.8 476.5 L320.6 359.8 L320.6 367.8 L98.8 483.1Z"/><path class="igm-f igm-f-sof1" style="--d:0.84s" d="M98.8 483.1 L320.6 367.8 L320.6 373.3 L98.8 487.6Z"/><path class="igm-f igm-f-sof2" style="--d:0.86s" d="M98.8 487.6 L320.6 373.3 L320.6 378.8 L98.8 492.2Z"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.53s" d="M98.8 483.1 L320.6 367.8"/><path class="igm-f igm-f-edge" style="--d:0.89s" d="M98.8 508.7 L320.6 433.7 L320.6 441.2 L98.8 513.4Z"/><path class="igm-f igm-f-sof1" style="--d:0.80s" d="M98.8 513.4 L320.6 441.2 L320.6 446.4 L98.8 516.7Z"/><path class="igm-f igm-f-sof2" style="--d:0.82s" d="M98.8 516.7 L320.6 446.4 L320.6 451.6 L98.8 520Z"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.48s" d="M98.8 513.4 L320.6 441.2"/><path class="igm-f igm-f-edge" style="--d:0.84s" d="M98.8 533.1 L320.6 503.1 L320.6 511.1 L98.8 536.9Z"/><path class="igm-f igm-f-sof1" style="--d:0.86s" d="M98.8 536.9 L320.6 511.1 L320.6 516.6 L98.8 539.5Z"/><path class="igm-f igm-f-sof2" style="--d:0.88s" d="M98.8 539.5 L320.6 516.6 L320.6 522.2 L98.8 542.2Z"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.54s" d="M98.8 536.9 L320.6 511.1"/><path class="ca-bd ca-bd-o" pathLength="1" style="--d:0.45s" d="M98.8 476.5 L320.6 359.8"/><path class="ca-bd ca-bd-o" pathLength="1" style="--d:0.47s" d="M98.8 492.2 L320.6 378.8"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.48s" d="M98.8 495.1 L320.6 381.7"/><path class="ca-bd ca-bd-o" pathLength="1" style="--d:0.50s" d="M98.8 508.7 L320.6 433.7"/><path class="ca-bd ca-bd-o" pathLength="1" style="--d:0.51s" d="M98.8 520 L320.6 451.6"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.53s" d="M98.8 522.9 L320.6 454.5"/><path class="ca-bd ca-bd-o" pathLength="1" style="--d:0.54s" d="M98.8 533.1 L320.6 503.1"/><path class="ca-bd ca-bd-o" pathLength="1" style="--d:0.45s" d="M98.8 542.2 L320.6 522.2"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:0.47s" d="M98.8 545.1 L320.6 525.1"/><path class="igm-f igm-f-mass" style="--d:1.04s" d="M356.4 82 L547.9 232.8 L547.9 175 L595 218.2 L602.8 577.4 L563.6 580.4 L563.6 501.2 L356.4 476.9Z"/><path class="igm-f igm-f-thick" style="--d:1.06s" d="M320.6 472.7 L320.6 133.5 L356.4 82 L356.4 476.9Z"/><path class="igm-f igm-f-tower" style="--d:1.07s" d="M526.6 216.1 L526.6 190.2 L547.9 175 L547.9 232.8Z"/><path class="ca-bd ca-bd-o" pathLength="1" style="--d:0.81s" d="M320.6 472.7 L320.6 133.5 L356.4 82 L356.4 476.9"/><path class="ca-bd ca-bd-o" pathLength="1" style="--d:0.82s" d="M356.4 82 L547.9 232.8"/><path class="ca-bd ca-bd-o" pathLength="1" style="--d:0.73s" d="M526.6 216.1 L526.6 190.2 L547.9 175 L595 218.2 L602.8 577.4"/><path class="ca-bd ca-bd-o" pathLength="1" style="--d:0.75s" d="M547.9 175 L547.9 232.8"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.76s" d="M563.6 580.4 L602.8 577.4"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.85s" d="M323.8 130 L323.8 472.2"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.86s" d="M327.1 125.3 L327.1 472.6"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.88s" d="M330.3 120.6 L330.3 473"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.89s" d="M333.6 115.9 L333.6 473.3"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.80s" d="M336.9 111.2 L336.9 473.7"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.82s" d="M340.1 106.5 L340.1 474.1"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.83s" d="M343.4 101.9 L343.4 474.5"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.85s" d="M346.6 97.2 L346.6 474.9"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.86s" d="M349.9 92.5 L349.9 475.3"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.88s" d="M353.1 87.8 L353.1 475.6"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:1.03s" d="M528 190.4 L528 216.5"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.94s" d="M529.3 189.4 L529.3 217.5"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.96s" d="M530.6 188.4 L530.6 218.6"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.97s" d="M532 187.5 L532 219.6"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.99s" d="M533.3 186.5 L533.3 220.6"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:1.00s" d="M534.6 185.6 L534.6 221.7"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:1.02s" d="M536 184.6 L536 222.7"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:1.03s" d="M537.3 183.7 L537.3 223.8"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.94s" d="M538.6 182.7 L538.6 224.8"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.96s" d="M539.9 181.8 L539.9 225.9"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.97s" d="M541.3 180.8 L541.3 226.9"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.99s" d="M542.6 179.9 L542.6 228"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:1.00s" d="M543.9 178.9 L543.9 229"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:1.02s" d="M545.3 178 L545.3 230.1"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:1.03s" d="M546.6 177 L546.6 231.1"/><path class="ca-bd ca-bd-s" pathLength="1" style="--d:0.94s" d="M356.4 190.6 L597.6 337.6"/><path class="ca-bd ca-bd-s" pathLength="1" style="--d:0.82s" d="M320.6 227.9 L356.4 190.6"/><path class="ca-bd ca-bd-s" pathLength="1" style="--d:0.97s" d="M356.4 328.4 L599.4 423.4"/><path class="ca-bd ca-bd-s" pathLength="1" style="--d:0.85s" d="M320.6 352.5 L356.4 328.4"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.93s" d="M358.9 85.1 L359 476.3"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.94s" d="M361.5 87.1 L361.6 476.6"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.96s" d="M364 89.1 L364.1 476.9"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.87s" d="M366.4 91 L366.7 477.2"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.89s" d="M368.9 93 L369.2 477.5"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.90s" d="M371.4 94.9 L371.7 477.8"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.92s" d="M373.8 96.8 L374.2 478.1"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.93s" d="M376.2 98.7 L376.7 478.4"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.94s" d="M378.6 100.6 L379.1 478.7"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.96s" d="M380.9 102.4 L381.5 479"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.87s" d="M383.3 104.3 L383.9 479.2"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.89s" d="M385.6 106.1 L386.3 479.5"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.90s" d="M387.9 108 L388.7 479.8"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.92s" d="M390.2 109.8 L391 480.1"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.93s" d="M392.5 111.6 L393.4 480.3"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.94s" d="M394.8 113.3 L395.7 480.6"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.96s" d="M397 115.1 L398 480.9"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.87s" d="M399.2 116.9 L400.3 481.2"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.89s" d="M401.4 118.6 L402.5 481.4"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.90s" d="M403.6 120.3 L404.8 481.7"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.92s" d="M405.8 122 L407 481.9"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.93s" d="M408 123.7 L409.2 482.2"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.94s" d="M410.1 125.4 L411.4 482.5"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.96s" d="M412.3 127.1 L413.6 482.7"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.87s" d="M414.4 128.8 L415.8 483"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.89s" d="M416.5 130.4 L417.9 483.2"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.90s" d="M418.6 132.1 L420.1 483.5"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.92s" d="M420.6 133.7 L422.2 483.7"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.93s" d="M422.7 135.3 L424.3 484"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.94s" d="M424.7 136.9 L426.4 484.2"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.96s" d="M426.7 138.5 L428.5 484.4"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.87s" d="M428.7 140.1 L430.5 484.7"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.89s" d="M430.7 141.7 L432.6 484.9"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.90s" d="M432.7 143.2 L434.6 485.2"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.92s" d="M434.7 144.8 L436.6 485.4"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.93s" d="M436.6 146.3 L438.6 485.6"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.94s" d="M438.6 147.9 L440.6 485.9"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.96s" d="M440.5 149.4 L442.6 486.1"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.87s" d="M442.4 150.9 L444.5 486.3"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.89s" d="M444.3 152.4 L446.5 486.6"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.90s" d="M446.2 153.9 L448.4 486.8"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.92s" d="M448.1 155.3 L450.3 487"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.93s" d="M449.9 156.8 L452.3 487.2"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.94s" d="M451.8 158.3 L454.1 487.5"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.96s" d="M453.6 159.7 L456 487.7"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.87s" d="M455.4 161.1 L457.9 487.9"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.89s" d="M457.3 162.6 L459.8 488.1"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.90s" d="M459.1 164 L461.6 488.3"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.92s" d="M460.8 165.4 L463.4 488.5"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.93s" d="M462.6 166.8 L465.3 488.8"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.94s" d="M464.4 168.2 L467.1 489"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.96s" d="M466.1 169.5 L468.9 489.2"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.87s" d="M467.9 170.9 L470.6 489.4"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.89s" d="M469.6 172.3 L472.4 489.6"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.90s" d="M471.3 173.6 L474.2 489.8"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.92s" d="M473 175 L475.9 490"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.93s" d="M474.7 176.3 L477.7 490.2"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.94s" d="M476.4 177.6 L479.4 490.4"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.96s" d="M478.1 178.9 L481.1 490.6"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.87s" d="M479.7 180.2 L482.8 490.8"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.89s" d="M481.4 181.5 L484.5 491"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.90s" d="M483 182.8 L486.2 491.2"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.92s" d="M484.6 184.1 L487.8 491.4"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.93s" d="M486.3 185.4 L489.5 491.6"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.94s" d="M487.9 186.7 L491.2 491.8"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.96s" d="M489.5 187.9 L492.8 492"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.87s" d="M491 189.2 L494.4 492.2"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.89s" d="M492.6 190.4 L496 492.4"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.90s" d="M494.2 191.6 L497.7 492.5"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.92s" d="M495.7 192.9 L499.3 492.7"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.93s" d="M497.3 194.1 L500.8 492.9"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.94s" d="M498.8 195.3 L502.4 493.1"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.96s" d="M500.4 196.5 L504 493.3"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.87s" d="M501.9 197.7 L505.6 493.5"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.89s" d="M503.4 198.9 L507.1 493.7"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.90s" d="M504.9 200.1 L508.6 493.8"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.92s" d="M506.4 201.2 L510.2 494"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.93s" d="M507.9 202.4 L511.7 494.2"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.94s" d="M509.3 203.6 L513.2 494.4"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.96s" d="M510.8 204.7 L514.7 494.5"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.87s" d="M512.2 205.9 L516.2 494.7"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.89s" d="M513.7 207 L517.7 494.9"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.90s" d="M515.1 208.1 L519.2 495.1"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.92s" d="M516.6 209.3 L520.6 495.2"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.93s" d="M518 210.4 L522.1 495.4"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.94s" d="M519.4 211.5 L523.5 495.6"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.96s" d="M520.8 212.6 L525 495.7"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.87s" d="M522.2 213.7 L526.4 495.9"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.89s" d="M523.6 214.8 L527.8 496.1"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.90s" d="M525 215.9 L529.3 496.2"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.92s" d="M526.3 217 L530.7 496.4"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:1.00s" d="M527.7 218 L532.1 496.6"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:1.02s" d="M529.1 219.1 L533.5 496.7"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:1.03s" d="M530.4 220.2 L534.8 496.9"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.94s" d="M531.8 221.2 L536.2 497.1"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.96s" d="M533.1 222.3 L537.6 497.2"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.97s" d="M534.5 223.3 L538.9 497.4"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.99s" d="M535.8 224.3 L540.3 497.5"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:1.00s" d="M537.1 225.4 L541.6 497.7"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:1.02s" d="M538.4 226.4 L543 497.8"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:1.03s" d="M539.7 227.4 L544.3 498"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.94s" d="M541 228.4 L545.6 498.2"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.96s" d="M542.3 229.4 L546.9 498.3"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.97s" d="M543.6 230.4 L548.2 498.5"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.99s" d="M544.9 231.4 L549.5 498.6"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:1.00s" d="M546.2 232.4 L550.8 498.8"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:1.02s" d="M547.5 233.4 L552.1 498.9"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:1.03s" d="M548.4 176.6 L553.4 499.1"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.94s" d="M549.7 177.7 L554.7 499.2"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.96s" d="M550.9 178.8 L555.9 499.4"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.97s" d="M552.1 179.9 L557.2 499.5"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.99s" d="M553.3 181.1 L558.4 499.7"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:1.00s" d="M554.5 182.2 L559.7 499.8"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:1.02s" d="M555.7 183.3 L560.9 499.9"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:1.03s" d="M556.9 184.4 L562.1 500.1"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.94s" d="M558.1 185.5 L563.3 500.2"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.96s" d="M559.3 186.5 L566 579.3"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.97s" d="M560.5 187.6 L567.2 579.2"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.99s" d="M561.6 188.7 L568.4 579.1"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:1.00s" d="M562.8 189.8 L569.6 579"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:1.02s" d="M564 190.8 L570.8 579"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:1.03s" d="M565.1 191.9 L572 578.9"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.94s" d="M566.3 192.9 L573.2 578.8"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.96s" d="M567.4 194 L574.4 578.7"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.97s" d="M568.5 195 L575.5 578.6"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.99s" d="M569.7 196 L576.7 578.5"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:1.00s" d="M570.8 197.1 L577.9 578.4"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:1.02s" d="M571.9 198.1 L579 578.3"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:1.03s" d="M573 199.1 L580.1 578.3"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.94s" d="M574.1 200.1 L581.3 578.2"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.96s" d="M575.2 201.1 L582.4 578.1"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.97s" d="M576.3 202.1 L583.5 578"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.99s" d="M577.4 203.1 L584.7 577.9"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:1.00s" d="M578.4 204.1 L585.8 577.8"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:1.02s" d="M579.5 205.1 L586.9 577.7"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:1.03s" d="M580.6 206.1 L588 577.7"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.94s" d="M581.6 207.1 L589.1 577.6"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.96s" d="M582.7 208 L590.2 577.5"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.97s" d="M583.8 209 L591.2 577.4"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.99s" d="M584.8 210 L592.3 577.3"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:1.00s" d="M585.8 210.9 L593.4 577.3"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:1.02s" d="M586.9 211.9 L594.5 577.2"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:1.03s" d="M587.9 212.8 L595.5 577.1"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.94s" d="M588.9 213.8 L596.6 577"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.96s" d="M589.9 214.7 L597.6 576.9"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.97s" d="M591 215.6 L598.7 576.9"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.99s" d="M592 216.5 L599.7 576.8"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:1.00s" d="M593 217.5 L600.7 576.7"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:1.02s" d="M594 218.4 L601.8 576.6"/><path class="igm-f igm-f-thick" style="--d:1.17s" d="M320.6 472.7 L338.5 474.8 L338.5 520.5 L320.6 522.2Z"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.80s" d="M324.1 474.3 L324.1 520.9"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.82s" d="M327.7 474.7 L327.7 520.6"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.83s" d="M331.3 475.1 L331.3 520.3"/><path class="ca-bd ca-bd-k" pathLength="1" style="--d:0.85s" d="M334.9 475.5 L334.9 520"/><path class="igm-f igm-f-lcream" style="--d:1.14s" d="M338.5 474.8 L371 478.6 L371 517.6 L338.5 520.5Z"/><path class="ca-bd ca-bd-o" pathLength="1" style="--d:0.81s" d="M320.6 472.7 L320.6 522.2 L371 517.6"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:0.82s" d="M338.5 474.8 L338.5 520.5"/></g><g class="igm-lights"><path class="igm-lt igm-soffit" style="--d:2.50s;--o:.12" d="M98.8 492.2 L320.6 378.8 L320.6 381.7 L98.8 495.1Z"/><path class="igm-lt igm-soffit" style="--d:2.60s;--o:.12" d="M98.8 520 L320.6 451.6 L320.6 454.5 L98.8 522.9Z"/><path class="igm-lt igm-soffit" style="--d:2.70s;--o:.12" d="M98.8 542.2 L320.6 522.2 L320.6 525.1 L98.8 545.1Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.55s;--o:0.9858585858585859;--b:1.74s;clip-path:url(#igm-wclip)" d="M275.2 391.8a37.5 9.9 0 1 0 74.9 0a37.5 9.9 0 1 0 -74.9 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.55s;--o:0.9858585858585859;--b:1.74s" d="M303.9 388a8.8 3.3 0 1 0 17.6 0a8.8 3.3 0 1 0 -17.6 0Z"/><path class="igm-lt igm-core igm-br" style="--d:2.55s;--b:1.74s" d="M308.8 386.2a4 1.4 0 1 0 7.9 0a4 1.4 0 1 0 -7.9 0Z"/><path class="igm-lt igm-pool igm-br" style="--d:2.60s;--o:0.74;--b:1.74s;clip-path:url(#igm-wclip)" d="M300.6 392.3a12.1 8.8 0 1 0 24.2 0a12.1 8.8 0 1 0 -24.2 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.61s;--o:0.8828282828282829;--b:1.29s;clip-path:url(#igm-wclip)" d="M222.5 420.3a33.1 8.8 0 1 0 66.1 0a33.1 8.8 0 1 0 -66.1 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.61s;--o:0.8828282828282829;--b:1.29s" d="M247.8 417.2a7.8 2.9 0 1 0 15.6 0a7.8 2.9 0 1 0 -15.6 0Z"/><path class="igm-lt igm-core igm-br" style="--d:2.61s;--b:1.29s" d="M252.1 415.4a3.5 1.3 0 1 0 7 0a3.5 1.3 0 1 0 -7 0Z"/><path class="igm-lt igm-pool igm-br" style="--d:2.66s;--o:0.66;--b:1.29s;clip-path:url(#igm-wclip)" d="M244.9 420.8a10.7 7.8 0 1 0 21.4 0a10.7 7.8 0 1 0 -21.4 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.67s;--o:0.806060606060606;--b:0.95s;clip-path:url(#igm-wclip)" d="M183.3 441.5a29.8 7.9 0 1 0 59.5 0a29.8 7.9 0 1 0 -59.5 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.67s;--o:0.806060606060606;--b:0.95s" d="M206 438.9a7 2.6 0 1 0 14 0a7 2.6 0 1 0 -14 0Z"/><path class="igm-lt igm-core igm-br" style="--d:2.67s;--b:0.95s" d="M209.9 437.1a3.2 1.1 0 1 0 6.3 0a3.2 1.1 0 1 0 -6.3 0Z"/><path class="igm-lt igm-pool igm-br" style="--d:2.72s;--o:0.60;--b:0.95s;clip-path:url(#igm-wclip)" d="M203.4 441.9a9.6 7 0 1 0 19.3 0a9.6 7 0 1 0 -19.3 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.73s;--o:0.7474747474747474;--b:0.69s;clip-path:url(#igm-wclip)" d="M153.3 457.7a27.3 7.2 0 1 0 54.5 0a27.3 7.2 0 1 0 -54.5 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.73s;--o:0.7474747474747474;--b:0.69s" d="M174.1 455.5a6.4 2.4 0 1 0 12.8 0a6.4 2.4 0 1 0 -12.8 0Z"/><path class="igm-lt igm-core igm-br" style="--d:2.73s;--b:0.69s" d="M177.7 453.7a2.9 1 0 1 0 5.8 0a2.9 1 0 1 0 -5.8 0Z"/><path class="igm-lt igm-pool igm-br" style="--d:2.78s;--o:0.56;--b:0.69s;clip-path:url(#igm-wclip)" d="M171.7 458.1a8.8 6.4 0 1 0 17.6 0a8.8 6.4 0 1 0 -17.6 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.79s;--o:0.703030303030303;--b:0.50s;clip-path:url(#igm-wclip)" d="M130.6 470a25.4 6.7 0 1 0 50.7 0a25.4 6.7 0 1 0 -50.7 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.79s;--o:0.703030303030303;--b:0.50s" d="M150 468.1a6 2.2 0 1 0 11.9 0a6 2.2 0 1 0 -11.9 0Z"/><path class="igm-lt igm-core igm-br" style="--d:2.79s;--b:0.50s" d="M153.2 466.3a2.7 1 0 1 0 5.4 0a2.7 1 0 1 0 -5.4 0Z"/><path class="igm-lt igm-pool igm-br" style="--d:2.84s;--o:0.53;--b:0.50s;clip-path:url(#igm-wclip)" d="M147.7 470.4a8.2 6 0 1 0 16.4 0a8.2 6 0 1 0 -16.4 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.85s;--o:0.6707070707070707;--b:0.36s;clip-path:url(#igm-wclip)" d="M114 478.9a24 6.3 0 1 0 47.9 0a24 6.3 0 1 0 -47.9 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.85s;--o:0.6707070707070707;--b:0.36s" d="M132.4 477.3a5.6 2.1 0 1 0 11.3 0a5.6 2.1 0 1 0 -11.3 0Z"/><path class="igm-lt igm-core igm-br" style="--d:2.85s;--b:0.36s" d="M135.5 475.5a2.5 0.9 0 1 0 5.1 0a2.5 0.9 0 1 0 -5.1 0Z"/><path class="igm-lt igm-pool igm-br" style="--d:2.90s;--o:0.50;--b:0.36s;clip-path:url(#igm-wclip)" d="M130.2 479.3a7.8 5.6 0 1 0 15.5 0a7.8 5.6 0 1 0 -15.5 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.91s;--o:0.6444444444444444;--b:0.24s;clip-path:url(#igm-wclip)" d="M100.6 486.2a22.8 6 0 1 0 45.7 0a22.8 6 0 1 0 -45.7 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.91s;--o:0.6444444444444444;--b:0.24s" d="M118.1 484.7a5.4 2 0 1 0 10.8 0a5.4 2 0 1 0 -10.8 0Z"/><path class="igm-lt igm-core igm-br" style="--d:2.91s;--b:0.24s" d="M121 482.9a2.4 0.9 0 1 0 4.8 0a2.4 0.9 0 1 0 -4.8 0Z"/><path class="igm-lt igm-pool igm-br" style="--d:2.96s;--o:0.48;--b:0.24s;clip-path:url(#igm-wclip)" d="M116 486.5a7.4 5.4 0 1 0 14.8 0a7.4 5.4 0 1 0 -14.8 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.97s;--o:0.6242424242424243;--b:0.15s;clip-path:url(#igm-wclip)" d="M90.3 491.8a22 5.8 0 1 0 44 0a22 5.8 0 1 0 -44 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.97s;--o:0.6242424242424243;--b:0.15s" d="M107.1 490.5a5.2 1.9 0 1 0 10.3 0a5.2 1.9 0 1 0 -10.3 0Z"/><path class="igm-lt igm-core igm-br" style="--d:2.97s;--b:0.15s" d="M109.9 488.7a2.3 0.8 0 1 0 4.7 0a2.3 0.8 0 1 0 -4.7 0Z"/><path class="igm-lt igm-pool igm-br" style="--d:3.02s;--o:0.47;--b:0.15s;clip-path:url(#igm-wclip)" d="M105.1 492.1a7.1 5.2 0 1 0 14.2 0a7.1 5.2 0 1 0 -14.2 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.70s;--o:0.9858585858585859;--b:1.74s;clip-path:url(#igm-wclip)" d="M275.2 463a37.5 9.9 0 1 0 74.9 0a37.5 9.9 0 1 0 -74.9 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.70s;--o:0.9858585858585859;--b:1.74s" d="M303.9 459.2a8.8 3.3 0 1 0 17.6 0a8.8 3.3 0 1 0 -17.6 0Z"/><path class="igm-lt igm-core igm-br" style="--d:2.70s;--b:1.74s" d="M308.8 457.4a4 1.4 0 1 0 7.9 0a4 1.4 0 1 0 -7.9 0Z"/><path class="igm-lt igm-pool igm-br" style="--d:2.75s;--o:0.74;--b:1.74s;clip-path:url(#igm-wclip)" d="M300.6 463.5a12.1 8.8 0 1 0 24.2 0a12.1 8.8 0 1 0 -24.2 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.76s;--o:0.8828282828282829;--b:1.29s;clip-path:url(#igm-wclip)" d="M222.5 479.9a33.1 8.8 0 1 0 66.1 0a33.1 8.8 0 1 0 -66.1 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.76s;--o:0.8828282828282829;--b:1.29s" d="M247.8 476.8a7.8 2.9 0 1 0 15.6 0a7.8 2.9 0 1 0 -15.6 0Z"/><path class="igm-lt igm-core igm-br" style="--d:2.76s;--b:1.29s" d="M252.1 475a3.5 1.3 0 1 0 7 0a3.5 1.3 0 1 0 -7 0Z"/><path class="igm-lt igm-pool igm-br" style="--d:2.81s;--o:0.66;--b:1.29s;clip-path:url(#igm-wclip)" d="M244.9 480.4a10.7 7.8 0 1 0 21.4 0a10.7 7.8 0 1 0 -21.4 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.82s;--o:0.806060606060606;--b:0.95s;clip-path:url(#igm-wclip)" d="M183.3 492.5a29.8 7.9 0 1 0 59.5 0a29.8 7.9 0 1 0 -59.5 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.82s;--o:0.806060606060606;--b:0.95s" d="M206 489.9a7 2.6 0 1 0 14 0a7 2.6 0 1 0 -14 0Z"/><path class="igm-lt igm-core igm-br" style="--d:2.82s;--b:0.95s" d="M209.9 488.1a3.2 1.1 0 1 0 6.3 0a3.2 1.1 0 1 0 -6.3 0Z"/><path class="igm-lt igm-pool igm-br" style="--d:2.87s;--o:0.60;--b:0.95s;clip-path:url(#igm-wclip)" d="M203.4 492.9a9.6 7 0 1 0 19.3 0a9.6 7 0 1 0 -19.3 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.88s;--o:0.7474747474747474;--b:0.69s;clip-path:url(#igm-wclip)" d="M153.3 502.1a27.3 7.2 0 1 0 54.5 0a27.3 7.2 0 1 0 -54.5 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.88s;--o:0.7474747474747474;--b:0.69s" d="M174.1 499.9a6.4 2.4 0 1 0 12.8 0a6.4 2.4 0 1 0 -12.8 0Z"/><path class="igm-lt igm-core igm-br" style="--d:2.88s;--b:0.69s" d="M177.7 498.1a2.9 1 0 1 0 5.8 0a2.9 1 0 1 0 -5.8 0Z"/><path class="igm-lt igm-pool igm-br" style="--d:2.93s;--o:0.56;--b:0.69s;clip-path:url(#igm-wclip)" d="M171.7 502.5a8.8 6.4 0 1 0 17.6 0a8.8 6.4 0 1 0 -17.6 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.94s;--o:0.703030303030303;--b:0.50s;clip-path:url(#igm-wclip)" d="M130.6 509.4a25.4 6.7 0 1 0 50.7 0a25.4 6.7 0 1 0 -50.7 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.94s;--o:0.703030303030303;--b:0.50s" d="M150 507.5a6 2.2 0 1 0 11.9 0a6 2.2 0 1 0 -11.9 0Z"/><path class="igm-lt igm-core igm-br" style="--d:2.94s;--b:0.50s" d="M153.2 505.7a2.7 1 0 1 0 5.4 0a2.7 1 0 1 0 -5.4 0Z"/><path class="igm-lt igm-pool igm-br" style="--d:2.99s;--o:0.53;--b:0.50s;clip-path:url(#igm-wclip)" d="M147.7 509.7a8.2 6 0 1 0 16.4 0a8.2 6 0 1 0 -16.4 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:3.00s;--o:0.6707070707070707;--b:0.36s;clip-path:url(#igm-wclip)" d="M114 514.7a24 6.3 0 1 0 47.9 0a24 6.3 0 1 0 -47.9 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:3.00s;--o:0.6707070707070707;--b:0.36s" d="M132.4 513a5.6 2.1 0 1 0 11.3 0a5.6 2.1 0 1 0 -11.3 0Z"/><path class="igm-lt igm-core igm-br" style="--d:3.00s;--b:0.36s" d="M135.5 511.2a2.5 0.9 0 1 0 5.1 0a2.5 0.9 0 1 0 -5.1 0Z"/><path class="igm-lt igm-pool igm-br" style="--d:3.05s;--o:0.50;--b:0.36s;clip-path:url(#igm-wclip)" d="M130.2 515a7.8 5.6 0 1 0 15.5 0a7.8 5.6 0 1 0 -15.5 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:3.06s;--o:0.6444444444444444;--b:0.24s;clip-path:url(#igm-wclip)" d="M100.6 519a22.8 6 0 1 0 45.7 0a22.8 6 0 1 0 -45.7 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:3.06s;--o:0.6444444444444444;--b:0.24s" d="M118.1 517.5a5.4 2 0 1 0 10.8 0a5.4 2 0 1 0 -10.8 0Z"/><path class="igm-lt igm-core igm-br" style="--d:3.06s;--b:0.24s" d="M121 515.7a2.4 0.9 0 1 0 4.8 0a2.4 0.9 0 1 0 -4.8 0Z"/><path class="igm-lt igm-pool igm-br" style="--d:3.11s;--o:0.48;--b:0.24s;clip-path:url(#igm-wclip)" d="M116 519.3a7.4 5.4 0 1 0 14.8 0a7.4 5.4 0 1 0 -14.8 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:3.12s;--o:0.6242424242424243;--b:0.15s;clip-path:url(#igm-wclip)" d="M90.3 522.3a22 5.8 0 1 0 44 0a22 5.8 0 1 0 -44 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:3.12s;--o:0.6242424242424243;--b:0.15s" d="M107.1 521a5.2 1.9 0 1 0 10.3 0a5.2 1.9 0 1 0 -10.3 0Z"/><path class="igm-lt igm-core igm-br" style="--d:3.12s;--b:0.15s" d="M109.9 519.2a2.3 0.8 0 1 0 4.7 0a2.3 0.8 0 1 0 -4.7 0Z"/><path class="igm-lt igm-pool igm-br" style="--d:3.17s;--o:0.47;--b:0.15s;clip-path:url(#igm-wclip)" d="M105.1 522.6a7.1 5.2 0 1 0 14.2 0a7.1 5.2 0 1 0 -14.2 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.85s;--o:0.9858585858585859;--b:1.74s;clip-path:url(#igm-wclip)" d="M275.2 529.1a37.5 5.5 0 1 0 74.9 0a37.5 5.5 0 1 0 -74.9 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.85s;--o:0.9858585858585859;--b:1.74s" d="M303.9 528a8.8 3.3 0 1 0 17.6 0a8.8 3.3 0 1 0 -17.6 0Z"/><path class="igm-lt igm-core igm-br" style="--d:2.85s;--b:1.74s" d="M308.8 526.2a4 1.4 0 1 0 7.9 0a4 1.4 0 1 0 -7.9 0Z"/><path class="igm-lt igm-pool igm-br" style="--d:2.90s;--o:0.74;--b:1.74s;clip-path:url(#igm-wclip)" d="M300.6 529.4a12.1 4.8 0 1 0 24.2 0a12.1 4.8 0 1 0 -24.2 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.91s;--o:0.8828282828282829;--b:1.29s;clip-path:url(#igm-wclip)" d="M222.5 533.9a33.1 4.8 0 1 0 66.1 0a33.1 4.8 0 1 0 -66.1 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.91s;--o:0.8828282828282829;--b:1.29s" d="M247.8 533.2a7.8 2.9 0 1 0 15.6 0a7.8 2.9 0 1 0 -15.6 0Z"/><path class="igm-lt igm-core igm-br" style="--d:2.91s;--b:1.29s" d="M252.1 531.4a3.5 1.3 0 1 0 7 0a3.5 1.3 0 1 0 -7 0Z"/><path class="igm-lt igm-pool igm-br" style="--d:2.96s;--o:0.66;--b:1.29s;clip-path:url(#igm-wclip)" d="M244.9 534.1a10.7 4.3 0 1 0 21.4 0a10.7 4.3 0 1 0 -21.4 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.97s;--o:0.806060606060606;--b:0.95s;clip-path:url(#igm-wclip)" d="M183.3 537.4a29.8 4.3 0 1 0 59.5 0a29.8 4.3 0 1 0 -59.5 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.97s;--o:0.806060606060606;--b:0.95s" d="M206 537a7 2.6 0 1 0 14 0a7 2.6 0 1 0 -14 0Z"/><path class="igm-lt igm-core igm-br" style="--d:2.97s;--b:0.95s" d="M209.9 535.2a3.2 1.1 0 1 0 6.3 0a3.2 1.1 0 1 0 -6.3 0Z"/><path class="igm-lt igm-pool igm-br" style="--d:3.02s;--o:0.60;--b:0.95s;clip-path:url(#igm-wclip)" d="M203.4 537.7a9.6 3.9 0 1 0 19.3 0a9.6 3.9 0 1 0 -19.3 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:3.03s;--o:0.7474747474747474;--b:0.69s;clip-path:url(#igm-wclip)" d="M153.3 540.1a27.3 4 0 1 0 54.5 0a27.3 4 0 1 0 -54.5 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:3.03s;--o:0.7474747474747474;--b:0.69s" d="M174.1 539.9a6.4 2.4 0 1 0 12.8 0a6.4 2.4 0 1 0 -12.8 0Z"/><path class="igm-lt igm-core igm-br" style="--d:3.03s;--b:0.69s" d="M177.7 538.2a2.9 1 0 1 0 5.8 0a2.9 1 0 1 0 -5.8 0Z"/><path class="igm-lt igm-pool igm-br" style="--d:3.08s;--o:0.56;--b:0.69s;clip-path:url(#igm-wclip)" d="M171.7 540.3a8.8 3.5 0 1 0 17.6 0a8.8 3.5 0 1 0 -17.6 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:3.09s;--o:0.703030303030303;--b:0.50s;clip-path:url(#igm-wclip)" d="M130.6 542.2a25.4 3.7 0 1 0 50.7 0a25.4 3.7 0 1 0 -50.7 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:3.09s;--o:0.703030303030303;--b:0.50s" d="M150 542.2a6 2.2 0 1 0 11.9 0a6 2.2 0 1 0 -11.9 0Z"/><path class="igm-lt igm-core igm-br" style="--d:3.09s;--b:0.50s" d="M153.2 540.4a2.7 1 0 1 0 5.4 0a2.7 1 0 1 0 -5.4 0Z"/><path class="igm-lt igm-pool igm-br" style="--d:3.14s;--o:0.53;--b:0.50s;clip-path:url(#igm-wclip)" d="M147.7 542.4a8.2 3.3 0 1 0 16.4 0a8.2 3.3 0 1 0 -16.4 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:3.15s;--o:0.6707070707070707;--b:0.36s;clip-path:url(#igm-wclip)" d="M114 543.7a24 3.5 0 1 0 47.9 0a24 3.5 0 1 0 -47.9 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:3.15s;--o:0.6707070707070707;--b:0.36s" d="M132.4 543.8a5.6 2.1 0 1 0 11.3 0a5.6 2.1 0 1 0 -11.3 0Z"/><path class="igm-lt igm-core igm-br" style="--d:3.15s;--b:0.36s" d="M135.5 542a2.5 0.9 0 1 0 5.1 0a2.5 0.9 0 1 0 -5.1 0Z"/><path class="igm-lt igm-pool igm-br" style="--d:3.20s;--o:0.50;--b:0.36s;clip-path:url(#igm-wclip)" d="M130.2 543.9a7.8 3.1 0 1 0 15.5 0a7.8 3.1 0 1 0 -15.5 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:3.21s;--o:0.6444444444444444;--b:0.24s;clip-path:url(#igm-wclip)" d="M100.6 544.9a22.8 3.3 0 1 0 45.7 0a22.8 3.3 0 1 0 -45.7 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:3.21s;--o:0.6444444444444444;--b:0.24s" d="M118.1 545.1a5.4 2 0 1 0 10.8 0a5.4 2 0 1 0 -10.8 0Z"/><path class="igm-lt igm-core igm-br" style="--d:3.21s;--b:0.24s" d="M121 543.3a2.4 0.9 0 1 0 4.8 0a2.4 0.9 0 1 0 -4.8 0Z"/><path class="igm-lt igm-pool igm-br" style="--d:3.26s;--o:0.48;--b:0.24s;clip-path:url(#igm-wclip)" d="M116 545.1a7.4 3 0 1 0 14.8 0a7.4 3 0 1 0 -14.8 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:3.27s;--o:0.6242424242424243;--b:0.15s;clip-path:url(#igm-wclip)" d="M90.3 545.8a22 3.2 0 1 0 44 0a22 3.2 0 1 0 -44 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:3.27s;--o:0.6242424242424243;--b:0.15s" d="M107.1 546.1a5.2 1.9 0 1 0 10.3 0a5.2 1.9 0 1 0 -10.3 0Z"/><path class="igm-lt igm-core igm-br" style="--d:3.27s;--b:0.15s" d="M109.9 544.3a2.3 0.8 0 1 0 4.7 0a2.3 0.8 0 1 0 -4.7 0Z"/><path class="igm-lt igm-pool igm-br" style="--d:3.32s;--o:0.47;--b:0.15s;clip-path:url(#igm-wclip)" d="M105.1 546a7.1 2.8 0 1 0 14.2 0a7.1 2.8 0 1 0 -14.2 0Z"/><path class="igm-lt igm-upwash" style="--d:2.50s;--o:1" d="M356.4 432.1 L599.6 432.1 L601.2 505.4 L563.6 501.2 L356.4 476.9Z"/></g><g class="ca-igm" filter="url(#ca-ink)"><path class="igm-f igm-f-board" style="--d:1.36s" d="M3.6 513.2 L95.4 513.2 L95.4 542.3 L3.6 542.3Z"/><path class="igm-f igm-f-cap" style="--d:1.38s" d="M3.6 542.3 L95.4 542.3 L95.4 549 L3.6 549Z"/><path class="igm-f igm-f-stone" style="--d:1.39s" d="M3.6 549 L95.4 549 L95.4 615.8 L3.6 622.7Z"/><path class="ca-bd ca-bd-o" pathLength="1" style="--d:1.06s" d="M3.6 622.7 L3.6 513.2 L95.4 513.2"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:1.07s" d="M3.6 521 L95.4 521"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:1.09s" d="M3.6 528.9 L95.4 528.9"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:1.10s" d="M3.6 535.6 L95.4 535.6"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:1.01s" d="M3.6 542.3 L95.4 542.3"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:1.03s" d="M3.6 549 L95.4 549"/><path class="ca-bd ca-bd-sj" pathLength="1" style="--d:1.04s" d="M3.6 563.6 L95.4 563.6"/><path class="ca-bd ca-bd-sj" pathLength="1" style="--d:1.06s" d="M3.6 577.6 L95.4 577.6"/><path class="ca-bd ca-bd-sj" pathLength="1" style="--d:1.07s" d="M3.6 591.6 L95.4 591.6"/><path class="ca-bd ca-bd-sj" pathLength="1" style="--d:1.09s" d="M3.6 605.6 L95.4 605.6"/><path class="ca-bd ca-bd-sj" pathLength="1" style="--d:1.10s" d="M26 549 L26 563.6"/><path class="ca-bd ca-bd-sj" pathLength="1" style="--d:1.01s" d="M63 549 L63 563.6"/><path class="ca-bd ca-bd-sj" pathLength="1" style="--d:1.03s" d="M22.6 563.6 L22.6 577.6"/><path class="ca-bd ca-bd-sj" pathLength="1" style="--d:1.04s" d="M59.6 563.6 L59.6 577.6"/><path class="ca-bd ca-bd-sj" pathLength="1" style="--d:1.06s" d="M23.8 577.6 L23.8 591.6"/><path class="ca-bd ca-bd-sj" pathLength="1" style="--d:1.07s" d="M61.8 577.6 L61.8 591.6"/><path class="ca-bd ca-bd-sj" pathLength="1" style="--d:1.09s" d="M22.6 591.6 L22.6 605.6"/><path class="ca-bd ca-bd-sj" pathLength="1" style="--d:1.10s" d="M63 591.6 L63 605.6"/><path class="igm-f igm-f-post" style="--d:1.36s" d="M95.4 472.9 L125.7 472.9 L125.7 613.5 L95.4 615.8Z"/><path class="ca-bd ca-bd-o" pathLength="1" style="--d:1.03s" d="M95.4 615.8 L95.4 472.9 L125.7 472.9"/><path class="igm-f igm-f-post" style="--d:1.39s" d="M93.2 563.6 L125.7 563.6 L125.7 613.5 L93.2 616Z"/><path class="ca-bd ca-bd-o" pathLength="1" style="--d:1.06s" d="M93.2 616 L93.2 563.6 L125.7 563.6"/><path class="igm-f igm-f-cap" style="--d:1.42s" d="M93.8 469.5 L125.7 469.5 L125.7 472.9 L93.8 472.9Z"/><path class="ca-bd ca-bd-o" pathLength="1" style="--d:1.09s" d="M93.8 472.9 L93.8 469.5 L125.7 469.5"/><path class="igm-f igm-f-gwin" style="--d:1.45s" d="M113.4 484.1 L122.3 484.1 L122.3 516.6 L113.4 516.6Z"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:1.01s" d="M113.4 484.1 L122.3 484.1 L122.3 516.6 L113.4 516.6Z"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:1.03s" d="M113.4 494.9 L122.3 494.9"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:1.04s" d="M113.4 505.7 L122.3 505.7"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:1.06s" d="M117.8 484.1 L117.8 516.6"/><path class="igm-f igm-f-beam" style="--d:1.42s" d="M125.7 449.9 L563.6 501.2 L563.6 508.4 L125.7 457.2Z"/><path class="igm-f igm-f-beam" style="--d:1.44s" d="M125.7 457.2 L141.4 459 L141.4 612.3 L125.7 613.5Z"/><path class="ca-bd ca-bd-o" pathLength="1" style="--d:1.10s" d="M125.7 449.9 L563.6 501.2 L563.6 508.4 L125.7 457.2Z"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:1.01s" d="M141.4 464.6 L563.6 514"/><path class="ca-bd ca-bd-o" pathLength="1" style="--d:1.03s" d="M125.7 457.2 L125.7 613.5"/><path class="ca-bd ca-bd-o" pathLength="1" style="--d:1.04s" d="M141.4 459 L141.4 612.3"/><path class="igm-f igm-f-wood" style="--d:1.48s" d="M366.5 491 L372.1 491.6 L372.1 594.9 L366.5 595.3Z"/><path class="ca-bd ca-bd-o" pathLength="1" style="--d:1.14s" d="M366.5 491 L366.5 595.3"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:1.16s" d="M372.1 491.6 L372.1 575.9"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:1.17s" d="M372.1 531.1 L530 531.1"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:1.08s" d="M366.5 575.9 L563.6 575.9"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:1.09s" d="M530 510.1 L530 575.9"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:1.11s" d="M563.6 514 L563.6 580.4"/><path class="igm-f igm-f-wood2" style="--d:1.48s" d="M414.4 496.6 L417.1 496.9 L417.1 575.9 L414.4 575.9Z"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:1.14s" d="M414.4 496.6 L414.4 575.9"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:1.16s" d="M417.1 496.9 L417.1 575.9"/><path class="igm-f igm-f-wood2" style="--d:1.52s" d="M453.6 501.2 L456.3 501.5 L456.3 575.9 L453.6 575.9Z"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:1.08s" d="M453.6 501.2 L453.6 575.9"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:1.09s" d="M456.3 501.5 L456.3 575.9"/><path class="igm-f igm-f-wood2" style="--d:1.46s" d="M487.2 505.1 L489.9 505.4 L489.9 575.9 L487.2 575.9Z"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:1.12s" d="M487.2 505.1 L487.2 575.9"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:1.14s" d="M489.9 505.4 L489.9 575.9"/><path class="igm-f igm-f-wood2" style="--d:1.50s" d="M515.2 508.4 L517.9 508.7 L517.9 575.9 L515.2 575.9Z"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:1.17s" d="M515.2 508.4 L515.2 575.9"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:1.08s" d="M517.9 508.7 L517.9 575.9"/><path class="igm-f igm-f-wood2" style="--d:1.44s" d="M517.1 531.1 L539 531.1 L539 575.9 L517.1 575.9Z"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:1.11s" d="M517.1 531.1 L539 531.1 L539 575.9 L517.1 575.9Z"/><path class="igm-f igm-f-doorgl" style="--d:1.48s" d="M519.9 534.5 L536.2 534.5 L536.2 573.1 L519.9 573.1Z"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:1.14s" d="M519.9 534.5 L536.2 534.5 L536.2 573.1 L519.9 573.1Z"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:1.16s" d="M522.7 549 L522.7 560.2"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:1.17s" d="M372.1 537.8 L530 537.8"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:1.08s" d="M379.9 565.8 L397.8 565.8"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:1.09s" d="M382.2 565.8 L382.2 573.7"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:1.11s" d="M395.6 565.8 L395.6 573.7"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:1.12s" d="M424.7 565.8 L444.9 565.8"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:1.14s" d="M427 565.8 L427 573.7"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:1.16s" d="M442.6 565.8 L442.6 573.7"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:1.17s" d="M465 565.8 L481.8 565.8"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:1.08s" d="M467.3 565.8 L467.3 573.7"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:1.09s" d="M479.6 565.8 L479.6 573.7"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:1.11s" d="M496.4 565.8 L509.8 565.8"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:1.12s" d="M498.6 565.8 L498.6 573.7"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:1.14s" d="M507.6 565.8 L507.6 573.7"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:1.16s" d="M404.6 583.6 L405.2 585.1 L407.2 586.3 L410.1 587.2 L413.5 587.5 L416.9 587.2 L419.9 586.3 L421.8 585.1 L422.5 583.6Z"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:1.17s" d="M404.6 583.6 L422.5 583.6"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:1.08s" d="M406.2 583.5 L408.1 582.5 L409.9 582.2 L411.7 581.2 L413.5 581.7 L415.3 581.2 L417.2 582.2 L419 582.5 L420.8 583.5"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:1.09s" d="M446 583.8 L446.7 585.3 L448.6 586.6 L451.5 587.4 L455 587.7 L458.4 587.4 L461.3 586.6 L463.2 585.3 L463.9 583.8Z"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:1.11s" d="M446 583.8 L463.9 583.8"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:1.12s" d="M447.7 583.7 L449.5 582.7 L451.3 582.4 L453.1 581.4 L455 581.9 L456.8 581.4 L458.6 582.4 L460.4 582.7 L462.2 583.7"/><path class="ca-bd ca-bd-d" pathLength="1" style="--d:1.14s" d="M488.6 580.6 L489.2 582.1 L491.2 583.4 L494.1 584.2 L497.5 584.5 L500.9 584.2 L503.9 583.4 L505.8 582.1 L506.5 580.6Z"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:1.16s" d="M488.6 580.6 L506.5 580.6"/><path class="ca-bd ca-bd-h" pathLength="1" style="--d:1.17s" d="M490.2 580.5 L492.1 579.5 L493.9 579.2 L495.7 578.2 L497.5 578.7 L499.3 578.2 L501.2 579.2 L503 579.5 L504.8 580.5"/></g><g class="igm-lights"><path class="igm-lt igm-under" style="--d:2.45s;--o:.95" d="M141.4 459 L563.6 508.4 L563.6 514 L141.4 464.6Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.60s;--o:1;--b:0.61s" d="M162.9 466.4a7.6 3 0 1 0 15.2 0a7.6 3 0 1 0 -15.2 0Z"/><path class="igm-lt igm-core igm-br" style="--d:2.60s;--b:0.61s" d="M166.5 465.2a4 1.6 0 1 0 8 0a4 1.6 0 1 0 -8 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.68s;--o:1;--b:1.42s" d="M264 478.3a8.4 3.4 0 1 0 16.8 0a8.4 3.4 0 1 0 -16.8 0Z"/><path class="igm-lt igm-core igm-br" style="--d:2.68s;--b:1.42s" d="M268 477.2a4.4 1.8 0 1 0 8.8 0a4.4 1.8 0 1 0 -8.8 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.76s;--o:1;--b:2.01s" d="M337.4 486.9a9 3.6 0 1 0 17.9 0a9 3.6 0 1 0 -17.9 0Z"/><path class="igm-lt igm-core igm-br" style="--d:2.76s;--b:2.01s" d="M341.6 485.8a4.7 1.9 0 1 0 9.4 0a4.7 1.9 0 1 0 -9.4 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.50s;--o:1;--b:2.36s" d="M382.2 491.5a7.8 2.9 0 1 0 15.7 0a7.8 2.9 0 1 0 -15.7 0Z"/><path class="igm-lt igm-core igm-br" style="--d:2.50s;--b:2.36s" d="M385.7 491a4.3 1.7 0 1 0 8.5 0a4.3 1.7 0 1 0 -8.5 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.56s;--o:1;--b:2.71s" d="M427 496.7a7.8 2.9 0 1 0 15.7 0a7.8 2.9 0 1 0 -15.7 0Z"/><path class="igm-lt igm-core igm-br" style="--d:2.56s;--b:2.71s" d="M430.5 496.3a4.3 1.7 0 1 0 8.5 0a4.3 1.7 0 1 0 -8.5 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.62s;--o:1;--b:3.00s" d="M462.8 500.9a7.8 2.9 0 1 0 15.7 0a7.8 2.9 0 1 0 -15.7 0Z"/><path class="igm-lt igm-core igm-br" style="--d:2.62s;--b:3.00s" d="M466.4 500.5a4.3 1.7 0 1 0 8.5 0a4.3 1.7 0 1 0 -8.5 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.68s;--o:1;--b:3.26s" d="M496.4 504.9a7.8 2.9 0 1 0 15.7 0a7.8 2.9 0 1 0 -15.7 0Z"/><path class="igm-lt igm-core igm-br" style="--d:2.68s;--b:3.26s" d="M500 504.4a4.3 1.7 0 1 0 8.5 0a4.3 1.7 0 1 0 -8.5 0Z"/><path class="igm-lt igm-glow igm-br" style="--d:2.74s;--o:1;--b:3.48s" d="M524.4 508.1a7.8 2.9 0 1 0 15.7 0a7.8 2.9 0 1 0 -15.7 0Z"/><path class="igm-lt igm-core igm-br" style="--d:2.74s;--b:3.48s" d="M528 507.7a4.3 1.7 0 1 0 8.5 0a4.3 1.7 0 1 0 -8.5 0Z"/></g><g class="igm-lt igm-sign" style="--d:2.35s" transform="matrix(1 0.1170 0 1 563.6 500.6)"><text x="0" y="0" text-anchor="end"><tspan font-size="11.82" font-weight="800" letter-spacing="-.02em">IGM</tspan><tspan dx="0.71" dy="-0.24" font-size="4.02" font-weight="600">세계경영연구원</tspan></text></g><!-- igm-building:end --></g></svg></div>
+  <p class="ic-by"><span>제출 마감 1월 7일(목) 오후 6시</span><span class="ic-date">교육 1월 11일(월), 1월 18일(월)</span></p>
+  <p class="ic-foot">업무 위임 실전 워크숍</p>
+</section>
+
+<section class="slide as" aria-label="사전 과제, 할 일">
+  <ul class="phases" aria-label="목차"><li class="on" aria-current="true">할 일</li><li>과제 1</li><li>과제 2</li></ul>
+  <h2 class="headline">교육 전에 맡길 업무를 정하고 에이전트 직무기술서를 써 주십시오</h2>
+  <div class="body as-brief">
+    <div class="as-lead">
+      <p>이번 과정에서는 에이전트에게 실제 업무 하나를 맡겨, 1일차 실습부터 2일차 발표까지 진행합니다.</p>
+      <p><b>두 과제를 함께 1월 7일(목) 오후 6시까지 워크숍 패들릿에 올려 주십시오.</b></p>
+    </div>
+    <div class="as-tasks">
+      <article class="card"><h3>과제 1. 맡길 업무를 고릅니다</h3>
+        <p>평소 되풀이하는 업무를 떠올려 후보를 적고, 점수를 매겨 하나를 고릅니다.</p>
+        <ul class="dd-list">
+          <li>에이전트에게 맡길 만한 업무 후보를 3개 적습니다.</li>
+          <li>평가 기준에 따라 후보마다 점수를 매깁니다.</li>
+          <li>주 3회 이상 반복(권고)하는 업무 하나를 고르고, 이유를 한 문장으로 적습니다.</li>
+        </ul></article>
+      <article class="card"><h3>과제 2. 에이전트 직무기술서를 씁니다</h3>
+        <p>새 직원에게 일을 맡기듯 목표, 역할, 작업 순서, 권한, 시작과 종료 조건을 적습니다.</p>
+        <ul class="dd-list">
+          <li>샘플을 읽고, 고른 업무로 템플릿의 칸을 채웁니다.</li>
+          <li>모르는 칸에는 「아직 못 정함」과 이유를 적습니다. 1일차에 함께 채웁니다.</li>
+          <li>고객명, 인명, 실제 금액 같은 회사 자료는 적지 않습니다.</li>
+        </ul></article>
+    </div>
+    <aside class="card as-refs"><h3>참고 자료</h3><ul><li><b><a class="as-pill" href="https://axroasting.com" target="_blank" rel="noopener">AX Roasting</a></b><span>과제에 쓰는 채점표, 샘플, 작성기</span><a href="https://axroasting.com" target="_blank" rel="noopener">axroasting.com</a></li><li><b><a class="as-pill" href="https://youtu.be/VmIvbHvCPrE" target="_blank" rel="noopener">영상 1</a>조직이 답할 열여섯 가지 질문</b><span>2분 16초</span><a href="https://youtu.be/VmIvbHvCPrE" target="_blank" rel="noopener">youtu.be/VmIvbHvCPrE</a></li><li><b><a class="as-pill" href="https://youtu.be/qB_JOqHQOQw" target="_blank" rel="noopener">영상 2</a>AI에게 일을 맡기기 전에 채우는 한 장</b><span>1분 23초</span><a href="https://youtu.be/qB_JOqHQOQw" target="_blank" rel="noopener">youtu.be/qB_JOqHQOQw</a></li><li><b><a class="as-pill" href="https://youtu.be/apoOakRLyjs" target="_blank" rel="noopener">영상 3</a>에이전트 직무기술서</b><span>2분 28초, 과제 2를 쓰기 전에 권합니다</span><a href="https://youtu.be/apoOakRLyjs" target="_blank" rel="noopener">youtu.be/apoOakRLyjs</a></li></ul></aside>
+  </div>
+  <div class="foot"><span>제출 마감 1월 7일(목) 오후 6시</span><span class="pg"></span></div>
+</section>
+<section class="slide as" aria-label="사전 과제, 과제 1">
+  <ul class="phases" aria-label="목차"><li>할 일</li><li class="on" aria-current="true">과제 1</li><li>과제 2</li></ul>
+  <a class="as-dl" href="pre_assignment_template_20270111.pptx" aria-label="과제 양식 파워포인트 파일 열기">PPTX 열기</a>
+  <h2 class="headline">맡길 업무 후보 3개를 적고 하나를 고릅니다</h2>
+  <div class="body as-two">
+<ol class="as-steps"><li class="card"><span class="num">01</span><div><strong>후보 3개를 찾습니다</strong><p><a href="https://axroasting.com/task-candidate-finder.html" target="_blank" rel="noopener">업무 후보 찾기</a>의 부서별 예시를 참고합니다. 떠오르지 않으면 인터뷰 지시문을 Claude에 붙여 넣습니다.</p></div></li><li class="card"><span class="num">02</span><div><strong>후보마다 채점합니다</strong><p><a href="https://axroasting.com/task-selection-criteria.html" target="_blank" rel="noopener">업무 선정 기준</a>의 채점표로 점수를 매깁니다. 점수별 기준은 다음 장에 있습니다.</p></div></li><li class="card"><span class="num">03</span><div><strong>하나를 고르고 이유를 적습니다</strong><p>제출 양식을 채우고, 고른 이유를 한 문장으로 덧붙입니다.</p></div></li></ol>
+    <div class="as-right">
+      <p class="vcap">제출 양식 <small>첫 줄은 가상 사례입니다</small></p>
+      <table class="as-table"><thead><tr><th>업무</th><th>주당 횟수</th><th>1회 시간</th><th>사업 기여도</th><th>위임 가능성</th><th>선택</th></tr></thead><tbody><tr class="ex"><td>산업 뉴스 브리핑</td><td>5회</td><td>30분</td><td>3점</td><td>8점</td><td>○</td></tr><tr><td>후보 1</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>후보 2</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>후보 3</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td colspan="6">고른 이유(한 문장):</td></tr></tbody></table>
+      <div class="as-gate"><h3>과제 2로 넘어가기 전에 확인합니다 <span>권고 외에 하나라도 아니면 다른 후보를 고릅니다.</span></h3><ul><li>주 3회 이상 반복하는 업무입니다. (권고)</li><li>위임 가능성이 7점 이상이고, 세부 항목이 각각 2점 이상입니다.</li><li>결과가 맞는지 사람이 확인할 수 있습니다.</li></ul></div>
+    </div>
+  </div>
+  <div class="foot"><span>제출 마감 1월 7일(목) 오후 6시, 과제 1은 약 25분</span><span class="pg"></span></div>
+</section>
+<section class="slide as" aria-label="사전 과제, 평가 기준">
+  <ul class="phases" aria-label="목차"><li>할 일</li><li class="on" aria-current="true">과제 1</li><li>과제 2</li></ul>
+  <a class="as-dl" href="pre_assignment_template_20270111.pptx" aria-label="과제 양식 파워포인트 파일 열기">PPTX 열기</a>
+  <h2 class="headline">[참고] 평가 기준: 후보마다 여섯 항목을 채점합니다</h2>
+  <div class="body as-rub">
+    <div class="ask"><p>후보마다 한 장씩 씁니다. 줄마다 맞는 칸을 하나 골라 점수를 더합니다.</p>
+      <b>위임할 업무</b><i></i><b>현재 1회 소요 시간(분)</b><i class="s"></i>
+      <div class="map"><b>↑ 사업 기여도</b><div><span>위임 준비</span><span>본격 위임</span><span>보류</span><span>우선 실험</span></div><b class="x">위임 가능성 →</b></div></div>
+    <div class="bp sk"><div class="grid"><div class="hd first"><b>업무 채점표</b></div><div class="hd">0점</div><div class="hd">1점</div><div class="hd">2점</div><div class="hd">3점</div><div class="hd">4점</div><div class="ax" role="row"><b>사업 기여도</b><span>맡길 가치가 있는가?</span><strong>기준 7점 이상</strong><span>주 40시간 근무 기준</span><em><i></i> / 10점</em></div><div class="rh"><b>손익 기여</b><span>이익을 늘리거나 업무 시간을 줄이는가?</span></div><div class="c"><p>기여 없음</p></div><div class="c"><p>직원 한 명 인건비의 25% 미만<small>주 10시간 미만</small></p></div><div class="c"><p>직원 한 명 인건비의 25~50% 미만<small>주 10~20시간</small></p></div><div class="c"><p>직원 한 명 인건비의 50~100% 미만<small>주 20~40시간</small></p></div><div class="c"><p>직원 한 명 인건비의 100% 이상<small>주 40시간 이상</small></p></div><div class="rh"><b>고객 가치</b><span>고객의 핵심 가치를 직접 높이는가?</span></div><div class="c"><p>고객 가치와 무관함</p></div><div class="c"><p>고객은 느끼지 못하지만 간접으로 도움이 됨</p></div><div class="c"><p>고객이 받는 가치를 직접 높임</p></div><div class="c"><p>고객이 우리를 선택하는 이유가 됨</p></div><div></div><div class="rh"><b>경쟁 차별성</b><span>실행 결과가 우리만의 자료로 쌓여 다음 판단에 쓰이는가?</span></div><div class="c"><p>실행 결과가 남지 않음</p></div><div class="c"><p>남지만 어느 회사나 가진 자료임</p></div><div class="c"><p>우리만의 자료로 쌓이나 쓰이지 않음</p></div><div class="c"><p>우리만의 자료로 쌓여 다음 판단에 쓰임</p></div><div></div><div class="ax" role="row"><b>위임 가능성</b><span>맡겨도 되는가?</span><strong>기준 7점 이상, 항목마다 2점 이상</strong><span></span><em><i></i> / 10점</em></div><div class="rh"><b>판단 재현성</b><span>누가 맡아도 결론이 같고 예외를 가려낼 수 있는가?</span></div><div class="c"><p>판단 기준이 없음</p></div><div class="c"><p>같은 건도 담당자마다 결론이 다름</p></div><div class="c"><p>결론은 같으나 예외를 못 가려냄</p></div><div class="c"><p>결론이 같고, 예외는 가려 사람에게 넘김</p></div><div class="c"><p>예외를 처리하는 기준까지 정해져 있음</p></div><div class="rh"><b>데이터 준비도</b><span>필요한 데이터를 바로 쓸 수 있는가?</span></div><div class="c"><p>데이터가 없음</p></div><div class="c"><p>사람이 직접 모아야 함</p></div><div class="c"><p>조회되지만 늦거나 빠짐</p></div><div class="c"><p>필요할 때 바로 조회됨</p></div><div></div><div class="rh"><b>오류 통제력</b><span>실행하기 전에 오류를 잡을 수 있는가?</span></div><div class="c"><p>오류를 알 수 없음</p></div><div class="c"><p>실행한 뒤에야 확인 가능함</p></div><div class="c"><p>실행 전에 일부만 확인함</p></div><div class="c"><p>실행 전에 모두 확인함</p></div><div></div></div>
+      <div class="res"><div class="ph"><i class="slot"></i><div class="face"><svg viewBox="0 0 88 72" aria-hidden="true"><rect x="0.00" y="0" width="29.34" height="36" fill="rgba(226,171,58,0.32)"/><rect x="29.33" y="0" width="29.34" height="36" fill="rgba(226,171,58,0.32)"/><rect x="58.66" y="0" width="29.34" height="36" fill="rgba(226,171,58,0.32)"/><rect x="0.00" y="36" width="29.34" height="36" fill="rgba(226,171,58,0.8)"/><rect x="29.33" y="36" width="29.34" height="36" fill="rgba(226,171,58,0.8)"/><rect x="58.66" y="36" width="29.34" height="36" fill="rgba(226,171,58,0.54)"/></svg><img src="mallang-body-ink.svg" alt=""></div></div><p><b>위임 가능성이 7점 이상이고, 세 항목이 각각 2점 이상이면 통과입니다</b><span>통과한 업무 가운데 사업 기여도 7점 이상은 「본격 위임」, 7점 미만은 「우선 실험」입니다.</span></p></div></div>
+  </div>
+  <div class="foot"><span>망설여지면 낮은 점수를 고릅니다. 손익 기여가 0점이면 다른 업무로 바꿉니다. 「본격 위임」과 「우선 실험」은 모두 과제 2로 넘어갑니다.</span><span class="pg"></span></div>
+</section>
+<section class="slide as" aria-label="사전 과제, 과제 2">
+  <ul class="phases" aria-label="목차"><li>할 일</li><li>과제 1</li><li class="on" aria-current="true">과제 2</li></ul>
+  <a class="as-dl" href="pre_assignment_template_20270111.pptx" aria-label="과제 양식 파워포인트 파일 열기">PPTX 열기</a>
+  <h2 class="headline">고른 업무의 에이전트 직무기술서를 한 장으로 씁니다.</h2>
+  <div class="body as-two half">
+<ol class="as-steps"><li class="card"><span class="num">01</span><div><strong>샘플을 먼저 읽습니다</strong><p><a href="https://axroasting.com/industry-news-briefing.html" target="_blank" rel="noopener">산업 뉴스 브리핑</a>에서 완성본과 칸마다 그렇게 쓴 이유를 확인합니다.</p></div></li><li class="card"><span class="num">02</span><div><strong>작성기에서 칸을 채웁니다</strong><p><a href="https://axroasting.com/job-description.html" target="_blank" rel="noopener">에이전트 직무기술서 쓰기</a>를 열고 고른 업무로 씁니다. 다음 장의 템플릿과 칸이 같습니다.</p></div></li><li class="card"><span class="num">03</span><div><strong>모르는 칸은 비워 두지 않습니다</strong><p>「아직 못 정함」을 체크하고 이유를 적습니다. 추측으로 채우지 않습니다.</p></div></li><li class="card"><span class="num">04</span><div><strong>「문서 복사」를 눌러 제출합니다</strong><p>쓴 내용은 그 브라우저에만 저장됩니다. 복사본을 따로 보관합니다.</p></div></li></ol>
+    <div class="as-right"><p class="vcap">칸마다 답할 질문</p><dl class="card as-qs"><div><dt>위임할 업무</dt><dd>과제 1에서 고른 업무와 지금 1회에 걸리는 시간</dd></div><div><dt>미션</dt><dd>무엇을 이루려 하고, 어떤 근거를 볼까?</dd></div><div><dt>역할</dt><dd>무엇을 맡기고 어떤 결과를 기대할까?</dd></div><div><dt>워크플로우</dt><dd>어떤 순서로 일할까?</dd></div><div><dt>권한</dt><dd>무엇을 써서 어디까지 해도 될까?</dd></div><div><dt>루프</dt><dd>언제 시작하고, 언제 멈출까?</dd></div><div class="hl"><dt>못 정한 칸</dt><dd>예: 도구, 아직 못 정함(승인된 검색 도구 목록을 받지 못함)</dd></div></dl>
+      <p class="as-keep"><b>회사 자료는 적지 않습니다.</b> 고객명, 인명, 실제 금액은 빼고 씁니다.</p></div>
+  </div>
+  <div class="foot"><span>제출 마감 1월 7일(목) 오후 6시, 과제 2는 약 35분</span><span class="pg"></span></div>
+</section>
+<section class="slide as" aria-label="사전 과제, 템플릿">
+  <ul class="phases" aria-label="목차"><li>할 일</li><li>과제 1</li><li class="on" aria-current="true">과제 2</li></ul>
+  <a class="as-dl" href="pre_assignment_template_20270111.pptx" aria-label="과제 양식 파워포인트 파일 열기">PPTX 열기</a>
+  <h2 class="headline">에이전트 직무기술서 템플릿</h2>
+  <div class="body as-form">
+    <div class="bp jd">
+      <div class="jd-top">
+        <p class="nm"><b>에이전트 직무기술서</b><span>금색 테두리의 세 칸이 가장 중요합니다.</span><small>© axroasting.com</small></p>
+        <p class="flds"><b>책임자</b><i></i><b>위임할 업무</b><i></i><b>현재 1회 소요 시간(분)</b><i></i></p>
+        <p class="crit"><b>업무 선정 기준</b><span><i></i>사업 기여도 7점 이상 <u></u>점</span><span><i></i>위임 가능성 7점 이상 <u></u>점</span><span><i></i>위임 가능성 세 항목 모두 2점 이상</span></p>
+      </div>
+      <div class="idc"><i class="slot"></i><div class="face"><svg viewBox="0 0 88 72" aria-hidden="true"><rect x="0" y="0" width="22" height="36" fill="#df9a7c"/><rect x="22" y="0" width="22" height="36" fill="#8fbea2"/><rect x="44" y="0" width="22" height="36" fill="#8fbea2"/><rect x="66" y="0" width="22" height="36" fill="#cdac8c"/><rect x="0" y="36" width="22" height="36" fill="#7db2d4"/><rect x="22" y="36" width="22" height="36" fill="#7db2d4"/><rect x="44" y="36" width="22" height="36" fill="#c2a6ca"/><rect x="66" y="36" width="22" height="36" fill="#c2a6ca"/></svg><img src="mallang-body-ink.svg" alt=""></div><div><small>임시 사원증</small><b>위임할 업무</b><span>작성자</span></div></div>
+      <div class="wells"><h3 style="--p:#df9a7c;grid-column:span 1">미션 설계</h3><h3 style="--p:#8fbea2;grid-column:span 2">역할 설계</h3><h3 style="--p:#cdac8c;grid-column:span 1">워크플로우 설계</h3><section class="well key" style="--p:#df9a7c"><svg class="dab" viewBox="0 0 240 200" preserveAspectRatio="none" aria-hidden="true"><path d="M1 1.500C40 -1 90 2 130 0.500C170 -1 210 1.500 239 0C241 40 238.500 90 240.500 130C241 160 239 180 239.5 199.500C200 201.500 160 198.500 110 200.500C70 201.500 30 199 0.500 200C-1 150 1.500 110 0 70C-0.500 40 1.500 20 1 1.500Z"/></svg><h4><i>1</i>목표·배경 <em>Context</em></h4><p>무엇을 위임하고 싶으십니까? 어떤 자료를 근거로 삼아야 하나요?</p><div class="write"></div></section><section class="well" style="--p:#8fbea2"><svg class="dab" viewBox="0 0 240 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0.500C50 2 80 -1 125 0.500C165 2 205 -0.500 240 1.500C238.500 50 241 85 239.5 125C238.500 155 241 180 239 200.500C195 199 150 201.500 105 199.500C65 198.500 35 201.500 1 199.500C1.500 155 -1 120 0.500 80C1.500 50 -1 25 0 0.500Z"/></svg><h4><i>2</i>역할 <em>Role</em></h4><p>어떤 역할로 무엇을 만들게 하시겠습니까?</p><div class="write"></div></section><section class="well key" style="--p:#8fbea2"><svg class="dab" viewBox="0 0 240 200" preserveAspectRatio="none" aria-hidden="true"><path d="M1 1.500C40 -1 90 2 130 0.500C170 -1 210 1.500 239 0C241 40 238.500 90 240.500 130C241 160 239 180 239.5 199.500C200 201.500 160 198.500 110 200.500C70 201.500 30 199 0.500 200C-1 150 1.500 110 0 70C-0.500 40 1.500 20 1 1.500Z"/></svg><h4><i>3</i>평가 기준 <em>Rubric</em></h4><p>무엇을 확인하면 합격인가요? 가급적 예, 아니요로 답할 수 있는 것으로 적습니다.</p><div class="write"></div></section><section class="well" style="--p:#cdac8c"><svg class="dab" viewBox="0 0 240 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0.500C50 2 80 -1 125 0.500C165 2 205 -0.500 240 1.500C238.500 50 241 85 239.5 125C238.500 155 241 180 239 200.500C195 199 150 201.500 105 199.500C65 198.500 35 201.500 1 199.500C1.500 155 -1 120 0.500 80C1.500 50 -1 25 0 0.500Z"/></svg><h4><i>4</i>작업 순서 <em>Workflow</em></h4><p>에이전트가 어떤 순서로 일하면 되나요?</p><div class="write"></div></section><h3 style="--p:#7db2d4;grid-column:span 2">권한 설계</h3><h3 style="--p:#c2a6ca;grid-column:span 2">루프 설계</h3><section class="well" style="--p:#7db2d4"><svg class="dab" viewBox="0 0 240 200" preserveAspectRatio="none" aria-hidden="true"><path d="M1 1.500C40 -1 90 2 130 0.500C170 -1 210 1.500 239 0C241 40 238.500 90 240.500 130C241 160 239 180 239.5 199.500C200 201.500 160 198.500 110 200.500C70 201.500 30 199 0.500 200C-1 150 1.500 110 0 70C-0.500 40 1.500 20 1 1.500Z"/></svg><h4><i>5</i>도구 <em>Tools</em></h4><p>에이전트가 어떤 도구와 자료까지 써도 되나요?</p><div class="write"></div></section><section class="well key" style="--p:#7db2d4"><svg class="dab" viewBox="0 0 240 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0.500C50 2 80 -1 125 0.500C165 2 205 -0.500 240 1.500C238.500 50 241 85 239.5 125C238.500 155 241 180 239 200.500C195 199 150 201.500 105 199.500C65 198.500 35 201.500 1 199.500C1.500 155 -1 120 0.500 80C1.500 50 -1 25 0 0.500Z"/></svg><h4><i>6</i>금지선 <em>Guardrail</em></h4><p>절대로 하면 안 되는 일은 무엇인가요?</p><div class="write"></div></section><section class="well" style="--p:#c2a6ca"><svg class="dab" viewBox="0 0 240 200" preserveAspectRatio="none" aria-hidden="true"><path d="M1 1.500C40 -1 90 2 130 0.500C170 -1 210 1.500 239 0C241 40 238.500 90 240.500 130C241 160 239 180 239.5 199.500C200 201.500 160 198.500 110 200.500C70 201.500 30 199 0.500 200C-1 150 1.500 110 0 70C-0.500 40 1.500 20 1 1.500Z"/></svg><h4><i>7</i>시작 조건 <em>Trigger</em></h4><p>언제, 얼마나 자주 시작하면 되나요?</p><div class="write"></div></section><section class="well" style="--p:#c2a6ca"><svg class="dab" viewBox="0 0 240 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0.500C50 2 80 -1 125 0.500C165 2 205 -0.500 240 1.500C238.500 50 241 85 239.5 125C238.500 155 241 180 239 200.500C195 199 150 201.500 105 199.500C65 198.500 35 201.500 1 199.500C1.500 155 -1 120 0.500 80C1.500 50 -1 25 0 0.500Z"/></svg><h4><i>8</i>종료 규칙 <em>Stop</em></h4><p>언제 멈추면 되나요? 최대 몇 번 고칠지, 안 되면 무엇을 할지도 적습니다.</p><div class="write"></div></section></div>
+    </div>
+  </div>
+  <div class="foot"><span>모르는 칸에는 「아직 못 정함」과 이유를 적습니다. 온라인으로 쓰려면 <a href="https://axroasting.com/job-description.html" target="_blank" rel="noopener">axroasting.com의 에이전트 직무기술서 쓰기</a>를 엽니다.</span><span class="pg"></span></div>
+</section>
+<section class="slide back" aria-label="백업 자료">
+  <img class="back-logo" src="logo-igm.png" alt="IGM세계경영연구원">
+  <p>백업 자료</p>
+  <h2>과정 소개와 커리큘럼</h2>
+  <p class="en" lang="en">Agent Delegation in Practice</p>
+</section>
+
+<!-- 여기부터 백업: agent_delegation_in_practice.html의 표지를 뺀 14장 -->
+<section class="slide" aria-label="아젠다">
+  <h2 class="headline">아젠다</h2>
+  <div class="body">
+    <ol class="agenda"><li class="card"><span class="num">01</span><strong>기획 배경</strong><span class="ag-desc">선행 과정 수료생의 목소리와 이 과정의 해법</span><span class="ag-pg">9</span></li><li class="card"><span class="num">02</span><strong>과정 개요</strong><span class="ag-desc">운영 정보, 실습 준비, 수강 대상</span><span class="ag-pg">10</span></li><li class="card"><span class="num">03</span><strong>프레임워크</strong><span class="ag-desc">위임 5단계와 에이전트 직무기술서의 요건</span><span class="ag-pg">11~12</span></li><li class="card"><span class="num">04</span><strong>커리큘럼</strong><span class="ag-desc">사전 과제, 1일차, 심화 과제, 2일차</span><span class="ag-pg">13~18</span></li><li class="card"><span class="num">05</span><strong>준비와 수료</strong><span class="ag-desc">준비 일정, 대체 자료, 제공 자료, 수료 기준</span><span class="ag-pg">19</span></li><li class="card"><span class="num">06</span><strong>워크숍 산출물</strong><span class="ag-desc">1일차, 심화 과제, 2일차에 남는 산출물</span><span class="ag-pg">20</span></li></ol>
+  </div>
+  <div class="foot"><span></span><span class="pg"></span></div>
+</section>
+<section class="slide" aria-label="기획 배경">
+  <ul class="phases" aria-label="목차"><li class="on" aria-current="true">기획 배경</li><li>과정 개요</li><li>프레임워크</li><li>커리큘럼</li><li>준비와 수료</li><li>워크숍 산출물</li></ul>
+  <h2 class="headline">에이전트를 직접 만들고 실제 업무에 돌려 보는 심화 과정 필요</h2>
+  <div class="body">
+    <div class="why">
+      <div class="why-col">
+        <p class="vcap">선행 과정 수료생의 목소리<span class="label">사례</span></p>
+        <div class="bubble"><q>Claude 에이전트 경영 워크숍으로 감은 잡았는데, 내 업무로 에이전트를 만들려니 여전히 <span style="white-space:nowrap">막막합니다…</span></q><span class="who">인사 담당 임원</span></div>
+        <div class="bubble"><q>에이전트가 만든 결과물이 마음에 안 드는데,<br>어떻게 품질을 끌어올려야 할지 <span style="white-space:nowrap">감이 없네요…</span></q><span class="who">재무 담당 임원</span></div>
+        <div class="bubble"><q>에이전트는 스스로 잘했다고 하는데, 그 결과를 믿어도 되는지 <span style="white-space:nowrap">모르겠습니다…</span></q><span class="who">전략기획 임원</span></div>
+        <div class="bubble"><q>만들면서 신기하긴 한데, <br>아직 매주 맡겨 본 적은 없습니다…</q><span class="who">영업 본부장</span></div>
+      </div>
+      <div class="why-col">
+        <p class="vcap">이 과정을 통한 해법</p>
+        <div class="card need"><h3>설계 방법</h3><div class="gap"><span class="k">부족한 부분</span><p>업무를 에이전트에게 맡길 수 있는 형태로 정리하는 구체적인 틀 부족</p></div><div class="fix"><span class="k">이 과정에서</span><p>미션, 역할, 권한, 워크플로우, 루프로 에이전트 직무기술서 작성 및 파일럿 <span style="white-space:nowrap">(사전 과제 + 1일차)</span></p></div></div>
+        <div class="card need"><h3>품질 기준</h3><div class="gap"><span class="k">부족한 부분</span><p>평가 기준에 못 미칠 때 어떻게 다시 개선할지 정해 둔 가이드라인 미흡</p></div><div class="fix"><span class="k">이 과정에서</span><p>평가 기준으로 미달 항목을 짚고,<br>재작업 방식 설정 <span style="white-space:nowrap">(1일차 첫 실행·2차 실행)</span></p></div></div>
+        <div class="card need"><h3>검수 역할</h3><div class="gap"><span class="k">부족한 부분</span><p>실행 역할과 검수 역할의 분리, 검수에 쓸 명확한 평가 기준 미흡</p></div><div class="fix"><span class="k">이 과정에서</span><p>실행과 검수 역할을 나누고, 평가 기준을 검수 에이전트로 분리 <span style="white-space:nowrap">(2일차 검수 에이전트)</span></p></div></div>
+        <div class="card need"><h3>실행 기록</h3><div class="gap"><span class="k">부족한 부분</span><p>실제 실행 결과물까지 확인한 사례 부족</p></div><div class="fix"><span class="k">이 과정에서</span><p>1일차에 건 루프가 정해진 시각에 작동하는지 확인하고, 결과물 평가 <span style="white-space:nowrap">(1일차 루프 + 심화 과제)</span></p></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span></span><span class="pg"></span></div>
+</section>
+
+<section class="slide" aria-label="과정 소개">
+  <ul class="phases" aria-label="목차"><li>기획 배경</li><li class="on" aria-current="true">과정 개요</li><li>프레임워크</li><li>커리큘럼</li><li>준비와 수료</li><li>워크숍 산출물</li></ul>
+  <h2 class="headline">오프라인 2일 과정 사이에 심화 과제를 둔 실전 구조로 설계</h2>
+  <div class="body guide solo">
+    <dl class="card">
+      <div><dt>과정명</dt><dd>에이전트 경영: 업무 위임 실전 워크숍<span style="white-space:nowrap">(Agent Delegation in Practice)</span></dd></div>
+      <div><dt>오프라인 교육</dt><dd>2일, 1주 간격, 하루 5시간(예: 13:00~18:00)</dd></div>
+      <div><dt>투입 시간</dt><dd>오프라인 10시간과 과정 외 약 3시간</dd></div>
+      <div><dt>실습 도구</dt><dd><ul class="dd-list"><li>Claude: Pro 구독 이상(Max 이상 추천)</li><li>노트북, 개인 Gmail 계정</li><li>개인 Gmail로 가입한 GitHub 계정</li></ul></dd></div>
+      <div><dt>수강 대상</dt><dd><ul class="dd-list"><li>「C-level을 위한 Claude 에이전트 경영」 수료자</li><li>외부 신청자는 심사 후 수강<br>(Claude Code 활용과 스킬 제작 경험 필수)</li></ul></dd></div>
+    </dl>
+  </div>
+  <div class="foot"><span></span><span class="pg"></span></div>
+</section>
+<section class="slide" aria-label="프레임워크">
+  <ul class="phases" aria-label="목차"><li>기획 배경</li><li>과정 개요</li><li class="on" aria-current="true">프레임워크</li><li>커리큘럼</li><li>준비와 수료</li><li>워크숍 산출물</li></ul>
+  <h2 class="headline">선행 과정의 위임 5단계 중 계약, 조합, 자율을 종합해 실습</h2>
+  <div class="body">
+    <p class="stage-cap"><b>「C-level을 위한 Claude 에이전트 경영」 핵심 커리큘럼</b><span class="sc-tag">위임 5단계</span></p>
+    <ol class="stages">
+      <li class="card"><span class="sp"><span class="n">01</span><strong>소환</strong></span><p>AI를 직접 불러 일을 맡겨 보고, 반복 위임할 업무 선정</p></li>
+      <li class="card"><span class="sp"><span class="n">02</span><strong>연결</strong></span><p>업무에 필요한 자료와 도구에 대한 접근 확보</p></li>
+      <li class="card active"><span class="sp"><span class="n">03</span><strong>계약</strong></span><p>무엇을 맡길지, 어디까지 허용할지, 어떻게 검증할지 결정</p></li>
+      <li class="card active"><span class="sp"><span class="n">04</span><strong>조합</strong></span><p>실행과 검수 역할을 나누고 결과 전달과 반려 방식 결정</p></li>
+      <li class="card active"><span class="sp"><span class="n">05</span><strong>자율</strong></span><p>정해진 조건에서 반복 실행하고, 예외나 승인 요청이 생기면 사람에게 인계</p></li>
+    </ol>
+    <div class="stem span3" aria-hidden="true"><svg viewBox="0 0 1136 22" width="1136" height="22"><path d="M568 0V11M797.6 0V22M1027.2 0V11M567 11H1028.2"/></svg></div>
+    <div class="card hub">
+      <div class="hub-title"><h3>이번 과정에서 실습할 다섯 가지 설계</h3><span>선행 과정에서 배운 6대 하네스 요소와 2개 루프 요건을 설계별로 정리</span></div>
+      <ul class="branches">
+        <li class="card"><strong>미션 설계</strong><p>무엇을 이루려 하고,<br>어떤 근거를 볼까?</p><ul class="pills" lang="en"><li>Context</li></ul></li>
+        <li class="card"><strong>역할 설계</strong><p>무엇을 맡기고 어떤 결과를 기대할까?</p><ul class="pills" lang="en"><li>Role</li><li>Rubric</li></ul></li>
+        <li class="card"><strong>권한 설계</strong><p>무엇을 써서<br>어디까지 해도 될까?</p><ul class="pills" lang="en"><li>Tools</li><li>Guardrail</li></ul></li>
+        <li class="card"><strong>워크플로우 설계</strong><p>어떤 순서로 일할까?</p><ul class="pills" lang="en"><li>Workflow</li></ul></li>
+        <li class="card"><strong>루프 설계</strong><p>언제 시작하고, 언제 멈출까?</p><ul class="pills" lang="en"><li>Trigger</li><li>Stop</li></ul></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span></span><span class="pg"></span></div>
+</section>
+<section class="slide" aria-label="에이전트 직무기술서의 요건">
+  <ul class="phases" aria-label="목차"><li>기획 배경</li><li>과정 개요</li><li class="on" aria-current="true">프레임워크</li><li>커리큘럼</li><li>준비와 수료</li><li>워크숍 산출물</li></ul>
+  <h2 class="headline">에이전트 직무기술서의 요건: 6대 하네스 요소와 2개 루프 요건</h2>
+  <div class="body">
+    <div class="lp">
+      <svg class="lp-con" viewBox="0 0 1136 440" width="1136" height="440" aria-hidden="true"><circle class="bg" cx="234.6" cy="220" r="218"/><g class="el"><path d="M452.6 220H545M545 158V332M545 158H576.75M545 332H576.75"/><circle class="d" cx="452.6" cy="220" r="5"/></g></svg>
+      <div class="lp-wheel"><svg viewBox="0 0 1136 440" width="1136" height="440" aria-hidden="true"><circle class="ring" cx="274" cy="220" r="160"/><line x1="274" y1="220" x2="354" y2="81"/><line x1="274" y1="220" x2="434" y2="220"/><line x1="274" y1="220" x2="354" y2="359"/><line x1="274" y1="220" x2="194" y2="359"/><line x1="274" y1="220" x2="114" y2="220"/><line x1="274" y1="220" x2="194" y2="81"/></svg>
+      <div class="llm" style="left:196px;top:142px"><strong>LLM</strong><span>스킬을 읽고 일함</span></div>
+      <div class="nd" style="left:298px;top:25px"><b>1</b><strong>Context</strong><span>배경·기억</span></div>
+      <div class="nd" style="left:378px;top:164px"><b>2</b><strong>Role</strong><span>역할</span></div>
+      <div class="nd" style="left:298px;top:303px"><b>3</b><strong>Rubric</strong><span>평가 기준</span></div>
+      <div class="nd" style="left:138px;top:303px"><b>4</b><strong>Tools</strong><span>도구</span></div>
+      <div class="nd" style="left:58px;top:164px"><b>5</b><strong>Workflow</strong><span>작업 순서</span></div>
+      <div class="nd" style="left:138px;top:25px"><b>6</b><strong>Guardrail</strong><span>금지선</span></div></div>
+      <svg class="lp-dots" viewBox="0 0 1136 440" width="1136" height="440" aria-hidden="true"><g class="el"><circle class="d" cx="576.75" cy="158" r="5"/><circle class="d" cx="576.75" cy="332" r="5"/></g></svg>
+      <div class="lp-side">
+        <span class="tag">Loop · 종료 규칙을 충족할 때까지 반복</span>
+        <div class="c"><i>1</i><div><b>Trigger · 시작 조건</b><span>무엇이 루프를 시작하는지 정함</span><em>예: 프롬프트 입력, 예약된 시각, 새 메일·파일 도착</em></div></div>
+        <p class="mid">하네스를 반복 실행</p>
+        <div class="c"><i>2</i><div><b>Stop · 종료 규칙</b><span>성공 조건, 최대 반복 수, 실패 시 출구를 정함</span><em>예: 완료 기준 충족, 최대 3회 반복, 10분 제한</em></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>에이전트 직무기술서는 사람이 쓰는 설계서, 스킬은 이를 에이전트가 읽는 실행 파일로 옮긴 것, 하네스는 에이전트가 일하는 조건의 묶음</span><span class="pg"></span></div>
+</section>
+
+<section class="slide" aria-label="커리큘럼 흐름">
+  <ul class="phases" aria-label="목차"><li>기획 배경</li><li>과정 개요</li><li>프레임워크</li><li class="on" aria-current="true">커리큘럼</li><li>준비와 수료</li><li>워크숍 산출물</li></ul>
+  <h2 class="headline">에이전트를 고용하고 수습을 거쳐, 역할을 넓히는 것을 목적으로 함</h2>
+  <div class="body rows">
+    <div class="row slim">
+      <div class="slimhead"><span class="label">사전 과제</span><h3>에이전트 직무기술서 초안 작성</h3></div>
+      <p class="what">위임할 업무 하나를 골라 한 장짜리 양식에 초안을 쓰고 1월 7일(목) 오후 6시까지 제출</p>
+      <dl class="out"><dt>산출물</dt><dd>에이전트 직무기술서 초안</dd></dl>
+    </div>
+    <div class="row day">
+      <div class="stage"><span class="label">1일차</span><h3>에이전트 고용과<br>첫 업무 투입</h3><small>5시간</small></div>
+      <ol class="cores five">
+        <li class="core"><strong>루프의 요건</strong><span>6대 하네스 요소와 2개 루프 요건</span></li>
+        <li class="core"><strong>스킬 생성</strong><span>에이전트 직무기술서를 실행할 수 있는 수준으로 보완</span></li>
+        <li class="core"><strong>첫 실행</strong><span>결과물 평가,<br>스킬 보완</span></li>
+        <li class="core"><strong>2차 실행</strong><span>재평가,<br>스킬 안정화</span></li>
+        <li class="core"><strong>루프 설정</strong><span>정해진 시각에 스스로 실행</span></li>
+      </ol>
+      <dl class="out"><dt>산출물</dt><dd>에이전트 직무기술서, 스킬, 루프 설정</dd></dl>
+    </div>
+    <div class="row slim">
+      <div class="slimhead"><span class="label">심화 과제</span><h3>수습 근무</h3></div>
+      <p class="what">1일차에 건 루프의 작동 여부를 확인하고, 결과물을 평가 기준으로 평가</p>
+      <dl class="out"><dt>산출물</dt><dd>루프 작동 기록과 결과물 평가</dd></dl>
+    </div>
+    <div class="row day">
+      <div class="stage"><span class="label">2일차</span><h3>에이전트 팀 편성과<br>위임 범위 결정</h3><small>5시간</small></div>
+      <ol class="cores five">
+        <li class="core"><strong>심화 과제 리뷰</strong><span>기록을 보고 에이전트 직무기술서와<br>스킬 수정</span></li>
+        <li class="core"><strong>검수 에이전트</strong><span>실행과 검수 역할 분리</span></li>
+        <li class="core"><strong>검수 연결</strong><span>실행 결과물을 검수 에이전트가 평가</span></li>
+        <li class="core"><strong>위임 범위 결정</strong><span>유지·확대·중단과 90일 계획</span></li>
+        <li class="core"><strong>발표와 랩업</strong><span>위임 결정과 다음 실행 조건 발표</span></li>
+      </ol>
+      <dl class="out"><dt>산출물</dt><dd>수정한 에이전트 직무기술서와 스킬, 검수 에이전트, 위임 결정과 90일 계획</dd></dl>
+    </div>
+  </div>
+  <div class="foot"><span>사전 과제부터 발표까지 같은 업무 하나로 진행, 1일차와 2일차 각 5시간, 모두 10시간, 두 날 사이 1주 동안 심화 과제 수행</span><span class="pg"></span></div>
+</section>
+
+<section class="slide" aria-label="사전 과제">
+  <ul class="phases" aria-label="목차"><li>기획 배경</li><li>과정 개요</li><li>프레임워크</li><li class="on" aria-current="true">커리큘럼</li><li>준비와 수료</li><li>워크숍 산출물</li></ul>
+  <ul class="steps" aria-label="과정 단계"><li class="on" aria-current="step"><i></i>사전 과제</li><li><i></i>1일차</li><li><i></i>심화 과제</li><li><i></i>2일차</li></ul>
+  <h2 class="headline">사전 과제 제출 대상 위임 업무는 주 3회 이상 반복되는 업무로 추천함</h2>
+  <div class="body pa">
+    <div class="pa-col">
+    <p class="vcap">업무 선정 기준</p>
+    <ol class="pa-crit">
+      <li class="card"><span class="num">기준 01</span><strong>주 3회 이상 반복 (권고)</strong></li>
+      <li class="card"><span class="num">기준 02</span><strong>입력과 결과가 명확</strong></li>
+      <li class="card"><span class="num">기준 03</span><strong>사람이 결과 확인 가능</strong></li>
+    </ol>
+    </div>
+    <div class="pa-col">
+    <p class="vcap">과제 예시</p>
+    <div class="pa-tasks">
+      <article class="card pa-task"><p class="meta">전략기획 · 매일 오전</p><h3>산업 뉴스 브리핑</h3>
+        <dl><div><dt>결과물</dt><dd>핵심 뉴스 3건 요약과 원문 링크, 1쪽</dd></div><div><dt>평가 기준</dt><dd>원문 링크 필수, 중복 0건, 수치가 원문과 일치</dd></div></dl></article>
+      <article class="card pa-task"><p class="meta">영업 · 미팅 직후</p><h3>영업 미팅 후속 조치 정리</h3>
+        <dl><div><dt>결과물</dt><dd>약속한 일, 담당자, 기한 목록</dd></div><div><dt>평가 기준</dt><dd>약속, 담당자, 기한 누락 0건</dd></div></dl></article>
+      <article class="card pa-task"><p class="meta">고객 경험 · 매일 마감 후</p><h3>고객 불만 우선 대응 건 선별</h3>
+        <dl><div><dt>결과물</dt><dd>우선 대응 후보와 근거 상담 번호</dd></div><div><dt>평가 기준</dt><dd>긴급 건 누락 없음</dd></div></dl></article>
+      <article class="card pa-task"><p class="meta">운영 · 결재 요청 시</p><h3>결재 전 보완사항 점검</h3>
+        <dl><div><dt>결과물</dt><dd>누락 항목과 보완 질문 메모</dd></div><div><dt>평가 기준</dt><dd>지적마다 근거 위치 표기</dd></div></dl></article>
+    </div>
+    </div>
+  </div>
+  <div class="foot"><span>1월 7일(목) 오후 6시까지 초안 제출(약 60분), 실습 목적상 회사 자료 대신 공개 자료로 작성</span><span class="pg"></span></div>
+</section>
+
+
+<section class="slide" aria-label="에이전트 직무기술서 양식">
+  <ul class="phases" aria-label="목차"><li>기획 배경</li><li>과정 개요</li><li>프레임워크</li><li class="on" aria-current="true">커리큘럼</li><li>준비와 수료</li><li>워크숍 산출물</li></ul>
+  <ul class="steps" aria-label="과정 단계"><li class="on" aria-current="step"><i></i>사전 과제</li><li><i></i>1일차</li><li><i></i>심화 과제</li><li><i></i>2일차</li></ul>
+  <h2 class="headline">에이전트 직무기술서 작성 예시</h2>
+  <div class="body bpx">
+    <div class="bp jd filled">
+      <div class="jd-top">
+        <p class="nm"><b>에이전트 직무기술서</b><span>금색 테두리의 세 칸이 가장 중요합니다.</span><small>© axroasting.com</small></p>
+        <p class="flds"><b>책임자</b><i>홍길동</i><b>위임할 업무</b><i>산업 뉴스 브리핑</i><b>현재 1회 소요 시간(분)</b><i>30</i></p>
+        <p class="crit"><b>업무 선정 기준</b><span><i>–</i>사업 기여도 7점 이상 <em>3점</em></span><span><i class="ok">✓</i>위임 가능성 7점 이상 <em>8점</em></span><span><i class="ok">✓</i>위임 가능성 세 항목 모두 2점 이상 <em>충족</em></span><em>우선 실험</em></p>
+      </div>
+      <div class="idc"><i class="slot"></i><div class="face"><svg viewBox="0 0 88 72" aria-hidden="true"><rect x="0" y="0" width="22" height="36" fill="#df9a7c"/><rect x="22" y="0" width="22" height="36" fill="#8fbea2"/><rect x="44" y="0" width="22" height="36" fill="#8fbea2"/><rect x="66" y="0" width="22" height="36" fill="#cdac8c"/><rect x="0" y="36" width="22" height="36" fill="#7db2d4"/><rect x="22" y="36" width="22" height="36" fill="#7db2d4"/><rect x="44" y="36" width="22" height="36" fill="#c2a6ca"/><rect x="66" y="36" width="22" height="36" fill="#c2a6ca"/></svg><img src="mallang-body-ink.svg" alt=""></div><div><small>임시 사원증</small><b class="n">산업 뉴스 브리핑</b><span>작성자 홍길동</span></div></div>
+      <div class="wells"><h3 style="--p:#df9a7c;grid-column:span 1">미션 설계</h3><h3 style="--p:#8fbea2;grid-column:span 2">역할 설계</h3><h3 style="--p:#cdac8c;grid-column:span 1">워크플로우 설계</h3><section class="well key" style="--p:#df9a7c"><svg class="dab" viewBox="0 0 240 200" preserveAspectRatio="none" aria-hidden="true"><path d="M1 1.500C40 -1 90 2 130 0.500C170 -1 210 1.500 239 0C241 40 238.500 90 240.500 130C241 160 239 180 239.5 199.500C200 201.500 160 198.500 110 200.500C70 201.500 30 199 0.500 200C-1 150 1.500 110 0 70C-0.500 40 1.500 20 1 1.500Z"/></svg><h4><i>1</i>목표·배경 <em>Context</em></h4><p>무엇을 위임하고 싶으십니까? 어떤 자료를 근거로 삼아야 하나요?</p><div class="write">지난 24시간 업계 주요 동향을 빠짐없이 파악합니다. 사실은 기업 공식 발표와 규제기관 공지로, 맥락은 주요 매체(이코노미스트, 월스트리트저널 등)의 공개 기사로 확인합니다.</div></section><section class="well" style="--p:#8fbea2"><svg class="dab" viewBox="0 0 240 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0.500C50 2 80 -1 125 0.500C165 2 205 -0.500 240 1.500C238.500 50 241 85 239.5 125C238.500 155 241 180 239 200.500C195 199 150 201.500 105 199.500C65 198.500 35 201.500 1 199.500C1.500 155 -1 120 0.500 80C1.500 50 -1 25 0 0.500Z"/></svg><h4><i>2</i>역할 <em>Role</em></h4><p>어떤 역할로 무엇을 만들게 하시겠습니까?</p><div class="write">산업 뉴스 분석가로서 핵심 뉴스 최대 3건을 요약하고, 사업 시사점과 원문 링크를 1쪽에 정리합니다.</div></section><section class="well key" style="--p:#8fbea2"><svg class="dab" viewBox="0 0 240 200" preserveAspectRatio="none" aria-hidden="true"><path d="M1 1.500C40 -1 90 2 130 0.500C170 -1 210 1.500 239 0C241 40 238.500 90 240.500 130C241 160 239 180 239.5 199.500C200 201.500 160 198.500 110 200.500C70 201.500 30 199 0.500 200C-1 150 1.500 110 0 70C-0.500 40 1.500 20 1 1.500Z"/></svg><h4><i>3</i>평가 기준 <em>Rubric</em></h4><p>무엇을 확인하면 합격인가요? 가급적 예, 아니요로 답할 수 있는 것으로 적습니다.</p><div class="write">최근 24시간 기사만 다룹니다. 원문 링크는 필수이고 중복은 0건입니다. 핵심 사실과 수치가 원문과 일치해야 합니다.</div></section><section class="well" style="--p:#cdac8c"><svg class="dab" viewBox="0 0 240 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0.500C50 2 80 -1 125 0.500C165 2 205 -0.500 240 1.500C238.500 50 241 85 239.5 125C238.500 155 241 180 239 200.500C195 199 150 201.500 105 199.500C65 198.500 35 201.500 1 199.500C1.500 155 -1 120 0.500 80C1.500 50 -1 25 0 0.500Z"/></svg><h4><i>4</i>작업 순서 <em>Workflow</em></h4><p>에이전트가 어떤 순서로 일하면 되나요?</p><div class="write">1. 24시간 안의 공개 뉴스를 찾습니다.<br>2. 최대 3건의 초안을 씁니다.<br>3. 원문과 대조해 고칩니다.<br>4. 1쪽 브리핑으로 정리합니다.</div></section><h3 style="--p:#7db2d4;grid-column:span 2">권한 설계</h3><h3 style="--p:#c2a6ca;grid-column:span 2">루프 설계</h3><section class="well" style="--p:#7db2d4"><svg class="dab" viewBox="0 0 240 200" preserveAspectRatio="none" aria-hidden="true"><path d="M1 1.500C40 -1 90 2 130 0.500C170 -1 210 1.500 239 0C241 40 238.500 90 240.500 130C241 160 239 180 239.5 199.500C200 201.500 160 198.500 110 200.500C70 201.500 30 199 0.500 200C-1 150 1.500 110 0 70C-0.500 40 1.500 20 1 1.500Z"/></svg><h4><i>5</i>도구 <em>Tools</em></h4><p>에이전트가 어떤 도구와 자료까지 써도 되나요?</p><div class="write">승인된 웹 검색 도구로 공개 자료를 검색하고 열람합니다.</div></section><section class="well key" style="--p:#7db2d4"><svg class="dab" viewBox="0 0 240 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0.500C50 2 80 -1 125 0.500C165 2 205 -0.500 240 1.500C238.500 50 241 85 239.5 125C238.500 155 241 180 239 200.500C195 199 150 201.500 105 199.500C65 198.500 35 201.500 1 199.500C1.500 155 -1 120 0.500 80C1.500 50 -1 25 0 0.500Z"/></svg><h4><i>6</i>금지선 <em>Guardrail</em></h4><p>절대로 하면 안 되는 일은 무엇인가요?</p><div class="write">미확인 주장은 제외하고 자동 발송은 하지 않습니다. 자료가 서로 다르면 공식 발표와 원문을 따르고, 확인된 사실과 해석을 구분합니다.</div></section><section class="well" style="--p:#c2a6ca"><svg class="dab" viewBox="0 0 240 200" preserveAspectRatio="none" aria-hidden="true"><path d="M1 1.500C40 -1 90 2 130 0.500C170 -1 210 1.500 239 0C241 40 238.500 90 240.500 130C241 160 239 180 239.5 199.500C200 201.500 160 198.500 110 200.500C70 201.500 30 199 0.500 200C-1 150 1.500 110 0 70C-0.500 40 1.500 20 1 1.500Z"/></svg><h4><i>7</i>시작 조건 <em>Trigger</em></h4><p>언제, 얼마나 자주 시작하면 되나요?</p><div class="write">매일 오전 9시</div></section><section class="well" style="--p:#c2a6ca"><svg class="dab" viewBox="0 0 240 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0.500C50 2 80 -1 125 0.500C165 2 205 -0.500 240 1.500C238.500 50 241 85 239.5 125C238.500 155 241 180 239 200.500C195 199 150 201.500 105 199.500C65 198.500 35 201.500 1 199.500C1.500 155 -1 120 0.500 80C1.500 50 -1 25 0 0.500Z"/></svg><h4><i>8</i>종료 규칙 <em>Stop</em></h4><p>언제 멈추면 되나요? 최대 몇 번 고칠지, 안 되면 무엇을 할지도 적습니다.</p><div class="write">원문과 일치하면 종료합니다. 2회 고쳐도 다르면 그 뉴스는 빼고 담당자에게 이유를 알립니다.</div></section></div>
+    </div>
+  </div>
+  <div class="foot"><span>미션은 야심차게, 평가 기준은 명확하게, 가드레일은 엄격하게 작성, 정하지 못한 기준이나 권한은 「아직 못 정함」으로 표시, axroasting.com의 작성기에서 써서 1월 7일(목) 오후 6시까지 제출</span><span class="pg"></span></div>
+</section>
+
+<section class="slide" aria-label="1일차 시간표">
+  <ul class="phases" aria-label="목차"><li>기획 배경</li><li>과정 개요</li><li>프레임워크</li><li class="on" aria-current="true">커리큘럼</li><li>준비와 수료</li><li>워크숍 산출물</li></ul>
+  <ul class="steps" aria-label="과정 단계"><li><i></i>사전 과제</li><li class="on" aria-current="step"><i></i>1일차</li><li><i></i>심화 과제</li><li><i></i>2일차</li></ul>
+  <h2 class="headline">[1일차 커리큘럼] 에이전트 고용과 첫 업무 투입</h2>
+  <div class="body">
+    <table class="schedule day1">
+      <thead><tr><th scope="col">시간</th><th scope="col">강의</th><th scope="col">내용</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">13:00~14:00</th><td class="lec"><span>01</span>오리엔테이션·에이전틱 루프의 요건</td><td>6대 하네스 요소와 2개 루프 요건으로 에이전틱 루프의 요건 이해, 실습 환경 확인</td></tr>
+        <tr><th scope="row">14:00~15:00</th><td class="lec"><span>02</span>에이전트 직무기술서 고도화·스킬 생성</td><td>사전 과제로 작성한 미션, 역할, 권한, 워크플로우, 루프를 한 번 실행할 수 있는 수준으로 보완해 스킬 생성</td></tr>
+        <tr><th scope="row">15:00~16:00</th><td class="lec"><span>03</span>첫 실행 및 산출물 평가·스킬 보완</td><td>생성한 스킬로 에이전트를 1회 실행하고, 평가 기준으로 결과물을 평가해 스킬 보완</td></tr>
+        <tr><th scope="row">16:00~17:00</th><td class="lec"><span>04</span>2차 실행 및 산출물 평가·스킬 안정화</td><td>보완한 스킬로 다시 실행하고, 결과물 평가로 스킬 안정화</td></tr>
+        <tr><th scope="row">17:00~18:00</th><td class="lec"><span>05</span>루프 설정과 랩업</td><td>시작 조건과 종료 규칙을 걸어 정해진 시각에 스스로 실행되게 설정 및 심화 과제 안내</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="foot"><span>*휴식 시간은 각 강의 시간에 포함</span><span class="pg"></span></div>
+</section>
+
+
+
+<section class="slide" aria-label="심화 과제">
+  <ul class="phases" aria-label="목차"><li>기획 배경</li><li>과정 개요</li><li>프레임워크</li><li class="on" aria-current="true">커리큘럼</li><li>준비와 수료</li><li>워크숍 산출물</li></ul>
+  <ul class="steps" aria-label="과정 단계"><li><i></i>사전 과제</li><li><i></i>1일차</li><li class="on" aria-current="step"><i></i>심화 과제</li><li><i></i>2일차</li></ul>
+  <h2 class="headline">1일차에 걸어 둔 루프의 작동 여부 확인과 결과물 제출</h2>
+  <div class="body hw">
+    <div class="hw-col">
+      <p class="vcap">심화 과제 내용</p>
+      <ol class="hw-steps">
+        <li class="card"><span class="num">01</span><div><strong>작동 확인</strong><ul class="hw-bul"><li>정해진 시각에 루프가 제대로 작동했는지 확인</li><li>멈췄다면 어디서 멈췄는지 기록</li></ul></div></li>
+        <li class="card"><span class="num">02</span><div><strong>결과물 평가</strong><ul class="hw-bul"><li>만들어진 결과물이 평가 기준에 부합하는지 평가</li><li>평가 기준을 하나라도 어기면 불합격</li></ul></div></li>
+        <li class="card"><span class="num">03</span><div><strong>제출</strong><ul class="hw-bul"><li>결과물과 실행 기록을 워크숍 패들릿에 제출</li><li>2일차 실습 자료로 사용</li></ul></div></li>
+      </ol>
+    </div>
+    <svg class="hw-link" viewBox="0 0 1136 440" aria-hidden="true"><path d="M536 315.5L600 42.5M536 440L600 440"/></svg>
+    <div class="hw-col">
+      <p class="vcap">워크숍 패들릿에 제출할 내용</p>
+      <div class="card hw-rec">
+        <ul class="hw-list">
+          <li><b>작동 여부</b><div><span>정해진 시각에 실행됐는지, 멈췄다면 멈춘 지점</span><em>예: 오전 9시 정상 실행, 7분 뒤 1쪽 브리핑 생성</em></div></li>
+          <li><b>결과물</b><div><span>에이전트가 만든 결과물 원본</span><em>예: 핵심 뉴스 3건 요약과 원문 링크가 담긴 브리핑 파일</em></div></li>
+          <li><b>평가 결과</b><div><span>합격, 불합격, 확인 불가 가운데 하나와 그 사유</span><em>예: 불합격, 같은 뉴스가 두 번 들어가 중복 0건 기준 미달</em></div></li>
+          <li><b>사람이 쓴 시간</b><div><span>검토와 수정에 쓴 시간, 수작업 기준 시간과 비교</span><em>예: 검토와 수정 18분, 수작업 기준 30분</em></div></li>
+          <li><b>사람이 고친 부분</b><div><span>무엇을 왜 고쳤는지 한두 줄</span><em>예: 중복된 뉴스 1건을 빼고, 원문 링크를 다시 확인</em></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>예시는 15페이지 산업 뉴스 브리핑을 바탕으로 한 가상 사례</span><span class="pg"></span></div>
+</section>
+
+<section class="slide" aria-label="2일차 시간표">
+  <ul class="phases" aria-label="목차"><li>기획 배경</li><li>과정 개요</li><li>프레임워크</li><li class="on" aria-current="true">커리큘럼</li><li>준비와 수료</li><li>워크숍 산출물</li></ul>
+  <ul class="steps" aria-label="과정 단계"><li><i></i>사전 과제</li><li><i></i>1일차</li><li><i></i>심화 과제</li><li class="on" aria-current="step"><i></i>2일차</li></ul>
+  <h2 class="headline">[2일차 커리큘럼] 에이전트 팀 편성과 위임 범위 결정</h2>
+  <div class="body">
+    <table class="schedule day1">
+      <thead><tr><th scope="col">시간</th><th scope="col">강의</th><th scope="col">내용</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">13:00~14:00</th><td class="lec"><span>06</span>심화 과제 리뷰</td><td>패들릿에 제출한 작동 여부와 결과물 평가를 함께 보고,<br>고칠 곳을 골라 에이전트 직무기술서와 스킬 수정</td></tr>
+        <tr><th scope="row">14:00~15:00</th><td class="lec"><span>07</span>검수 에이전트 구성</td><td>에이전트 직무기술서의 평가 기준을 검수 에이전트로 옮기고, 불합격 시 재작업과 사람 검토 방식 설정</td></tr>
+        <tr><th scope="row">15:00~16:00</th><td class="lec"><span>08</span>검수 에이전트 연결과 시험 실행</td><td>실행 에이전트의 결과물을 검수 에이전트가 평가하도록 연결하고 시험 실행</td></tr>
+        <tr><th scope="row">16:00~17:00</th><td class="lec"><span>09</span>위임 범위 결정과 90일 계획</td><td>심화 과제의 시간과 평가 결과로 이 업무를 계속 맡길지, 더 맡길지, 멈출지 결정하고 다음 위임 업무와 90일 계획 초안 작성</td></tr>
+        <tr><th scope="row">17:00~18:00</th><td class="lec"><span>10</span>발표와 랩업</td><td>개인별 발표(위임 범위와 유지·확대·중단 결정, 다음 실행 조건), 강사 총평</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="foot"><span>*휴식 시간은 각 강의 시간에 포함</span><span class="pg"></span></div>
+</section>
+
+
+<section class="slide" aria-label="수강 안내">
+  <ul class="phases" aria-label="목차"><li>기획 배경</li><li>과정 개요</li><li>프레임워크</li><li>커리큘럼</li><li class="on" aria-current="true">준비와 수료</li><li>워크숍 산출물</li></ul>
+  <h2 class="headline">준비는 유료 계정과 사전 과제, 수료는 출석과 기록, 발표로 판정</h2>
+  <div class="body guide solo">
+    <dl class="card">
+      <div><dt>사전 준비</dt><dd>Claude 유료 계정, 1월 7일(목) 오후 6시까지 사전 과제 제출</dd></div>
+      <div><dt>대체 자료</dt><dd>실습 목적상 회사 자료 대신 공시, 법령, 공공 데이터로 진행</dd></div>
+      <div><dt>제공 자료</dt><dd>에이전트 직무기술서 양식과 견본, 평가 기준표, 원문 대조 틀, 에이전트 직무기술서를 스킬로 옮기는 변환 도구, 검수 에이전트 틀</dd></div>
+      <div><dt>수료 기준</dt><dd>오프라인 교육 이틀 출석, 루프 작동 확인과 결과물 평가 기록 제출, 2일차 발표</dd></div>
+    </dl>
+  </div>
+  <div class="foot"><span></span><span class="pg"></span></div>
+</section>
+<section class="slide" aria-label="워크숍 산출물">
+  <ul class="phases" aria-label="목차"><li>기획 배경</li><li>과정 개요</li><li>프레임워크</li><li>커리큘럼</li><li>준비와 수료</li><li class="on" aria-current="true">워크숍 산출물</li></ul>
+  <h2 class="headline">워크숍 산출물은 돌아가는 에이전트, 판단 기록, 위임 결정</h2>
+  <div class="body">
+    <ol class="takeaway">
+      <li class="card"><span class="tk-top"><span class="num">01</span><em class="tk-day">1일차</em></span><strong>돌아가는 에이전트</strong><p>정해진 시각에 스스로 실행되는<br>위임 업무 하나</p><ul class="tk-list"><li>에이전트 직무기술서</li><li>스킬</li><li>루프 설정</li></ul></li>
+      <li class="card"><span class="tk-top"><span class="num">02</span><em class="tk-day">심화 과제</em></span><strong>판단 근거가 되는 기록</strong><p>같은 업무 하나의 작동 여부,<br>결과물 평가, 사람이 쓴 시간</p><ul class="tk-list"><li>루프 작동 기록</li><li>결과물 평가</li><li>검토·수정 시간</li></ul></li>
+      <li class="card"><span class="tk-top"><span class="num">03</span><em class="tk-day">2일차</em></span><strong>검수와 위임 결정</strong><p>계속 맡길지, 더 맡길지,<br>멈출지 결정</p><ul class="tk-list"><li>수정한 에이전트 직무기술서와 스킬</li><li>검수 에이전트</li><li>위임 범위 결정</li><li>다음 위임 업무와 90일 계획 초안</li></ul></li>
+    </ol>
+  </div>
+  <div class="foot"><span>사전 과제부터 2일차 발표까지 같은 업무 하나로 만든 산출물</span><span class="pg"></span></div>
+</section>
+<section class="slide back" aria-label="뒷표지">
+  <img class="back-logo" src="logo-igm.png" alt="IGM세계경영연구원">
+  <h2>에이전트 경영: 업무 위임 실전 워크숍</h2>
+  <p class="en" lang="en">Agent Delegation in Practice</p>
+</section>
+
+<div class="deck-ctrl" role="toolbar" aria-label="슬라이드 이동">
+<button type="button" class="deck-prev" aria-label="이전 슬라이드"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+<span class="deck-num" aria-live="polite">1 / 1</span>
+<button type="button" class="deck-next" aria-label="다음 슬라이드"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+<span class="deck-sep" aria-hidden="true"></span>
+<button type="button" class="deck-fs" aria-label="전체화면"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+<script>
+(function(){
+  var slides=Array.prototype.slice.call(document.querySelectorAll('section.slide'));
+  var N=slides.length,cur=0,body=document.body,root=document.documentElement;
+  var pad=function(n){return (n<10?'0':'')+n;};
+  slides.forEach(function(s,k){var pg=s.querySelector('.pg');if(pg)pg.textContent=pad(k+1)+' / '+pad(N);});
+  var num=document.querySelector('.deck-num'),prev=document.querySelector('.deck-prev'),next=document.querySelector('.deck-next'),fs=document.querySelector('.deck-fs');
+  var ON='M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',OFF='M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5';
+  function isFs(){return !!(document.fullscreenElement||document.webkitFullscreenElement);}
+  function present(){return body.classList.contains('is-present');}
+  function paint(){num.textContent=(cur+1)+' / '+N;prev.disabled=cur<=0;next.disabled=cur>=N-1;}
+  function view(){root.style.setProperty('--view-scale',Math.min(1,(window.innerWidth-32)/1280));}
+  function fit(){body.style.setProperty('--deck-scale',Math.min(window.innerWidth/1280,window.innerHeight/720));}
+  function go(i){
+    cur=Math.max(0,Math.min(N-1,i));
+    if(present()){slides.forEach(function(s,k){s.classList.toggle('is-active',k===cur);});fit();}
+    else{slides[cur].scrollIntoView({behavior:'smooth',block:'center'});}
+    paint();
+  }
+  function track(){
+    if(present())return;
+    var mid=window.innerHeight/2,best=0,d=Infinity;
+    slides.forEach(function(s,k){var r=s.getBoundingClientRect(),c=Math.abs((r.top+r.bottom)/2-mid);if(c<d){d=c;best=k;}});
+    if(best!==cur){cur=best;paint();}
+  }
+  var raf=0;window.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(function(){raf=0;track();});},{passive:true});
+  window.addEventListener('resize',function(){view();if(present())fit();});
+  prev.addEventListener('click',function(){go(cur-1);});
+  next.addEventListener('click',function(){go(cur+1);});
+  function toggleFs(){
+    if(isFs()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);}
+    else{var r=root.requestFullscreen||root.webkitRequestFullscreen;if(r)r.call(root);}
+  }
+  fs.addEventListener('click',toggleFs);
+  if(!(root.requestFullscreen||root.webkitRequestFullscreen))fs.style.display='none';
+  function onFs(){
+    var on=isFs();body.classList.toggle('is-present',on);
+    fs.querySelector('path').setAttribute('d',on?OFF:ON);
+    fs.setAttribute('aria-label',on?'전체화면 종료':'전체화면');
+    if(on){go(cur);}else{slides.forEach(function(s){s.classList.remove('is-active');});slides[cur].scrollIntoView({block:'center'});paint();}
+  }
+  document.addEventListener('fullscreenchange',onFs);document.addEventListener('webkitfullscreenchange',onFs);
+  document.addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    var k=e.key;
+    if(k==='ArrowRight'||(present()&&(k==='ArrowDown'||k==='PageDown'||k===' '))){e.preventDefault();go(cur+1);}
+    else if(k==='ArrowLeft'||(present()&&(k==='ArrowUp'||k==='PageUp'))){e.preventDefault();go(cur-1);}
+    else if(k==='f'||k==='F'){e.preventDefault();toggleFs();}
+    else if(present()&&k==='Home'){e.preventDefault();go(0);}
+    else if(present()&&k==='End'){e.preventDefault();go(N-1);}
+  });
+  view();paint();track();
+})();
+</script>
+</body>
+</html>
